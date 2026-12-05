@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>arcade</title>
+<link rel="stylesheet" href="/assets/arcade.css">
+<style>
+.bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.bar input{flex:1;min-width:160px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.g{display:block;background:#0a0a0a;border:2px solid #333;text-decoration:none;color:#efefef;cursor:pointer}
+.g:hover,.g:focus{border-color:#f2c230;outline:none}
+.g img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#111}
+.g b{display:block;padding:5px 7px 0;font-size:13px}
+.g span{display:block;padding:0 7px 6px;color:#8a8a8a;font-size:11px}
+#player{display:none}
+#player.on{display:block}
+#frameWrap{position:relative;width:100%;height:calc(100vh - 150px);min-height:360px;background:#000;border:2px solid #333}
+#frame{width:100%;height:100%;border:0;display:block;background:#000}
+.none{color:#8a8a8a;padding:20px 0;text-align:center}
+</style>
+</head>
+<body>
+<script src="/cowspace/cs.js"></script>
+<script src="/assets/arcade.js"></script>
+<div class="wrap">
+  <div id="lib">
+    <div class="win"><div class="tb"><span>arcade</span><span class="small" id="count"></span></div><div class="in">
+      <div class="bar"><input id="q" placeholder="search games..." autocomplete="off"><span class="small">saves stay in your browser</span></div>
+      <div id="recentWrap" hidden><div class="small" style="margin-bottom:6px">played recently</div><div class="shelf" id="recent" style="margin-bottom:14px"></div></div>
+      <div class="shelf" id="shelf"></div>
+      <div class="none" id="none" hidden>nothing called that. try something else</div>
+    </div></div>
+  </div>
+  <div id="player">
+    <div class="win"><div class="tb"><span id="pTitle"></span><span class="row"><button class="btn" id="fs">fullscreen</button><a class="btn" id="newtab" target="_blank" rel="noopener">new tab</a><button class="btn" id="back">back</button></span></div><div class="in">
+      <div id="frameWrap"></div>
+      <div class="small" id="pDesc" style="margin-top:6px"></div>
+    </div></div>
+  </div>
+</div>
+<script>
+const GAMES = [
+  ['2048', '2048', 'slide tiles, make 2048'],
+  ['adarkroom', 'a dark room', 'text adventure that gets way bigger than it looks'],
+  ['astray', 'astray', '3d ball maze'],
+  ['backcountry', 'backcountry', 'wild west bounty hunter fps, made for js13k'],
+  ['breaklock', 'breaklock', 'mastermind but with android unlock patterns'],
+  ['chess', 'chess', 'play chess against the computer'],
+  ['chromedino', 'chrome dino', 'the no internet dino. space to jump'],
+  ['cookieclicker', 'cookie clicker', 'click the cookie. then never stop'],
+  ['crossyroad', 'crossy road', 'cross the road. dont get hit'],
+  ['cuttherope', 'cut the rope', 'feed om nom the candy'],
+  ['doodlejump', 'doodle jump', 'jump up forever'],
+  ['doom', 'doom', 'the 1993 shareware episode'],
+  ['hexgl', 'hexgl', 'futuristic anti gravity racing'],
+  ['hextris', 'hextris', 'tetris but on a spinning hexagon'],
+  ['monkeymart', 'monkey mart', 'run a grocery store as a monkey'],
+  ['motox3m', 'moto x3m', 'dirt bike stunt levels'],
+  ['q1k3', 'q1k3', 'quake in 13kb'],
+  ['radiusraid', 'radius raid', 'space shooter, made for js13k'],
+  ['retrobowl', 'retro bowl', 'manage and play an american football team'],
+  ['slope', 'slope', 'roll down the slope. dont fall off'],
+  ['snake', 'google snake', 'the google search snake game'],
+  ['stack', 'stack', 'stack the blocks as high as you can'],
+  ['tetris', 'tetris', 'its tetris'],
+  ['tinyfishing', 'tiny fishing', 'catch fish, upgrade your line'],
+  ['tunnelrush', 'tunnel rush', 'dodge stuff in a spinning tunnel'],
+  ['vex3', 'vex 3', 'stickman platformer with a lot of spikes'],
+  ['webecomewhatwebehold', 'we become what we behold', 'short game about the news cycle'],
+  ['worldshardestgame2', 'worlds hardest game 2', 'red square, blue dots, pain'],
+];
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const byId = Object.fromEntries(GAMES.map(g => [g[0], g]));
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const card = ([id, name, desc]) => `<a class="g" href="?g=${id}" data-g="${id}"><img src="thumbs/${id}.jpg" alt="" loading="lazy"><b>${esc(name)}</b><span>${esc(desc)}</span></a>`;
+
+function shelf() {
+  const q = $('q').value.trim().toLowerCase();
+  const list = GAMES.filter(g => !q || (g[1] + ' ' + g[2]).toLowerCase().includes(q));
+  $('shelf').innerHTML = list.map(card).join('');
+  $('none').hidden = list.length > 0;
+  const recent = store.get('arcadeRecent', []).filter(id => byId[id]).slice(0, 6);
+  $('recentWrap').hidden = !!q || !recent.length;
+  $('recent').innerHTML = recent.map(id => card(byId[id])).join('');
+}
+function open(id, push) {
+  const g = byId[id]; if (!g) return close();
+  if (push) history.pushState(null, '', '?g=' + id);
+  $('lib').hidden = true; $('player').classList.add('on');
+  $('pTitle').textContent = g[1]; $('pDesc').textContent = g[2];
+  // fresh iframe every time so games don't pile up entries in the back button history
+  $('frameWrap').innerHTML = `<iframe id="frame" src="${id}/" allow="fullscreen; autoplay; gamepad; pointer-lock" allowfullscreen></iframe>`;
+  $('newtab').href = id + '/';
+  document.title = g[1] + ' | arcade';
+  store.set('arcadeRecent', [id, ...store.get('arcadeRecent', []).filter(x => x !== id)].slice(0, 12));
+  setTimeout(() => $('frame') && $('frame').focus(), 300);
+}
+function close(push) {
+  if (push) history.pushState(null, '', location.pathname);
+  $('frameWrap').innerHTML = ''; $('player').classList.remove('on'); $('lib').hidden = false;
+  document.title = 'arcade'; shelf();
+}
+document.addEventListener('click', e => {
+  const a = e.target.closest('[data-g]'); if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
+  e.preventDefault(); open(a.dataset.g, true);
+});
+$('q').oninput = shelf;
+$('back').onclick = () => close(true);
+$('fs').onclick = () => { const f = $('frameWrap'); (f.requestFullscreen || f.webkitRequestFullscreen).call(f); };
+addEventListener('popstate', route);
+function route() { const g = new URLSearchParams(location.search).get('g'); g ? open(g) : close(); }
+$('count').textContent = GAMES.length + ' games';
+route();
+if (window.ARC) ARC.bar('arcade', '<a class="small" href="/games/">games</a>').catch(() => {});
+</script>
+</body>
+</html>
