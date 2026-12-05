@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>versions - landon.cool</title>
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.month { margin-top: 1.6rem; color: var(--muted); font-weight: 600; font-size: .95rem; }
+.ver .top b { font-weight: 600; font-size: 1rem; }
+.ver .meta code { font-size: .8rem; }
+.tag-now { color: var(--bg); background: var(--accent); border-radius: 4px; padding: 0 .4rem; font-size: .75rem; font-weight: 700; margin-left: .4rem; vertical-align: 1px; }
+#err { color: #ff8a8a; }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/" class="on">versions</a></li></ul></nav>
+</header>
+<main>
+  <p>every change ever made to this site, oldest at the bottom. click one to load the whole site exactly how it was right after that change. links, games and everything else inside it stay in that version until you leave.</p>
+  <input type="search" id="q" placeholder="search changes..." autocomplete="off">
+  <p class="muted" id="count">loading...</p>
+  <p id="err" hidden></p>
+  <div id="list"></div>
+</main>
+<footer>made by landon. (c) 2025-2026</footer>
+<script src="/assets/versions.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+let all = [];
+function draw() {
+  const q = $('q').value.trim().toLowerCase();
+  const list = all.filter(c => !q || c.msg.toLowerCase().includes(q) || c.sha.startsWith(q));
+  let month = '', h = '';
+  list.forEach(c => {
+    const m = new Date(c.date).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }).toLowerCase();
+    if (m !== month) { if (month) h += '</ul>'; h += `<div class="month">${m}</div><ul class="card-list">`; month = m; }
+    const now = c.sha === all[0].sha;
+    h += `<li><a href="/v/${c.sha}/"><div class="card ver"><div class="top"><b>${esc(c.msg.toLowerCase())}${now ? '<span class="tag-now">live now</span>' : ''}</b><time datetime="${c.date}">${LCV.fmtLong(c.date)}</time></div><p class="meta"><code>${c.sha.slice(0, 7)}</code></p></div></a></li>`;
+  });
+  $('list').innerHTML = h + (h ? '</ul>' : '');
+  $('count').textContent = q ? `${list.length} of ${all.length} versions` : `${all.length} versions`;
+}
+$('q').oninput = draw;
+LCV.list().then(l => { all = l; draw(); }).catch(e => { $('count').hidden = true; $('err').hidden = false; $('err').textContent = 'couldnt get the list from github (' + e.message + '). try again in a bit.'; });
+LCV.ready().catch(e => { $('err').hidden = false; $('err').textContent = e.message; });
+</script>
+</body>
+</html>

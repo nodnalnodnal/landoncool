@@ -2,8 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>404 :: landon.cool</title>
+<title>404 - landon.cool</title>
 <script>
+// /v/<commit>/ is an old version of the site. the worker serves those, but if it
+// isn't installed yet github pages lands here. install it and try again once
+(function () {
+  if (!/^\/v\/[0-9a-f]{7,40}(\/|$)/.test(location.pathname) || !('serviceWorker' in navigator)) return;
+  var k = 'lcvRetry:' + location.pathname;
+  if (sessionStorage.getItem(k)) return;
+  sessionStorage.setItem(k, '1');
+  document.documentElement.style.visibility = 'hidden';
+  navigator.serviceWorker.register('/sw-versions.js', { scope: '/v/' }).then(function (reg) {
+    var w = reg.active || reg.waiting || reg.installing;
+    var go = function () { location.reload(); };
+    if (!w || w.state === 'activated') return go();
+    w.addEventListener('statechange', function () { if (w.state === 'activated') go(); });
+    setTimeout(go, 4000);
+  }).catch(function () { document.documentElement.style.visibility = ''; });
+})();
 // cowspace profiles live at landon.cool/@name. there's no real page there, so
 // github pages sends them here and cowspace/profile.js draws the profile instead
 if (/^\/@[a-z0-9_]{3,16}\/?$/i.test(location.pathname)) {
@@ -13,27 +29,25 @@ if (/^\/@[a-z0-9_]{3,16}\/?$/i.test(location.pathname)) {
 </script>
 <style>.cs-profile body>*{display:none}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=VT323&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/site.css" id="siteCss">
+<script>if (document.documentElement.classList.contains('cs-profile')) document.getElementById('siteCss').remove();</script>
 <style>
-html,body{height:100%;margin:0}
-body{background:#000;color:#efefef;font:13px Tahoma,Verdana,sans-serif;display:grid;place-items:center;padding:20px;box-sizing:border-box;
-  background-image:repeating-conic-gradient(#161616 0 25%,transparent 0 50%);background-size:4px 4px}
-.box{background:#0a0a0a;border:2px solid #efefef;max-width:520px;width:100%;box-shadow:6px 6px 0 rgba(0,0,0,.5)}
-.bar{background:#efefef;color:#000;font-weight:700;padding:3px 6px;display:flex;justify-content:space-between}
-.in{padding:20px 22px;text-align:center}
-h1{font:700 64px/1 "Pixelify Sans",Tahoma,sans-serif;margin:0 0 6px}
-pre{font:20px/1.1 VT323,monospace;display:inline-block;text-align:left;margin:10px 0}
-p{font:20px VT323,monospace;color:#8a8a8a;margin:6px 0 16px}
-a.btn,button{font:12px Tahoma,sans-serif;color:#efefef;background:#151515;border:2px solid;border-color:#6a6a6a #000 #000 #6a6a6a;padding:5px 14px;text-decoration:none;cursor:pointer;display:inline-block;margin:3px}
-a.btn:active,button:active{border-color:#000 #6a6a6a #6a6a6a #000}
+main { text-align: center; }
+.big { font-size: 5rem; font-weight: 700; line-height: 1; margin: 2rem 0 .5rem; }
+pre { font-family: var(--mono); display: inline-block; text-align: left; color: var(--muted); margin: 1rem 0; }
 </style>
 </head>
 <body>
-<div class="box">
-  <div class="bar"><span>error - cow navigator 2.0</span><span>x</span></div>
-  <div class="in">
-    <h1>404</h1>
-    <pre>        ___________
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li></ul></nav>
+</header>
+<main>
+  <div class="big">404</div>
+  <p class="muted">the cow ate this page. it was delicious</p>
+  <pre>        ___________
        < page gone >
         -----------
             \   ^__^
@@ -41,10 +55,8 @@ a.btn:active,button:active{border-color:#000 #6a6a6a #6a6a6a #000}
                 (__)\       )\/\
                     ||----w |
                     ||     ||</pre>
-    <p>the cow ate this page. it was delicious</p>
-    <a class="btn" href="/">go home</a>
-    <a class="btn" href="/pacman/">pacman</a>
-  </div>
-</div>
+  <p><a class="btn" href="/">go home</a> <a class="btn" href="/projects/">projects</a> <a class="btn" href="/versions/">old versions</a></p>
+</main>
+<footer>made by landon. (c) 2025-2026</footer>
 </body>
 </html>
