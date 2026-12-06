@@ -1,30 +1,55 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>home - landon.cool</title>
-<meta name="description" content="landon's website. minecraft tools, browser games, cowspace and a lot of small dumb pages.">
+<meta name="description" content="landon's website. minecraft tools, browser games, cowspace and a lot of small dumb pages">
 <meta name="theme-color" content="#f5c542">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Landon",
+  "alternateName": ["mrcowlord", "nodnalnodnal"],
+  "url": "https://landon.cool/",
+  "jobTitle": "Developer",
+  "sameAs": [
+    "https://github.com/nodnalnodnal",
+    "https://www.youtube.com/@cowlordd",
+    "https://steamcommunity.com/id/RealLandonCooL",
+    "https://scratch.mit.edu/users/STBLandonC/"
+  ]
+}
+</script>
 </head>
 <body>
+<div class="banner" id="banner" hidden><span id="bannerText"></span> <b id="bannerTime"></b><button id="bannerX" aria-label="close">x</button></div>
 <header>
   <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
-  <nav><ul><li><a href="/" class="on">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li></ul></nav>
+  <nav><ul><li><a href="/" class="on">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
 </header>
 <main>
   <article>
-    <p>hi, i'm landon. i write code, run minecraft and game servers off a debian box at home, and build way too many small websites. most of it ends up here: minecraft command tools, browser games, a whole fake social network for cows, and some pages that do nothing on purpose. poke around.</p>
-    <h2>links</h2>
-    <ul class="inline-list">
-      <li><a href="https://github.com/nodnalnodnal">github</a></li>
-      <li><a href="/cowspace/">cowspace</a></li>
-      <li><a href="/chat/">chat</a></li>
-      <li><a href="/status/">status</a></li>
-      <li><a href="/webring.jpg/">webring</a></li>
-    </ul>
+    <p>hi im landon (mrcowlord)<br>i write code and break minecraft servers<br>everything i build ends up on this site somewhere so poke around</p>
+    <div class="meta-row">
+      <span>developer</span>
+      <span>my time <b id="clock">--:--</b> (et)</span>
+      <span id="discord"><span class="status-dot"></span>discord <b>checking</b></span>
+    </div>
+
+    <fieldset id="motd"><legend>message of the day</legend><p id="motdText"></p></fieldset>
+
+    <h2 id="now">right now</h2>
+    <table class="kv">
+      <tr><td>playing</td><td>gta 6 story mode going for the best ending and tf2 as medic</td></tr>
+      <tr><td>building</td><td><a href="https://bobunblocking.online/">bob unblocking co</a> and this site</td></tr>
+      <tr><td>running</td><td>a debian box with minecraft servers and discord bots and way too many docker containers</td></tr>
+      <tr><td>leading</td><td>lobby menace army op (no lobby is safe)</td></tr>
+    </table>
   </article>
 
   <section class="recent">
@@ -32,7 +57,7 @@
       <div>
         <div class="section-header"><h2>recent updates</h2><a href="/versions/" class="view-all">view all</a></div>
         <ul class="rows" id="updates">
-          <li><a href="/versions/"><span class="item-title">loading...</span></a></li>
+          <li><a href="/versions/"><span class="item-title">loading</span></a></li>
         </ul>
       </div>
       <div>
@@ -47,20 +72,109 @@
     </div>
   </section>
 
+  <fieldset id="specs"><legend>specs</legend>
+    <details><summary>cow (main pc)</summary><table class="kv">
+      <tr><td>cpu</td><td>ryzen 7 9700x</td></tr>
+      <tr><td>gpu</td><td>radeon rx 9070 xt</td></tr>
+      <tr><td>ram</td><td>32 gb</td></tr>
+      <tr><td>board</td><td>gigabyte x870 gaming x wifi7</td></tr>
+      <tr><td>os</td><td>windows 11 home</td></tr>
+    </table></details>
+    <details><summary>the server (what runs everything)</summary><table class="kv">
+      <tr><td>os</td><td>debian</td></tr>
+      <tr><td>runs</td><td>minecraft servers + caddy + home assistant + discord bots + link shortener + this site's api</td></tr>
+      <tr><td>ai gpu</td><td>rtx 4050 for local models</td></tr>
+    </table></details>
+    <details><summary>everything else</summary><table class="kv">
+      <tr><td>laptop</td><td>acer nitro v 16 (its trash)</td></tr>
+      <tr><td>phone</td><td>galaxy s22</td></tr>
+      <tr><td>console</td><td>ps5</td></tr>
+      <tr><td>watch</td><td>garmin instinct 3 solar</td></tr>
+    </table></details>
+  </fieldset>
+
+  <fieldset id="contact"><legend>find me</legend>
+    <table class="kv">
+      <tr><td>github</td><td><a href="https://github.com/nodnalnodnal">nodnalnodnal</a></td></tr>
+      <tr><td>discord</td><td><a href="https://discord.com/users/1374506667500113970">add me</a></td></tr>
+      <tr><td>youtube</td><td><a href="https://www.youtube.com/@cowlordd">@cowlordd</a></td></tr>
+      <tr><td>steam</td><td><a href="https://steamcommunity.com/id/RealLandonCooL">RealLandonCooL</a></td></tr>
+      <tr><td>scratch</td><td><a href="https://scratch.mit.edu/users/STBLandonC/">STBLandonC</a></td></tr>
+      <tr><td>on here</td><td><a href="/cowspace/">cowspace</a> / <a href="/chat/">chat</a> / <a href="/status/">status</a> / <a href="/til/">til</a> / <a href="/webring.jpg/">webring</a></td></tr>
+    </table>
+  </fieldset>
+
   <section class="buttons">
     <a href="/"><img src="/assets/buttons/landoncool.gif" alt="landon.cool 88x31 button"></a>
     <a href="/cowspace/"><img src="/assets/buttons/cowspace.gif" alt="cowspace 88x31 button"></a>
     <a href="/webring.jpg/"><img src="/assets/buttons/100cow.gif" alt="100% cow 88x31 button"></a>
   </section>
+  <details style="text-align:center;margin-top:1rem"><summary>put my button on your site</summary>
+    <div class="copy-box" style="text-align:left"><code id="btnCode">&lt;a href="https://landon.cool/"&gt;&lt;img src="https://landon.cool/assets/buttons/landoncool.gif" width="88" height="31" alt="landon.cool"&gt;&lt;/a&gt;</code><button class="btn-sm" id="btnCopy">copy</button></div>
+  </details>
 </main>
-<footer>made by landon. (c) 2025-2026</footer>
+<footer>
+  <span>made by landon (c) 2025-2026</span>
+  <span class="muted" id="weight"></span>
+  <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
+</footer>
 <script src="/assets/versions.js"></script>
 <script>
+const $ = id => document.getElementById(id);
+const esc = s => s.replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+
+// countdown banner. change it here, set to null to turn it off
+const BANNER = { id: 'ny2027', text: '2027 in', to: '2027-01-01T00:00:00-05:00' };
+(() => {
+  if (!BANNER) return;
+  const end = new Date(BANNER.to).getTime();
+  let gone = false; try { gone = localStorage.getItem('lcBanner') === BANNER.id; } catch (e) {}
+  if (gone || end < Date.now()) return;
+  $('banner').hidden = false; $('bannerText').textContent = BANNER.text;
+  const tick = () => {
+    const s = Math.max(0, Math.floor((end - Date.now()) / 1000));
+    if (!s) { $('banner').hidden = true; return; }
+    $('bannerTime').textContent = `${Math.floor(s / 86400)}d ${Math.floor(s % 86400 / 3600)}h ${Math.floor(s % 3600 / 60)}m ${s % 60}s`;
+  };
+  tick(); setInterval(tick, 1000);
+  $('bannerX').onclick = () => { $('banner').hidden = true; try { localStorage.setItem('lcBanner', BANNER.id); } catch (e) {} };
+})();
+
+// message of the day. a new one every day, same one for everybody
+const MOTD = [
+  'no lobby is safe',
+  'the server is fine. probably',
+  'if the api is down my isp changed my ip again',
+  'every version of this site still works at /versions',
+  'cows are just big dogs that make milk',
+  'i should be doing homework',
+  'this site has more pages than it has visitors',
+  'the arcade has doom in it',
+  'medic main btw',
+  'press the theme button for terminal mode',
+  'nothing here was made by a professional',
+  'moo',
+];
+$('motdText').textContent = MOTD[Math.floor(Date.now() / 864e5 - new Date().getTimezoneOffset() / 1440) % MOTD.length];
+
+// my local time
+const clock = () => { $('clock').textContent = new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }).toLowerCase(); };
+clock(); setInterval(clock, 15000);
+
+// live discord status through lanyard
+fetch('https://api.lanyard.rest/v1/users/1374506667500113970').then(r => r.json()).then(j => {
+  if (!j.success) throw 0;
+  const d = j.data, st = d.discord_status, act = (d.activities || []).find(a => a.type !== 4);
+  const words = { online: 'online', idle: 'idle', dnd: 'do not disturb', offline: 'offline' };
+  $('discord').innerHTML = `<span class="status-dot ${st}"></span>discord <b>${words[st] || st}</b>${act ? ` playing <b>${esc(act.name.toLowerCase())}</b>` : ''}`;
+}).catch(() => { $('discord').remove(); });
+
+$('btnCopy').onclick = () => navigator.clipboard.writeText($('btnCode').textContent).then(() => { $('btnCopy').textContent = 'copied'; setTimeout(() => $('btnCopy').textContent = 'copy', 1500); });
+
 LCV.list().then(list => {
-  const esc = s => s.replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
-  document.getElementById('updates').innerHTML = list.slice(0, 4).map(c =>
-    `<li><a href="/v/${c.sha}/" title="see the site as it was after this"><span class="item-title">${esc(c.msg.toLowerCase())}</span><time datetime="${c.date}">${LCV.fmt(c.date)}</time></a></li>`).join('');
-}).catch(() => { document.getElementById('updates').innerHTML = '<li><a href="/versions/"><span class="item-title">see every version</span></a></li>'; });
+  $('updates').innerHTML = list.slice(0, 4).map(c =>
+    `<li><a href="/v/${c.sha}/" title="see the site right after this change"><span class="item-title">${esc(c.msg.toLowerCase())}</span><time datetime="${c.date}">${LCV.fmt(c.date)}</time></a></li>`).join('');
+}).catch(() => { $('updates').innerHTML = '<li><a href="/versions/"><span class="item-title">see every version</span></a></li>'; });
 LCV.ready().catch(() => {});
 </script>
 </body>

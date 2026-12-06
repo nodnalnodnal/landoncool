@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8">
 <title>404 - landon.cool</title>
@@ -31,6 +31,7 @@ if (/^\/@[a-z0-9_]{3,16}\/?$/i.test(location.pathname)) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#f5c542">
 <link rel="icon" href="/favicon.ico">
+<script src="/assets/site.js"></script>
 <link rel="stylesheet" href="/assets/site.css" id="siteCss">
 <script>if (document.documentElement.classList.contains('cs-profile')) document.getElementById('siteCss').remove();</script>
 <style>
@@ -42,7 +43,7 @@ pre { font-family: var(--mono); display: inline-block; text-align: left; color: 
 <body>
 <header>
   <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
-  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li></ul></nav>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
 </header>
 <main>
   <div class="big">404</div>
