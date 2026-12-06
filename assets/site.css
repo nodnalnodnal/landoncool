@@ -71,3 +71,59 @@ input[type=search] { width: 100%; font: inherit; color: var(--fg); background: v
 input[type=search]:focus { border-color: var(--accent); }
 .btn { display: inline-block; font: inherit; font-size: .9rem; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .35rem .9rem; cursor: pointer; transition: color var(--speed), border-color var(--speed); }
 .btn:hover { color: var(--accent); border-color: var(--accent); text-decoration: none; }
+
+/* themes. auto follows your system, the button in the header cycles them */
+@media (prefers-color-scheme: light) {
+  :root[data-theme="auto"] { --bg: #faf7f0; --fg: #1d1a14; --accent: #a8740a; --accent-hover: #7a5406; --muted: #1d1a1499; --border: #1d1a1418; --card: #1d1a1405; --code: #1d1a140c; }
+}
+:root[data-theme="light"] { --bg: #faf7f0; --fg: #1d1a14; --accent: #a8740a; --accent-hover: #7a5406; --muted: #1d1a1499; --border: #1d1a1418; --card: #1d1a1405; --code: #1d1a140c; }
+:root[data-theme="terminal"] { --bg: #050805; --fg: #c6ffc6; --accent: #39ff14; --accent-hover: #a5ff8f; --muted: #c6ffc699; --border: #39ff1426; --card: #39ff1408; --code: #39ff1412; --font: "VT323", ui-monospace, monospace; --mono: "VT323", ui-monospace, monospace; }
+:root[data-theme="terminal"] { font-size: 19px; }
+:root[data-theme="terminal"] .pixelated { filter: sepia(1) hue-rotate(60deg) saturate(4); }
+html { background: var(--bg); color: var(--fg); }
+.theme-btn { font: inherit; font-size: .85rem; color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 6px; padding: .1rem .55rem; cursor: pointer; }
+.theme-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+/* # links next to headings */
+h2[id] { position: relative; scroll-margin-top: 1rem; }
+.anchor { color: var(--muted); margin-right: .45rem; font-weight: 400; text-decoration: none; opacity: .6; }
+.anchor:hover { color: var(--accent); opacity: 1; text-decoration: none; }
+
+/* boxes with a label on the border */
+fieldset { border: 1px solid var(--border); border-radius: 8px; padding: .4rem 1.1rem 1rem; margin: 1.6rem 0; background: var(--card); transition: box-shadow .4s, border-color .4s; }
+fieldset:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); box-shadow: 0 6px 28px -8px color-mix(in srgb, var(--accent) 35%, transparent); }
+legend { font-weight: 700; padding: 0 .4rem; color: var(--fg); }
+fieldset > p:last-child { margin-bottom: 0; }
+
+/* click to expand tables */
+details { margin: .35rem 0; }
+summary { cursor: pointer; }
+summary:hover, details[open] > summary { color: var(--accent); }
+summary::after { content: " (click to expand)"; color: var(--muted); font-size: .8em; }
+details[open] > summary::after { content: " (click to collapse)"; }
+.kv { border-collapse: collapse; margin: .4rem 0 .6rem; font-size: .92rem; width: 100%; }
+.kv td { padding: .2rem .5rem .2rem 0; vertical-align: top; border-bottom: 1px solid var(--border); }
+.kv td:first-child { color: var(--muted); white-space: nowrap; width: 1%; padding-right: 1.2rem; }
+
+/* little metadata row under the intro */
+.meta-row { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; color: var(--muted); font-size: .9rem; margin: -.4rem 0 1rem; }
+.meta-row b { color: var(--fg); font-weight: 500; }
+.status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); margin-right: .35rem; vertical-align: 1px; }
+.status-dot.online { background: #43b581; } .status-dot.idle { background: #faa61a; } .status-dot.dnd { background: #f04747; }
+
+/* countdown banner at the very top */
+.banner { background: var(--accent); color: var(--bg); text-align: center; font-weight: 700; font-size: .85rem; padding: .45rem 2.4rem; position: relative; }
+.banner b { font-family: var(--mono); }
+.banner button { position: absolute; right: .6rem; top: 50%; transform: translateY(-50%); background: none; border: 0; color: inherit; font: inherit; cursor: pointer; opacity: .7; }
+.banner button:hover { opacity: 1; }
+
+/* footer extras */
+footer { flex-direction: column; align-items: center; gap: .3rem; font-size: .85rem; }
+footer .muted { font-size: .78rem; }
+.cow-badge { display: inline-block; margin-top: .4rem; width: 132px; height: 32px; background: url(/assets/made-by-a-cow.svg) no-repeat center / contain; }
+.cow-badge:hover { background-image: url(/assets/moo.svg); }
+.copy-box { position: relative; }
+.copy-box code { display: block; white-space: pre-wrap; word-break: break-all; padding: .6rem .8rem; margin: .4rem 0; }
+.copy-box button { position: absolute; top: .3rem; right: .3rem; }
+.btn-sm { font: inherit; font-size: .8rem; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .15rem .6rem; cursor: pointer; }
+.btn-sm:hover { color: var(--accent); border-color: var(--accent); }

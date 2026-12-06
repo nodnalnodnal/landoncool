@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>til - landon.cool</title>
+<meta name="description" content="today i learned. stuff i figured out the hard way">
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/site.css">
+<script src="/assets/site.js"></script>
+<style>
+.til { list-style: none; margin: 0; padding: 0; }
+.til li { border-bottom: 1px solid var(--border); padding: 1rem 0; scroll-margin-top: 1rem; }
+.til li:target { background: var(--card); box-shadow: -12px 0 0 var(--card), 12px 0 0 var(--card); }
+.til .top { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.til h3 { margin: 0; font-size: 1.05rem; }
+.til time { color: var(--muted); font-size: .85rem; white-space: nowrap; }
+.til p { margin: .35rem 0 0; color: var(--muted); }
+.til .src { font-size: .85rem; }
+input[type=search] { width: 100%; font: inherit; color: var(--fg); background: var(--card); border: 1px solid var(--border); border-radius: 6px; padding: .5rem .8rem; margin-bottom: .5rem; outline: none; }
+input[type=search]:focus { border-color: var(--accent); }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+</header>
+<main>
+  <h2 id="til" style="margin-top:0">today i learned</h2>
+  <p class="muted">stuff i figured out the hard way so you dont have to</p>
+  <input type="search" id="q" placeholder="search" autocomplete="off">
+  <ul class="til" id="list"></ul>
+</main>
+<footer><span>made by landon (c) 2025-2026</span><span class="muted" id="weight"></span></footer>
+<script>
+// newest first. add one by putting a new line at the top
+const TIL = [
+  ['2026-12-05', 'a service worker sees every request its page makes', 'even ones for urls outside its scope. thats how /versions can load old css and scripts from the right commit', 'https://developer.mozilla.org/en-US/docs/Web/API/FetchEvent/clientId'],
+  ['2026-12-05', 'github pages can just not give you https', 'if the cert never shows up remove the custom domain and add it back. it requests a new one', 'https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/troubleshooting-custom-domains-and-github-pages'],
+  ['2026-12-05', 'unity games save to indexeddb not localstorage', 'so exporting localstorage alone loses all your progress. you have to dump the /idbfs database too', ''],
+  ['2026-12-05', 'your home ip can change without telling you', 'everything on my server went dark until i updated dns. namecheap has dynamic dns that just uses whatever ip the request came from', 'https://www.namecheap.com/support/knowledgebase/article.aspx/29/11/how-to-dynamically-update-the-hosts-ip-with-an-http-request/'],
+  ['2026-12-05', 'raw.githubusercontent.com serves html as plain text', 'on purpose. you cant host a page from it but you can fetch the files and serve them yourself', ''],
+  ['2026-12-05', 'lanyard turns your discord status into json', 'join their server and api.lanyard.rest gives anyone your live status. thats the dot on the homepage', 'https://github.com/Phineas/lanyard'],
+];
+const esc = s => s.replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 50);
+function draw() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  document.getElementById('list').innerHTML = TIL.filter(t => !q || (t[1] + ' ' + t[2]).toLowerCase().includes(q)).map(([d, t, n, src]) => {
+    const id = slug(t), date = new Date(d + 'T12:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toLowerCase();
+    return `<li id="${id}"><div class="top"><h3><a class="anchor" href="#${id}">#</a>${esc(t)}</h3><time datetime="${d}">${date}</time></div><p>${esc(n)}</p>${src ? `<a class="src" href="${esc(src)}">${esc(new URL(src).hostname.replace(/^www\./, ''))}</a>` : ''}</li>`;
+  }).join('') || '<li class="muted">nothing matches</li>';
+}
+document.getElementById('q').oninput = draw;
+draw();
+if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
+</script>
+</body>
+</html>
