@@ -59,8 +59,8 @@
 
   // notifications: a bell in the tray with how many are unread. click it for the list
   const bell = document.getElementById('trBell'), bellN = document.getElementById('trBellN'), panel = document.getElementById('bellPanel');
-  const ICON = { wall: '\u{1F4AC}', request: '\u{1F91D}', friend: '\u{1F91D}', flappy: '\u{1F426}', mention: '@', badge: '\u2605',
-    coins: CS.COIN, trade: '\u{1F0CF}', game: '\u{1F3AE}', forum: '\u{1F4CB}', like: '\u2665' };
+  const ICON = { wall: '&gt;', request: '+', friend: '+', flappy: '^', mention: '@', badge: '\u2605',
+    coins: CS.COIN, trade: '%', game: '#', forum: '=', like: '\u2665' };
   let notes = [];
   async function checkNotes() {
     if (!CS.token() || !bell) { if (bell) bell.hidden = true; return; }

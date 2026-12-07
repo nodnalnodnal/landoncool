@@ -1,75 +1,63 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>plain :: the programming language you write in words</title>
-<meta name="description" content="plain: a tiny programming language you write in regular words. download it free!!!">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>plain - landon.cool</title>
+<meta name="description" content="the programming language you write in regular words">
+<meta property="og:site_name" content="landon.cool">
+<meta property="og:title" content="plain">
+<meta property="og:description" content="the programming language you write in regular words">
+<meta property="og:url" content="https://landon.cool/plain.htm">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-body{margin:0;background:#000033;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#aaf 1px,transparent 1.5px);background-size:61px 53px,37px 41px;background-position:0 0,19px 23px;color:#fff;font-family:"Times New Roman",Times,serif;font-size:17px}
-.wrap{max-width:680px;margin:0 auto;padding:16px}
-h1{text-align:center;color:#ffff00;font-size:46px;margin:10px 0 0;text-shadow:3px 3px 0 #ff00ff;font-style:italic}
-.sub{text-align:center;color:#99ccff;margin:0 0 10px}
-h2{color:#ff9900;font-size:24px;margin:22px 0 8px;text-shadow:2px 2px 0 #660000}
-.mq{overflow:hidden;white-space:nowrap;color:#00ff00;font-family:Verdana,Tahoma,sans-serif}
-.mq span{display:inline-block;padding-left:100%;animation:mq 16s linear infinite}
-@keyframes mq{to{transform:translateX(-100%)}}
-hr{border:0;height:6px;background:repeating-linear-gradient(90deg,red 0 20px,orange 20px 40px,yellow 40px 60px,lime 60px 80px,cyan 80px 100px,blue 100px 120px,magenta 120px 140px)}
-.uc{background:repeating-linear-gradient(45deg,#ffd800 0 14px,#000 14px 28px);padding:4px;text-align:center;margin:14px 0}
-.uc span{background:#ffd800;color:#000;font:bold 14px Arial;padding:2px 8px}
-.dl{background:#c0c0c0;color:#000;border:3px outset #fff;padding:14px;text-align:center;margin:16px 0}
-.dl .big{display:inline-block;font:bold 22px Arial;color:#000;background:linear-gradient(#7fff7f,#00b300);border:3px outset #bfffbf;padding:10px 26px;text-decoration:none;margin:6px}
-.dl .big:active{border-style:inset}
-.dl .small{font:13px Arial;margin-top:8px}
-.dl .small a{color:#0000ee}.dl .small a:visited{color:#551a8b}
-.new{color:#ff0000;font:bold 14px Arial}
-.blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{visibility:hidden}}
-pre{background:#000;color:#33ff33;font:15px "Courier New",monospace;border:3px inset #666;padding:10px;overflow-x:auto;margin:8px 0;line-height:1.35}
-pre .c{color:#888}
-code{background:#000;color:#33ff33;font:15px "Courier New",monospace;padding:0 3px}
-table.w{width:100%;border-collapse:collapse;background:#000066;border:3px ridge #ccc;font-size:16px}
-table.w td{border:1px solid #336;padding:5px 8px;vertical-align:top}
-table.w td:first-child{font-family:"Courier New",monospace;color:#ffff66;white-space:nowrap}
-.hits{text-align:center;margin:18px 0 6px;font-size:14px}
-.dig{display:inline-block;background:#000;color:#33ff33;font:bold 20px "Courier New",monospace;border:2px inset #666;padding:0 3px;margin:0 1px}
-.badges{text-align:center;margin:10px 0}
-.badge{display:inline-block;width:88px;height:31px;box-sizing:border-box;border:2px outset #ddd;font:bold 10px/12px Verdana,Arial;padding:3px 2px;margin:2px;vertical-align:middle;text-align:center}
-a{color:#00ffff}a:visited{color:#ff66ff}
-.ft{text-align:center;font-size:13px;color:#aaa;margin:24px 0}
-@media (max-width:480px){h1{font-size:34px}table.w td:first-child{white-space:normal}}
+.toc a { display: inline-block; margin: .1em .4em .1em 0; }
+h3 { font-size: 1em; margin: 1.2em 0 .3em; color: var(--pink); }
+table.w { width: 100%; border-collapse: collapse; margin: .6em 0; }
+table.w th, table.w td { border: 2px solid var(--surface0); padding: .3em .6em; text-align: left; vertical-align: top; }
+table.w th { background: var(--crust); }
+table.w td:first-child { font-weight: 700; }
+ol li, ul li { margin: .25em 0; }
+.hc { color: var(--subtext0); font-size: .85em; margin-top: 1.6em; }
+#hc .dig { margin: 0 1px; }
+
+table.w td:first-child { font-weight: 400; color: var(--pink); white-space: nowrap; }
+@media (max-width: 480px) { table.w td:first-child { white-space: normal; } }
+.dlbox .small a { margin-right: .4em; }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-<h1>~*~ plain ~*~</h1>
-<p class="sub">the programming language you write in <b>regular words</b></p>
-<div class="mq"><span>no semicolons!!! no curly brackets!!! just type what you mean and plain figures it out!!! download now its free!!!</span></div>
-<hr>
-
-<div class="dl">
-  <b>plain v2.0</b> <span class="new blink">now written in plain!</span><br>
-  <a class="big" href="plain/plain.zip" download>download plain</a><br>
-  <div class="small">
-    zip has plain.plain, boot.py, hello.plain and examples.plain &nbsp;|&nbsp;
-    one at a time: <a href="plain/plain.plain" download>plain.plain</a> &middot; <a href="plain/boot.py" download>boot.py</a> &middot; <a href="plain/hello.plain" download>hello.plain</a> &middot; <a href="plain/examples.plain" download>examples.plain</a><br>
-    works on windows, mac, linux, probably your toaster<br>
-    <span class="new">NEW!!</span> <a href="plain/plain-vscode.vsix" download>vs code extension</a>: colors, a run button, and shows "playing plain" on discord. install it with extensions &gt; ... &gt; install from vsix
-  </div>
-</div>
-
-<h2>plain is written in plain</h2>
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/blog/">blog</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+</header>
+<main>
+<h2 id="plain" style="margin-top:0">plain</h2>
+<p class="page-sub">the programming language you write in regular words. no semicolons and no curly brackets</p>
+<fieldset class="dlbox"><legend>plain v2.0</legend>
+<p style="margin-top:0">now written in plain</p>
+<a class="bigbtn" href="plain/plain.zip" download>download plain</a>
+<p class="small">the zip has plain.plain, boot.py, hello.plain and examples.plain. one at a time: <a href="plain/plain.plain" download>plain.plain</a> <a href="plain/boot.py" download>boot.py</a> <a href="plain/hello.plain" download>hello.plain</a> <a href="plain/examples.plain" download>examples.plain</a></p>
+<p class="small">works on windows mac and linux. probably your toaster</p>
+<p class="small"><a href="plain/plain-vscode.vsix" download>vs code extension</a> adds colors, a run button and shows "playing plain" on discord. install it with extensions &gt; ... &gt; install from vsix</p>
+</fieldset>
+<h2 id="itself">plain is written in plain</h2>
 <p><code>plain.plain</code> is the whole language, written in plain itself. it reads your file, sorts it into blocks, and runs it. something has to start the very first plain program though, so <code>boot.py</code> is the starter. once plain.plain is going, its plain running plain.</p>
 <p>it can even run itself running your program:</p>
 <pre>python3 boot.py plain.plain plain.plain hello.plain</pre>
 
-<h2>how to run it</h2>
+<h2 id="run">how to run it</h2>
 <p>unzip it, open a terminal in that folder, and run one of the examples. on windows use <code>py</code> or <code>python</code> instead of <code>python3</code>.</p>
 <pre>python3 boot.py plain.plain hello.plain
 python3 boot.py plain.plain examples.plain</pre>
 <p>running <code>boot.py</code> by itself does nothing useful. you always hand it <code>plain.plain</code> and then your program.</p>
 
-<h2>write your own</h2>
+<h2 id="write">write your own</h2>
 <p>make a file called <code>mine.plain</code>:</p>
 <pre>ask "whats your name?" into name
 say "yo" name
@@ -80,7 +68,7 @@ end</pre>
 <pre>python3 boot.py plain.plain mine.plain</pre>
 <p>anything after the file name shows up in <code>the arguments</code>.</p>
 
-<h2>what it looks like</h2>
+<h2 id="looks">what it looks like</h2>
 <pre><span class="c"># lines starting with # are comments</span>
 to fib with n
   if n is less than 2 then give back n
@@ -107,7 +95,7 @@ otherwise
   say "keep grinding"
 end</pre>
 
-<h2>words it knows</h2>
+<h2 id="words">words it knows</h2>
 <table class="w">
 <tr><td>set x to 5</td><td>make a variable</td></tr>
 <tr><td>say hello name</td><td>print stuff. variable names get swapped for their value</td></tr>
@@ -127,21 +115,14 @@ end</pre>
 </table>
 <p>words plain doesnt recognize just get treated as text, so you barely ever need quotes. if something breaks it tells you the line number in normal english.</p>
 
-<div class="uc"><span>under construction: more words coming soon</span></div>
-
-<div class="hits">you are visitor number
-<span id="hc"></span></div>
-
-<div class="badges">
-  <span class="badge" style="background:#000;color:#33ff33">MADE IN<br>PLAIN</span>
-  <span class="badge" style="background:#306998;color:#ffd43b">WRITTEN IN<br>ITSELF</span>
-  <span class="badge" style="background:#fff;color:#000">BEST VIEWED<br>800x600</span>
-  <span class="badge" style="background:#c00;color:#fff">NO SEMI<br>COLONS</span>
-</div>
-
-<p class="ft"><a href="/">back to landon.cool</a> &middot; <a href="/guestbook/">sign my guestbook</a><br>&copy; 2026 landon.cool</p>
-
-</div>
+<p class="small">more words coming</p>
+<p class="hc">visitor <span id="hc"></span></p>
+</main>
+<footer>
+  <span><label for="cowmode">cow mode</label> <input type="checkbox" id="cowmode"> / made by landon (c) 2025-2026</span>
+  <span class="muted" id="weight"></span>
+  <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
+</footer>
 <script>
 (function(){
   var n = 1337;

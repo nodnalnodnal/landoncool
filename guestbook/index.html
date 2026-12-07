@@ -1,64 +1,69 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>sign my guestbook!!!</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>guestbook - landon.cool</title>
+<meta name="description" content="sign the landon.cool guestbook. you can draw a doodle too">
+<meta property="og:site_name" content="landon.cool">
+<meta property="og:title" content="guestbook">
+<meta property="og:description" content="sign the landon.cool guestbook. you can draw a doodle too">
+<meta property="og:url" content="https://landon.cool/guestbook/">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-body{margin:0;background:#000033;background-image:radial-gradient(#fff 1px,transparent 1.5px),radial-gradient(#aaf 1px,transparent 1.5px);background-size:61px 53px,37px 41px;background-position:0 0,19px 23px;color:#fff;font-family:"Times New Roman",Times,serif;font-size:17px}
-.wrap{max-width:640px;margin:0 auto;padding:16px}
-h1{text-align:center;color:#ffff00;font-size:40px;margin:10px 0;text-shadow:3px 3px 0 #ff00ff;font-style:italic}
-marquee,.mq{color:#00ff00;font-family:Verdana,Tahoma,sans-serif}
-.mq{overflow:hidden;white-space:nowrap}.mq span{display:inline-block;padding-left:100%;animation:mq 14s linear infinite}
-@keyframes mq{to{transform:translateX(-100%)}}
-hr{border:0;height:6px;background:repeating-linear-gradient(90deg,red 0 20px,orange 20px 40px,yellow 40px 60px,lime 60px 80px,cyan 80px 100px,blue 100px 120px,magenta 120px 140px)}
-.uc{background:repeating-linear-gradient(45deg,#ffd800 0 14px,#000 14px 28px);padding:4px;text-align:center;margin:14px 0}
-.uc span{background:#ffd800;color:#000;font:bold 14px Arial;padding:2px 8px}
-.hits{text-align:center;margin:14px 0;font-size:14px}
-.dig{display:inline-block;background:#000;color:#33ff33;font:bold 20px "Courier New",monospace;border:2px inset #666;padding:0 3px;margin:0 1px}
-table.f{background:#c0c0c0;color:#000;border:3px outset #fff;margin:0 auto;font-size:15px}
-table.f td{padding:4px}
-input,textarea{font:15px "Times New Roman",serif;width:260px;box-sizing:border-box}
-textarea{height:80px}
-button{font:bold 15px Arial;background:#c0c0c0;border:3px outset #fff;padding:3px 14px;cursor:pointer}
-button:active{border-style:inset}
-#err{color:#c00;font-weight:bold}
-.e{border:3px ridge #ccc;background:#000066;margin:12px 0;padding:8px 12px}
-.e .nm{color:#ff9900;font-weight:bold}
-.e .fr{color:#99ccff;font-size:14px}
-.e .dt{color:#888;font-size:13px;float:right}
-.e .ms{margin-top:6px;white-space:pre-wrap;word-wrap:break-word}
-.blink{animation:bl 1s steps(1) infinite}@keyframes bl{50%{visibility:hidden}}
-a{color:#00ffff}a:visited{color:#ff66ff}
-.ft{text-align:center;font-size:13px;color:#aaa;margin:30px 0}
-#pad{width:160px;height:160px;image-rendering:pixelated;background:#fff;border:2px inset #888;cursor:crosshair;touch-action:none;display:block}
-.pal{display:flex;flex-wrap:wrap;gap:2px;width:160px;margin-top:4px}
-.pal button{width:18px;height:18px;padding:0;border:2px outset #fff}
-.pal button.on{border:2px inset #000;outline:1px solid #000}
-.small{font-size:12px}
-.e canvas{float:left;width:64px;height:64px;image-rendering:pixelated;background:#fff;border:2px ridge #ccc;margin:0 10px 4px 0}
-.e:after{content:"";display:block;clear:both}
-.e .av{width:20px;height:20px;image-rendering:pixelated;vertical-align:-4px;margin-right:4px;background:#fff;border:1px solid #ccc}
-.e a.nm{text-decoration:none}.e a.nm:hover{text-decoration:underline}
-.e .ok{color:#6cf;font-size:12px}
+.f { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .6em .9em; align-items: start; }
+.f input:not([type=checkbox]), .f textarea { width: 100%; max-width: 360px; }
+.f textarea { height: 80px; }
+#hits .dig { margin: 0; }
+#asMeRow:not([hidden]) { display: block; margin-top: .3em; }
+#pad { width: 160px; height: 160px; image-rendering: pixelated; background: #fff; border: 2px solid var(--surface0); cursor: crosshair; touch-action: none; display: block; }
+.pal { display: flex; flex-wrap: wrap; gap: 2px; width: 160px; margin: .3em 0; }
+main .pal button { width: 18px; height: 18px; padding: 0; border: 1px solid var(--surface1); }
+main .pal button.on { outline: 2px solid var(--pink); outline-offset: 1px; }
+#clr { padding: .1em .6em; }
+#list { margin-top: 1.4em; }
+.e { border-bottom: 1px dashed var(--surface1); padding: .7em 0; }
+.e:last-child { border-bottom: 0; }
+.e .nm { color: var(--pink); font-weight: 700; }
+.e .fr { color: var(--subtext0); font-size: .9em; }
+.e .dt { color: var(--subtext0); font-size: .8em; float: right; }
+.e .ms { margin-top: .3em; white-space: pre-wrap; word-wrap: break-word; }
+.e canvas { float: left; width: 64px; height: 64px; image-rendering: pixelated; background: #fff; border: 2px solid var(--surface0); margin: 0 .7em .3em 0; }
+.e:after { content: ""; display: block; clear: both; }
+.e .av { width: 20px; height: 20px; image-rendering: pixelated; vertical-align: -4px; margin-right: .3em; }
+.e a.nm { text-decoration: none; } .e a.nm:hover { text-decoration: underline; }
+.e .ok { color: var(--blue); font-size: .75em; }
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>~*~ my guestbook ~*~</h1>
-<div class="mq"><span>welcome to my guestbook!!! please sign it!!! no spam or my cow will find you!!!</span></div>
-<hr>
-<div class="hits">you are visitor number<br><span id="hits"></span></div>
-<div class="uc"><span>always under construction</span></div>
-<table class="f"><tr><td>name:</td><td><input id="name" maxlength="40"><label id="asMeRow" class="small" hidden style="display:block;margin-top:3px"><input type="checkbox" id="asMe" checked style="width:auto"> sign as <span id="meName"></span></label></td></tr>
-<tr><td>where u from:</td><td><input id="from" maxlength="60"></td></tr>
-<tr><td valign="top">message:</td><td><textarea id="msg" maxlength="500"></textarea></td></tr>
-<tr><td valign="top">doodle:<br><span class="small">(optional)</span></td><td><canvas id="pad" width="16" height="16" aria-label="draw a doodle"></canvas><div class="pal" id="pal"></div><button type="button" id="clr" class="small" style="margin-top:4px;font-size:12px;padding:1px 8px">clear</button></td></tr>
-<tr><td></td><td><button id="sign">sign it</button> <span id="err"></span></td></tr></table>
-<hr>
-<div id="list"><p style="text-align:center">loading entries...</p></div>
-<div class="ft"><span class="blink">new!</span> best viewed in netscape navigator 4.0 at 800x600<br><a href="/">back to landon.cool</a></div>
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/blog/">blog</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+</header>
+<main>
+<h2 id="guestbook" style="margin-top:0">guestbook</h2>
+<p class="page-sub">sign it. no spam or the cow will find you. visitor number <span id="hits"></span></p>
+<fieldset class="sign"><legend>sign</legend>
+<div class="f">
+<label for="name">name</label><div><input id="name" maxlength="40"><label id="asMeRow" class="small" hidden><input type="checkbox" id="asMe" checked> sign as <span id="meName"></span></label></div>
+<label for="from">from</label><input id="from" maxlength="60">
+<label for="msg">message</label><textarea id="msg" maxlength="500"></textarea>
+<span>doodle<br><span class="small dim">optional</span></span><div><canvas id="pad" width="16" height="16" aria-label="draw a doodle"></canvas><div class="pal" id="pal"></div><button type="button" id="clr" class="small">clear</button></div>
+<span></span><div><button id="sign" class="go">sign it</button> <span id="err" class="err"></span></div>
 </div>
+</fieldset>
+<div id="list"><p class="dim">loading entries</p></div>
+</main>
+<footer>
+  <span><label for="cowmode">cow mode</label> <input type="checkbox" id="cowmode"> / made by landon (c) 2025-2026</span>
+  <span class="muted" id="weight"></span>
+  <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
+</footer>
 <script src="/cowspace/cs.js"></script>
 <script>
 const L=document.getElementById('list'),E=document.getElementById('err');
@@ -66,7 +71,7 @@ function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt
 function show(j,hit){
   if(hit){const h=document.getElementById('hits');h.innerHTML='';String(j.hits).padStart(6,'0').split('').forEach(d=>h.appendChild(el('span','dig',d)))}
   L.innerHTML='';
-  if(!j.entries.length){L.appendChild(el('p',null,'nobody has signed yet. be the first!!!'));return}
+  if(!j.entries.length){L.appendChild(el('p',null,'nobody has signed yet'));return}
   j.entries.forEach(x=>{const d=el('div','e');if(x.d)d.appendChild(doodle(x.d));d.appendChild(el('span','dt',new Date(x.t).toLocaleDateString()));if(x.u){const a=el('a','nm');a.href='/@'+encodeURIComponent(x.u);const im=document.createElement('img');im.className='av';im.alt='';im.src=CS.avatarUrl(x.avatar);a.append(im,x.name);d.appendChild(a);d.appendChild(el('span','ok',' \u2713'))}else d.appendChild(el('span','nm',x.name));if(x.from)d.appendChild(el('span','fr',' from '+x.from));d.appendChild(el('div','ms',x.msg));L.appendChild(d)});
 }
 // doodles: 16x16 pixels, each one a hex digit picking a color from PAL. 0 is blank
@@ -90,7 +95,7 @@ document.getElementById('sign').onclick=async()=>{
   const me=asMe();
   try{const r=await fetch('https://api.landon.cool/api/guestbook',{method:'POST',headers:{'content-type':'application/json',...(me?{authorization:'Bearer '+CS.token()}:{})},body:JSON.stringify(b)});const j=await r.json();
     if(!r.ok){E.textContent=j.error||'that didnt work';return}
-    document.getElementById('msg').value='';px.fill('0');paint();E.textContent='thx!!!';load(false);
+    document.getElementById('msg').value='';px.fill('0');paint();E.textContent='signed. thx';load(false);
   }catch(e){E.textContent='cant reach the server, try again later'}
 };
 // cowspace: logged in, you sign as yourself (with your avatar). untick the box to sign as a guest

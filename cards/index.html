@@ -1,40 +1,58 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>cow trading cards</title>
-<link rel="stylesheet" href="/assets/arcade.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cow cards - landon.cool</title>
+<meta name="description" content="collect and trade cow trading cards with moo coins">
+<meta property="og:site_name" content="landon.cool">
+<meta property="og:title" content="cow cards">
+<meta property="og:description" content="collect and trade cow trading cards with moo coins">
+<meta property="og:url" content="https://landon.cool/cards/">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/arcade-plain.css">
 <style>
 .cards{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 .cards .lccard{cursor:pointer}
-.cards .lccard.sel{outline:3px solid #f2c230;outline-offset:2px}
+.cards .lccard.sel{outline:3px solid var(--pink);outline-offset:2px}
 .packs{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .reveal .lccard{animation:flip .5s ease-out both}
 @keyframes flip{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.reveal .lccard{animation:none}}
-.pct{height:12px;background:#000;border:1px solid #333;margin:6px 0}
-.pct i{display:block;height:100%;background:linear-gradient(90deg,#8a8a8a,#3d7be0,#9b5de5,#d4a017)}
-.trade{border:2px solid #333;padding:8px;margin-bottom:8px;background:#0a0a0a}
+.pct{height:12px;background:var(--crust);border:1px solid var(--surface0);margin:6px 0}
+.pct i{display:block;height:100%;background:linear-gradient(90deg,var(--subtext0),#3d7be0,#9b5de5,#d4a017)}
+.trade{border:2px solid var(--surface0);padding:8px;margin-bottom:8px;background:var(--crust)}
 .trade .sides{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0}
 .trade .side{font-size:12px}
-.pick{max-height:420px;overflow:auto;border:1px solid #333;padding:6px}
+.pick{max-height:420px;overflow:auto;border:1px solid var(--surface0);padding:6px}
 .pick .lccard{zoom:.7}
-dialog{background:#151515;color:#efefef;border:2px solid #6a6a6a;max-width:min(560px,94vw)}
 </style>
 </head>
 <body>
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/blog/">blog</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+</header>
+<main>
+<h2 id="cards" style="margin-top:0">cow cards</h2>
+<p class="page-sub">open packs in the <a href="/shop/">shop</a>, sell extras and trade with friends</p>
+
 <div class="wrap">
   <div class="win"><div class="tb"><span id="title">your binder</span><span class="small" id="sum"></span></div><div class="in">
     <div class="pct"><i id="pctBar" style="width:0"></i></div>
     <div class="packs" id="packs"></div>
     <div class="err" id="err"></div>
   </div></div>
-  <div class="win" id="openWin" hidden><div class="tb"><span>new cards!</span><button class="btn" id="openClose">nice</button></div><div class="in"><div class="cards reveal" id="opened"></div></div></div>
+  <div class="win" id="openWin" hidden><div class="tb"><span>new cards</span><button class="btn" id="openClose">nice</button></div><div class="in"><div class="cards reveal" id="opened"></div></div></div>
   <div class="win" id="tradeWin" hidden><div class="tb"><span id="trades">trades</span></div><div class="in" id="tradeList"></div></div>
   <div class="win"><div class="tb"><span>cards</span><span class="small" id="tip">tap a card you have extras of to sell them</span></div><div class="in">
     <div class="tabs" id="filters"></div>
-    <div class="cards" id="binder">loading...</div>
+    <div class="cards" id="binder">loading</div>
   </div></div>
 </div>
 <dialog id="tradeDlg">
@@ -45,6 +63,12 @@ dialog{background:#151515;color:#efefef;border:2px solid #6a6a6a;max-width:min(5
   <div class="err" id="tdErr"></div>
   <div class="row"><button class="btn go" id="tdSend">send trade</button><button class="btn" id="tdCancel">cancel</button></div>
 </dialog>
+</main>
+<footer>
+  <span><label for="cowmode">cow mode</label> <input type="checkbox" id="cowmode"> / made by landon (c) 2025-2026</span>
+  <span class="muted" id="weight"></span>
+  <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
+</footer>
 <script src="/cowspace/cs.js"></script>
 <script src="/assets/arcade.js"></script>
 <script src="/assets/cards.js"></script>
@@ -113,7 +137,7 @@ async function trades() {
   if (!me) return;
   const j = await CS.api('/cards/trades');
   $('tradeWin').hidden = !j.trades.length;
-  const names = keys => keys.map(k => { const c = cat.by[LC_CARDS.base(k)]; return c ? esc(c.name) + (k.endsWith('*') ? ' ✦' : '') : 'retired card'; }).join(', ') || 'nothing';
+  const names = keys => keys.map(k => { const c = cat.by[LC_CARDS.base(k)]; return c ? esc(c.name) + (k.endsWith('*') ? ' (shiny)' : '') : 'retired card'; }).join(', ') || 'nothing';
   $('tradeList').innerHTML = j.trades.map(t => `<div class="trade"><b>${t.mine ? `you offered @${esc(t.to)}` : `@${esc(t.from)} offered you`}</b> <span class="small">${new Date(t.t).toLocaleString()}</span>
     <div class="sides"><div class="side"><b>${t.mine ? 'you give' : 'you get'}:</b> ${names(t.give)}</div><div class="side"><b>${t.mine ? 'you get' : 'you give'}:</b> ${names(t.get)}</div></div>
     <div class="row">${t.mine ? '' : `<button class="btn go" data-acc="${t.id}">accept</button>`}<button class="btn" data-dec="${t.id}">${t.mine ? 'cancel' : 'no thanks'}</button></div></div>`).join('');

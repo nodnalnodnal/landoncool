@@ -1,43 +1,67 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cow fm</title>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cow fm - landon.cool</title>
+<meta name="description" content="beats to moo to. everyone hears the same song at the same time">
+<meta property="og:site_name" content="landon.cool">
+<meta property="og:title" content="cow fm">
+<meta property="og:description" content="beats to moo to. everyone hears the same song at the same time">
+<meta property="og:url" content="https://landon.cool/radio/">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-html,body{margin:0;height:100%;overflow:hidden}
-body{background:#2a1f2d;color:#f3e3d0;font-family:Verdana,sans-serif;display:flex;align-items:center;justify-content:center}
-#rain{position:fixed;inset:0;z-index:0}
-.room{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 30px 22px;background:#3b2c3fcc;border:3px solid #120b13;box-shadow:6px 6px 0 #120b13;max-width:92vw;text-align:center}
-h1{margin:0;font-size:15px;letter-spacing:4px;opacity:.75}
-.cowbox{position:relative;width:210px;height:150px}
-#cow{width:200px;image-rendering:pixelated;position:absolute;left:5px;bottom:0;transform-origin:70% 100%}
-.hp{position:absolute;left:138px;top:6px;width:62px;height:36px;border:7px solid #111;border-bottom:none;border-radius:40px 40px 0 0;transform-origin:70% 100%}
-.hp:before,.hp:after{content:"";position:absolute;bottom:-14px;width:14px;height:20px;background:#e5577e;border:3px solid #111;border-radius:5px}
-.hp:before{left:-14px}.hp:after{right:-14px}
-.notes{position:absolute;inset:0;pointer-events:none}
-.notes span{position:absolute;font-size:20px;opacity:0;animation:float 3s ease-out forwards}
-@keyframes float{0%{opacity:0;transform:translate(0,0)}15%{opacity:1}100%{opacity:0;transform:translate(30px,-90px) rotate(20deg)}}
-#title{font-size:18px;font-weight:bold;min-height:1.3em}
-#artist{font-size:13px;opacity:.7;min-height:1.2em;margin-top:-8px}
-.prog{width:260px;height:6px;background:#120b13;border:2px solid #120b13}
-#bar{height:100%;width:0;background:#e5577e}
-.ctl{display:flex;align-items:center;gap:12px;font-size:12px}
-#play{font:inherit;font-size:15px;padding:8px 22px;border:3px solid #120b13;background:#e5577e;color:#120b13;cursor:pointer;box-shadow:3px 3px 0 #120b13;font-weight:bold}
-#play:active{transform:translate(3px,3px);box-shadow:none}
-input[type=range]{accent-color:#e5577e;width:90px}
-#msg{font-size:11px;opacity:.6;max-width:300px}
-.live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#e5577e;margin-right:6px;animation:bl 1.4s infinite}
-@keyframes bl{50%{opacity:.2}}
-a{position:fixed;bottom:10px;left:50%;transform:translateX(-50%);font-size:11px;color:inherit;opacity:.6;z-index:2}
-</style></head><body>
-<canvas id="rain"></canvas>
+.room { display: flex; flex-direction: column; align-items: center; gap: .8em; padding: 1.4em 1em; border: 2px solid var(--text); text-align: center; max-width: 380px; margin: 1.4em auto; }
+.onair { font-size: .8em; letter-spacing: .25em; color: var(--subtext0); }
+.cowbox { position: relative; width: 210px; height: 150px; }
+#cow { width: 200px; image-rendering: pixelated; position: absolute; left: 5px; bottom: 0; transform-origin: 70% 100%; }
+.hp { position: absolute; left: 138px; top: 6px; width: 62px; height: 36px; border: 7px solid #111; border-bottom: none; border-radius: 40px 40px 0 0; transform-origin: 70% 100%; }
+.hp:before, .hp:after { content: ""; position: absolute; bottom: -14px; width: 14px; height: 20px; background: var(--pink); border: 3px solid #111; border-radius: 5px; }
+.hp:before { left: -14px; } .hp:after { right: -14px; }
+.notes { position: absolute; inset: 0; pointer-events: none; }
+.notes span { position: absolute; font-size: 20px; opacity: 0; color: var(--pink); animation: float 3s ease-out forwards; }
+@keyframes float { 0% { opacity: 0; transform: translate(0, 0); } 15% { opacity: 1; } 100% { opacity: 0; transform: translate(30px, -90px) rotate(20deg); } }
+#title { font-size: 1.15em; font-weight: 700; min-height: 1.3em; }
+#artist { font-size: .85em; color: var(--subtext0); min-height: 1.2em; margin-top: -.5em; }
+.prog { width: 260px; max-width: 100%; height: 8px; background: var(--surface0); }
+#bar { height: 100%; width: 0; background: var(--pink); }
+.ctl { display: flex; align-items: center; gap: 1em; font-size: .85em; }
+.ctl label { display: flex; align-items: center; gap: .4em; }
+#play { font-size: 1.05em; padding: .4em 1.6em; }
+#msg { max-width: 300px; }
+.live { display: inline-block; width: .55em; height: .55em; background: var(--red); margin-right: .5em; animation: bl 1.4s infinite; }
+@keyframes bl { 50% { opacity: .2; } }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/blog/">blog</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+</header>
+<main>
+<h2 id="radio" style="margin-top:0">cow fm</h2>
+<p class="page-sub">beats to moo to. everyone hears the same thing at the same time</p>
+<canvas id="rain" hidden></canvas>
 <div class="room">
-  <h1><span class="live"></span>cow fm</h1>
+  <div class="onair"><span class="live"></span>on air</div>
   <div class="cowbox" id="cowbox"><img id="cow" src="/sprites/cow.png" alt="a cow with headphones"><div class="hp" id="hp"></div><div class="notes" id="notes"></div></div>
   <div id="title">beats to moo to</div>
-  <div id="artist">press play. everyone hears the same thing.</div>
+  <div id="artist">press play</div>
   <div class="prog"><div id="bar"></div></div>
-  <div class="ctl"><button id="play">play</button><label>vol <input id="vol" type="range" min="0" max="1" step=".01" value=".7"></label></div>
-  <div id="msg"></div>
+  <div class="ctl"><button id="play" class="go">play</button><label>vol <input id="vol" type="range" min="0" max="1" step=".01" value=".7"></label></div>
+  <div id="msg" class="small"></div>
 </div>
-<a href="/">leave</a>
+</main>
+<footer>
+  <span><label for="cowmode">cow mode</label> <input type="checkbox" id="cowmode"> / made by landon (c) 2025-2026</span>
+  <span class="muted" id="weight"></span>
+  <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
+</footer>
 <script>
 const $=id=>document.getElementById(id);
 const BASE=(new URLSearchParams(location.search).get('src')||'https://radio.landon.cool').replace(/\/$/,'');
@@ -91,4 +115,5 @@ fetch(BASE+'/playlist.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
 }).catch(()=>{$('msg').textContent='the radio is off right now. the cow is napping.';$('play').disabled=true});
 </script>
 <script src="/konami.js"></script>
-</body></html>
+</body>
+</html>

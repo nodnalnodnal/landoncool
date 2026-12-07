@@ -159,7 +159,7 @@ async function board(id, page) {
   document.title = j.board.name + ' - cow forums';
   $('page').innerHTML = crumbs(esc(j.board.name)) + `<div class="box"><h2>${esc(j.board.name)} <span class="small" style="color:#fff">${j.total} threads</span></h2>
     <table><tr><th>thread</th><th>replies</th><th>last post</th></tr>
-    ${j.threads.map(t => `<tr><td>${t.pinned ? '<span class="pin">\u{1F4CC} pinned</span> ' : ''}${t.locked ? '<span class="lock">\u{1F512}</span> ' : ''}${t.poll ? '<span class="small">[poll]</span> ' : ''}<a class="bname" style="font-size:13px" href="?t=${t.id}">${esc(t.title)}</a>
+    ${j.threads.map(t => `<tr><td>${t.pinned ? '<span class="pin">[pinned]</span> ' : ''}${t.locked ? '<span class="lock">[locked]</span> ' : ''}${t.poll ? '<span class="small">[poll]</span> ' : ''}<a class="bname" style="font-size:13px" href="?t=${t.id}">${esc(t.title)}</a>
       <div class="small">by ${t.by.u ? `<a href="/@${encodeURIComponent(t.by.u)}">${esc(t.by.name)}</a>` : esc(t.by.name)}${t.by.npc ? ' (npc)' : ''} &middot; ${esc(t.preview.slice(0, 80))}</div></td>
       <td class="n">${t.replies}</td><td class="small">${ago(t.last)}<br>${t.lastBy ? 'by ' + esc(t.lastBy) : ''}</td></tr>`).join('') || '<tr><td class="small" colspan="3">no threads yet. start one!</td></tr>'}</table>
     ${pager(j.total, 25, page, i => `?b=${id}&page=${i}`)}</div>
@@ -184,14 +184,14 @@ async function thread(id, page) {
     return `<div class="box poll"><h2>poll: ${esc(j.poll.q)}</h2><div class="in">${j.poll.opts.map((o, i) => `<div class="opt">${voted ? '' : `<button class="btn sec" data-vote="${i}">vote</button> `}${esc(o.t)}${j.poll.mine === i ? ' <b>(your vote)</b>' : ''}
       <div class="bar"><i style="width:${100 * o.n / tot}%"></i><span>${o.n} vote${o.n === 1 ? '' : 's'}</span></div></div>`).join('')}</div></div>`; })() : '';
   $('page').innerHTML = crumbs(`<a href="?b=${j.board.id}">${esc(j.board.name)}</a>`, esc(t.title)) + poll +
-    `<div class="box"><h2><span>${t.pinned ? '\u{1F4CC} ' : ''}${t.locked ? '\u{1F512} ' : ''}${esc(t.title)}</span><span class="small" style="color:#fff">${t.views} views &middot; ${t.replies} replies
+    `<div class="box"><h2><span>${t.pinned ? '[pinned] ' : ''}${t.locked ? '[locked] ' : ''}${esc(t.title)}</span><span class="small" style="color:#fff">${t.views} views &middot; ${t.replies} replies
       ${j.canPin ? ' <button class="btn" id="pinB" style="font-size:10px;padding:1px 6px">pin for a day</button>' : ''}${j.canMod ? ` <button class="btn sec" id="lockB" style="font-size:10px;padding:1px 6px">${t.locked ? 'unlock' : 'lock'}</button>` : ''}</span></h2>
     ${pager(j.total, 20, page, i => `?t=${id}&page=${i}`)}
     <div>${j.posts.map(p => `<div class="post" id="p${p.id}"><div class="who">${author(p.by)}</div><div class="body">
       <div class="meta"><span>${when(p.t)}${p.edited ? ' (edited)' : ''}</span><a href="#p${p.id}">#${p.id}</a></div>
       <div class="msg">${bb(p.msg)}</div>${p.d ? `<img class="doodle" src="${doodleUrl(p.d)}" alt="doodle">` : ''}
       ${p.by.sig ? `<div class="sig">${bb(p.by.sig)}</div>` : ''}
-      <div class="acts">${['cow', 'fire', 'lol'].map(r => `<button data-react="${r}" data-post="${p.id}" class="${p.mine.includes(r) ? 'on' : ''}" ${me ? '' : 'disabled title="log in to react"'}>${{ cow: '\u{1F404}', fire: '\u{1F525}', lol: '\u{1F602}' }[r]} ${p.reacts[r] || ''}</button>`).join('')}
+      <div class="acts">${['cow', 'fire', 'lol'].map(r => `<button data-react="${r}" data-post="${p.id}" class="${p.mine.includes(r) ? 'on' : ''}" ${me ? '' : 'disabled title="log in to react"'}>${{ cow: 'moo', fire: 'fire', lol: 'lol' }[r]} ${p.reacts[r] || ''}</button>`).join('')}
         ${t.locked ? '' : `<button data-quote="${p.id}">quote</button>`}${p.canEdit ? `<button data-edit="${p.id}">edit</button>` : ''}${p.canDelete ? `<button class="x" data-del="${p.id}">delete${p.first ? ' thread' : ''}</button>` : ''}</div>
     </div></div>`).join('')}</div>${pager(j.total, 20, page, i => `?t=${id}&page=${i}`)}</div>
     <div class="box"><h2>reply</h2><div class="in">${t.locked ? 'this thread is locked' : editor('ed', !me) + '<div class="row"><button class="btn" id="go">post reply</button> <span class="err" id="err"></span></div>'}</div></div>`;
@@ -209,7 +209,7 @@ async function thread(id, page) {
   $('page').onclick = async e => {
     const b = e.target.closest('button'); if (!b) return;
     try {
-      if (b.dataset.react) { const r = await call('/react', { post: Number(b.dataset.post), r: b.dataset.react }); const box = b.parentNode; ['cow', 'fire', 'lol'].forEach(k => { const x = box.querySelector(`[data-react=${k}]`); x.innerHTML = `${{ cow: '\u{1F404}', fire: '\u{1F525}', lol: '\u{1F602}' }[k]} ${r.reacts[k] || ''}`; x.classList.toggle('on', r.mine.includes(k)); }); }
+      if (b.dataset.react) { const r = await call('/react', { post: Number(b.dataset.post), r: b.dataset.react }); const box = b.parentNode; ['cow', 'fire', 'lol'].forEach(k => { const x = box.querySelector(`[data-react=${k}]`); x.innerHTML = `${{ cow: 'moo', fire: 'fire', lol: 'lol' }[k]} ${r.reacts[k] || ''}`; x.classList.toggle('on', r.mine.includes(k)); }); }
       else if (b.dataset.quote) { const p = posts[b.dataset.quote], ta = $('ed').querySelector('[data-f=msg]'); ta.value += `[quote=${p.by.name}]${p.msg.replace(/\[quote[\s\S]*?\[\/quote\]/gi, '').trim().slice(0, 500)}[/quote]\n`; ta.focus(); ta.scrollIntoView({ block: 'center' }); }
       else if (b.dataset.edit) { const p = posts[b.dataset.edit], m = prompt('edit your post', p.msg); if (m === null) return; await call('/edit', { post: p.id, msg: m }); thread(id, page); }
       else if (b.dataset.del) { if (!confirm('delete this?')) return; const r = await call('/delete', { post: Number(b.dataset.del) }); r.threadGone ? location.href = `?b=${j.board.id}` : thread(id, page); }

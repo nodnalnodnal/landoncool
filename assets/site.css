@@ -170,3 +170,33 @@ body > footer > .cow-badge { opacity: .8; }
 :root:has(#cowmode:checked) .title span::after { content: " (moo)"; color: var(--subtext0); font-size: .5em; }
 #cowmode { accent-color: var(--pink); vertical-align: middle; cursor: pointer; }
 label[for="cowmode"] { cursor: pointer; }
+
+/* tool pages: forms, tables, little helpers */
+main input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]), main select, main textarea { font: inherit; font-size: .95em; color: var(--text); background: var(--base); border: 2px solid var(--surface0); padding: .35em .6em; outline: none; max-width: 100%; border-radius: 0; }
+main input:focus, main select:focus, main textarea:focus { border-color: var(--pink); }
+main input[type=file] { font: inherit; font-size: .9em; color: var(--subtext0); }
+main input[type=range], main input[type=checkbox], main input[type=radio] { accent-color: var(--pink); }
+main button { font: inherit; font-size: .9em; color: var(--text); background: var(--surface0); border: 0; border-radius: 0; padding: .35em .9em; cursor: pointer; }
+main button:hover:not(:disabled) { background: var(--pink); color: var(--base); }
+main button:disabled { opacity: .45; cursor: default; }
+main button.on, main button.go, main .btn.go, main .btn.gold, main .btn.on { background: var(--pink); color: var(--base); font-weight: 700; }
+main pre { overflow: auto; background: var(--crust); border: 2px solid var(--surface0); padding: .9em 1.1em; font-family: var(--mono); font-size: .9em; line-height: 1.4; }
+main pre .c { color: var(--subtext0); }
+.page-sub { color: var(--subtext0); margin-top: -.4em; }
+.dim { color: var(--subtext0); }
+.small { font-size: .85em; color: var(--subtext0); }
+.row { display: flex; gap: .5em; align-items: center; flex-wrap: wrap; }
+.err { color: var(--red); min-height: 1.2em; }
+.ok { color: var(--green); }
+.hidden { display: none; }
+table.data { width: 100%; border-collapse: collapse; margin: .6em 0 1em; }
+table.data th { text-align: left; color: var(--subtext0); border-bottom: 2px solid var(--surface0); padding: .3em .6em .3em 0; }
+table.data td { border-bottom: 1px dashed var(--surface1); padding: .35em .6em .35em 0; vertical-align: top; }
+table.data td:first-child { font-weight: 700; }
+.y { color: var(--green); font-weight: 700; } .n { color: var(--red); font-weight: 700; }
+fieldset.warn { border-color: var(--red); }
+fieldset.warn legend { color: var(--red); }
+.bigbtn, .bigbtn:visited { display: inline-block; background: var(--pink); color: var(--base); padding: .5em 1.4em; font-weight: 700; text-decoration: none; }
+.bigbtn:hover { background: var(--rosewater); color: var(--base); }
+.dig { display: inline-block; background: var(--crust); color: var(--pink); font-family: var(--mono); border: 1px solid var(--surface0); padding: 0 .25em; margin: 0 1px; }
+[hidden] { display: none !important; }

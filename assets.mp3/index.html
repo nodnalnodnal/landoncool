@@ -1,49 +1,61 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>landon.cool assets</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>assets - landon.cool</title>
+<meta name="description" content="every file on landon.cool that isnt a page">
+<meta property="og:site_name" content="landon.cool">
+<meta property="og:title" content="assets">
+<meta property="og:description" content="every file on landon.cool that isnt a page">
+<meta property="og:url" content="https://landon.cool/assets.mp3/">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-body{margin:0;background:#e9e9e9;font:13px Verdana,Geneva,sans-serif;color:#000}
-.wrap{max-width:900px;margin:16px auto;background:#fff;border:1px solid #999}
-h1{font:bold 20px Verdana,sans-serif;margin:0;padding:12px 16px;border-bottom:1px solid #999;background:#d6dde8}
-h1 small{font-weight:normal;font-size:12px;color:#555;display:block;margin-top:2px}
-h2{font:bold 14px Verdana,sans-serif;margin:0 0 10px}
-section{padding:14px 16px;border-bottom:1px solid #ccc}
-section:last-child{border-bottom:0}
-.bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;padding:10px 16px;border-bottom:1px solid #ccc;background:#f4f4f4;position:sticky;top:0;z-index:1}
-.bar input{flex:1 1 200px;font:13px Verdana;padding:4px 6px;border:1px solid #999}
-.bar button{font:12px Verdana;padding:3px 8px;cursor:pointer;background:#fff;border:1px solid #999}
-.bar button.on{background:#000;color:#fff;border-color:#000}
-.count{float:right;font-weight:normal;color:#777;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
-.grid a{display:block;border:1px solid #ccc;padding:6px;text-decoration:none;color:#000;background:#fafafa;min-width:0}
-.grid a:hover{border-color:#0033cc}
-.thumb{height:90px;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(#eee 0 25%,#fff 0 50%) 0 0/12px 12px}
-.thumb img{max-width:100%;max-height:90px;image-rendering:pixelated}
-.list{list-style:none;margin:0;padding:0}
-.list li{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:5px 0;border-bottom:1px dotted #ddd}
-.list a{color:#0033cc;word-break:break-all;flex:1 1 220px}
-.list audio{height:28px;flex:0 1 260px;max-width:100%}
-.name{font-size:11px;word-break:break-all;margin-top:4px}
-.size{color:#777;font-size:11px;white-space:nowrap}
-.dim{color:#666}
-.links{text-align:center;color:#888;font-size:11px;margin:10px}
-.links a{color:#666}
+.bar { display: flex; gap: .5em; flex-wrap: wrap; align-items: center; padding: .6em 0; position: sticky; top: 0; z-index: 1; background: var(--base); border-bottom: 2px solid var(--surface0); margin-bottom: .6em; }
+.bar input { flex: 1 1 200px; }
+.bar button { font-size: .8em; background: none; color: var(--subtext0); border: 2px solid var(--surface0); padding: .15em .6em; }
+.bar button.on { background: var(--pink); color: var(--base); border-color: var(--pink); }
+section { padding: .8em 0; border-bottom: 1px dashed var(--surface1); }
+section:last-child { border-bottom: 0; }
+section h2 { font-size: 1.1em; margin: 0 0 .6em; }
+.count { float: right; font-weight: 400; color: var(--subtext0); font-size: .8em; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .5em; }
+.grid a { display: block; border: 2px solid var(--surface0); padding: .4em; text-decoration: none; color: var(--text); min-width: 0; }
+.grid a:hover { border-color: var(--pink); }
+.thumb { height: 90px; display: flex; align-items: center; justify-content: center; background: repeating-conic-gradient(var(--surface0) 0 25%, var(--crust) 0 50%) 0 0 / 12px 12px; }
+.thumb img { max-width: 100%; max-height: 90px; image-rendering: pixelated; }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: flex; gap: .7em; align-items: center; flex-wrap: wrap; padding: .3em 0; border-bottom: 1px dashed var(--surface1); }
+.list a { word-break: break-all; flex: 1 1 220px; }
+.list audio { height: 28px; flex: 0 1 260px; max-width: 100%; }
+.name { font-size: .75em; word-break: break-all; margin-top: .3em; }
+.size { color: var(--subtext0); font-size: .75em; white-space: nowrap; }
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>landon.cool assets<small id="sum">every single file on the site that isn't a page</small></h1>
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/blog/">blog</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+</header>
+<main>
+<h2 id="assets" style="margin-top:0">assets</h2>
+<p class="page-sub" id="sum">every single file on the site that isnt a page</p>
 <div class="bar">
-<input id="q" placeholder="search..." aria-label="search" autocomplete="off" spellcheck="false">
+<input id="q" placeholder="search" aria-label="search" autocomplete="off" spellcheck="false">
 <span id="kinds"></span>
 </div>
-<div id="out"><section class="dim">loading...</section></div>
-</div>
-<div class="links"><a href="/webring.jpg/">webring</a> &middot; <a href="/">back to landon.cool</a></div>
-
+<div id="out"><section class="dim">loading</section></div>
+</main>
+<footer>
+  <span><label for="cowmode">cow mode</label> <input type="checkbox" id="cowmode"> / made by landon (c) 2025-2026</span>
+  <span class="muted" id="weight"></span>
+  <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
+</footer>
 <script>
 const $ = id => document.getElementById(id);
 const NAMES = { image: 'images', audio: 'sounds', video: 'videos', font: 'fonts', code: 'code', other: 'other' };
