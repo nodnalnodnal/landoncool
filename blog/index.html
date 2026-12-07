@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>blog - landon.cool</title>
+<meta name="description" content="landon's blog. stuff i built and how">
+<meta property="og:title" content="landon's blog">
+<meta property="og:description" content="stuff i built and how">
+<meta property="og:url" content="https://landon.cool/blog/">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta property="og:site_name" content="landon.cool">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<link rel="alternate" type="application/rss+xml" title="landon's blog" href="/blog/feed.xml">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.post { margin: 0 0 1.6em; }
+.post .by { color: var(--subtext0); font-size: .9em; }
+.post p { margin: .2em 0 .4em; }
+.post .kv { font-size: .9em; }
+.tags a { margin-right: .6em; }
+#sort label { margin-right: 1em; cursor: pointer; }
+#sort { margin-bottom: 1.2em; }
+.filter { margin-bottom: 1em; }
+article.full { line-height: 1.65; }
+article.full h1 { font-size: 1.8em; margin-bottom: .2em; }
+article.full h2 { font-size: 1.3em; margin-top: 1.6em; }
+article.full img { max-width: 100%; }
+article.full li { margin: .3em 0; }
+.date { border-bottom: 1px dotted var(--subtext0); cursor: help; }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/blog/" class="on">blog</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+</header>
+<main id="main">
+  <div id="list">
+    <h2 id="posts" style="margin-top:0">blog</h2>
+    <p>stuff i built and how i built it<br>theres also an <a href="/blog/feed.xml">rss feed</a></p>
+    <form id="sort">sort by <label><input type="radio" name="sort" value="date" checked> date</label> <label><input type="radio" name="sort" value="name"> name</label></form>
+    <p class="filter" id="filter" hidden></p>
+    <div id="posts-list"><p class="muted">loading</p></div>
+  </div>
+  <article class="full" id="post" hidden></article>
+</main>
+<footer>
+  <span><label for="cowmode">cow mode</label> <input type="checkbox" id="cowmode"> / made by landon (c) 2025-2026</span>
+  <span class="muted" id="weight"></span>
+  <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
+</footer>
+<script src="/assets/vendor/marked.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+// exact time shows when you hover a date
+const when = d => `<span class="date" title="${new Date(d).toLocaleString()}">${new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toLowerCase()}</span>`;
+const tagLinks = tags => (tags || []).map(t => `<a href="?tag=${encodeURIComponent(t)}" title="every post tagged ${esc(t)}">${esc(t)}</a>`).join('');
+let POSTS = [];
+
+function list() {
+  const params = new URLSearchParams(location.search), tag = params.get('tag');
+  const by = document.querySelector('#sort input:checked').value;
+  let ps = POSTS.filter(p => !tag || (p.tags || []).includes(tag));
+  ps.sort((a, b) => by === 'name' ? a.title.localeCompare(b.title) : new Date(b.date) - new Date(a.date));
+  $('filter').hidden = !tag;
+  if (tag) $('filter').innerHTML = `only posts tagged <b>${esc(tag)}</b> (<a href="./">show all</a>)`;
+  $('posts-list').innerHTML = ps.map(p => `<div class="post">
+    <a href="?p=${encodeURIComponent(p.slug)}"><b>${esc(p.title)}</b></a> <span class="by">by landon</span>
+    <p>${esc(p.description || '')}</p>
+    <table class="kv"><tr><td>written</td><td>${when(p.date)}</td></tr>${p.modified && p.modified !== p.date ? `<tr><td>last modified</td><td>${when(p.modified)}</td></tr>` : ''}<tr><td>tags</td><td class="tags">${tagLinks(p.tags)}</td></tr></table>
+  </div>`).join('') || '<p class="muted">no posts here yet</p>';
+}
+
+async function show(slug) {
+  const p = POSTS.find(x => x.slug === slug);
+  if (!p) { $('post').hidden = false; $('list').hidden = true; $('post').innerHTML = '<p>that post doesnt exist. <a href="./">all posts</a></p>'; return; }
+  const md = await (await fetch(`posts/${encodeURIComponent(slug)}.md`)).text();
+  document.title = p.title + ' - landon.cool';
+  $('list').hidden = true; $('post').hidden = false;
+  $('post').innerHTML = `<p><a href="./">back to the blog</a></p><h1>${esc(p.title)}</h1>
+    <table class="kv"><tr><td>written</td><td>${when(p.date)}</td></tr>${p.modified && p.modified !== p.date ? `<tr><td>last modified</td><td>${when(p.modified)}</td></tr>` : ''}<tr><td>tags</td><td class="tags">${tagLinks(p.tags)}</td></tr></table>
+    <hr style="border:0;border-top:2px solid var(--surface0);margin:1.4em 0">${marked.parse(md)}`;
+}
+
+fetch('posts.json').then(r => r.json()).then(ps => {
+  POSTS = ps;
+  const slug = new URLSearchParams(location.search).get('p');
+  if (slug) show(slug); else list();
+}).catch(() => { $('posts-list').innerHTML = '<p class="muted">couldnt load the posts</p>'; });
+$('sort').onchange = list;
+</script>
+</body>
+</html>

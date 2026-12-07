@@ -1,19 +1,19 @@
-/* the plain pages. look borrowed from slonk.ing (catppuccin colors, monospace, one centered panel) */
+/* the plain pages. layout borrowed from slonk.ing (monospace, one centered panel) with the original colors */
 :root {
-  /* catppuccin mocha */
-  --base: #1e1e2e; --crust: #11111b; --surface0: #313244; --surface1: #45475a;
-  --text: #cdd6f4; --subtext0: #a6adc8; --subtext1: #bac2de;
-  --pink: #f5c2e7; --rosewater: #f5e0dc; --blue: #89b4fa; --mauve: #cba6f7;
-  --green: #a6e3a1; --yellow: #f9e2af; --red: #f38ba8;
+    /* the original dark and gold */
+  --base: #141211; --crust: #0b0a09; --surface0: #2a2622; --surface1: #3a352f;
+  --text: #ffffff; --subtext0: #9b958c; --subtext1: #cfc9bf;
+  --pink: #f5c542; --rosewater: #ffd97a; --blue: #ffd97a; --mauve: #f5c542;
+  --green: #43b581; --yellow: #faa61a; --red: #f04747;
   --font: "Hack", "JetBrains Mono", ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
   --mono: var(--font);
   color-scheme: dark;
 }
-/* catppuccin latte */
+/* light version of it */
 @media (prefers-color-scheme: light) {
-  :root[data-theme="auto"] { --base: #eff1f5; --crust: #dce0e8; --surface0: #ccd0da; --surface1: #bcc0cc; --text: #4c4f69; --subtext0: #6c6f85; --subtext1: #5c5f77; --pink: #ea76cb; --rosewater: #dc8a78; --blue: #1e66f5; --mauve: #8839ef; --green: #40a02b; --yellow: #df8e1d; --red: #d20f39; color-scheme: light; }
+  :root[data-theme="auto"] { --base: #faf7f0; --crust: #ece5d6; --surface0: #e6dfcf; --surface1: #d6ccb8; --text: #1d1a14; --subtext0: #6e675c; --subtext1: #4a443b; --pink: #a8740a; --rosewater: #7a5406; --blue: #7a5406; --mauve: #a8740a; --green: #2f8f5b; --yellow: #b7791f; --red: #c0392b; color-scheme: light; }
 }
-:root[data-theme="light"] { --base: #eff1f5; --crust: #dce0e8; --surface0: #ccd0da; --surface1: #bcc0cc; --text: #4c4f69; --subtext0: #6c6f85; --subtext1: #5c5f77; --pink: #ea76cb; --rosewater: #dc8a78; --blue: #1e66f5; --mauve: #8839ef; --green: #40a02b; --yellow: #df8e1d; --red: #d20f39; color-scheme: light; }
+:root[data-theme="light"] { --base: #faf7f0; --crust: #ece5d6; --surface0: #e6dfcf; --surface1: #d6ccb8; --text: #1d1a14; --subtext0: #6e675c; --subtext1: #4a443b; --pink: #a8740a; --rosewater: #7a5406; --blue: #7a5406; --mauve: #a8740a; --green: #2f8f5b; --yellow: #b7791f; --red: #c0392b; color-scheme: light; }
 :root[data-theme="terminal"] { --base: #050805; --crust: #000; --surface0: #123312; --surface1: #1d4d1d; --text: #c6ffc6; --subtext0: #8fd18f; --subtext1: #a8e8a8; --pink: #39ff14; --rosewater: #a5ff8f; --blue: #39ff14; --mauve: #2fd10f; --font: "VT323", ui-monospace, monospace; font-size: 19px; }
 :root[data-theme="terminal"] .pixelated { filter: sepia(1) hue-rotate(60deg) saturate(4); }
 
@@ -59,7 +59,6 @@ pre > code { display: block; border: 2px solid var(--surface0); padding: 1.25em 
 blockquote { margin-left: 1em; padding-left: 1.5em; border-left: .5em solid var(--rosewater); }
 .pixelated { image-rendering: crisp-edges; image-rendering: pixelated; }
 .muted { color: var(--subtext0); }
-.divider::before { content: " 〜 "; user-select: none; }
 
 /* header: title then links */
 body > header h1 { margin: 0; font-size: 2em; }
@@ -67,8 +66,7 @@ body > header h1 { margin: 0; font-size: 2em; }
 .title:visited { color: var(--text); }
 .title:hover { color: var(--pink); }
 .title img { width: 40px; height: 40px; }
-nav ul { display: flex; flex-wrap: wrap; align-items: center; margin: .6em 0 0; padding: 0; list-style: none; }
-nav li + li::before { content: " 〜 "; white-space: pre; user-select: none; color: var(--subtext0); }
+nav ul { display: flex; flex-wrap: wrap; align-items: center; gap: .3em 1.4em; margin: .6em 0 0; padding: 0; list-style: none; }
 nav a, nav a:visited { color: var(--pink); }
 nav a.on { color: var(--text); font-weight: 700; text-decoration: none; }
 .theme-btn { font: inherit; font-size: .85em; color: var(--subtext0); background: var(--surface0); border: 0; padding: .1em .5em; cursor: pointer; }
@@ -163,3 +161,12 @@ body > footer > .cow-badge { opacity: .8; }
 .copy-box { position: relative; }
 .copy-box code { display: block; padding: .6em .8em; margin: .4em 0; }
 .copy-box button { position: absolute; top: .3em; right: .3em; }
+
+/* cow mode. the checkbox in the footer, no js at all */
+:root:has(#cowmode:checked)::after {
+  content: ""; position: fixed; inset: 0; z-index: 1000; pointer-events: none; opacity: .16;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cpath d='M30 40c20-25 60-20 70 5s-10 50-40 45-45-25-30-50zM170 20c30-10 60 10 55 35s-40 30-60 15-20-40 5-50zM120 130c25-15 70-5 70 25s-35 45-65 35-35-45-5-60zM20 180c15-20 50-15 55 10s-20 40-40 35-30-25-15-45zM200 200c20-10 45 5 40 25s-30 25-45 15-15-30 5-40z' fill='%23000'/%3E%3C/svg%3E") repeat;
+}
+:root:has(#cowmode:checked) .title span::after { content: " (moo)"; color: var(--subtext0); font-size: .5em; }
+#cowmode { accent-color: var(--pink); vertical-align: middle; cursor: pointer; }
+label[for="cowmode"] { cursor: pointer; }

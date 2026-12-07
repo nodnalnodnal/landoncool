@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0">
+  <channel>
+    <title>landon's blog</title>
+    <link>https://landon.cool/blog/</link>
+    <description>stuff i built and how</description>
+    <language>en</language>
+    <item>
+      <title>how /versions works</title>
+      <link>https://landon.cool/blog/?p=how-versions-works</link>
+      <guid>https://landon.cool/blog/?p=how-versions-works</guid>
+      <description>every old version of this site still runs and it took one service worker to pull off</description>
+      <pubDate>Sat, 05 Dec 2026 18:30:00 -0500</pubDate>
+      <category>webdev</category>
+      <category>landon.cool</category>
+    </item>
+  </channel>
+</rss>

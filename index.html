@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>home - landon.cool</title>
 <meta name="description" content="landon's website. minecraft tools, browser games, cowspace and a lot of small dumb pages">
-<meta name="theme-color" content="#1e1e2e">
+<meta property="og:site_name" content="landon.cool">
+<meta property="og:title" content="landon.cool">
+<meta property="og:description" content="landon's website. minecraft tools, browser games, cowspace and a lot of small dumb pages">
+<meta property="og:url" content="https://landon.cool/">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta name="twitter:card" content="summary">
+<meta name="keywords" content="landon, mrcowlord, nodnalnodnal, landon.cool, minecraft, cowspace, browser games, minecraft commands">
+<meta name="theme-color" content="#f5c542">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js"></script>
@@ -27,10 +34,12 @@
 </script>
 </head>
 <body>
+<!-- hi devtools person. everything on this site is on github at nodnalnodnal/landoncool so you dont have to dig -->
+<!-- the old desktop homepage is still alive at /versions if you miss it -->
 <div class="banner" id="banner" hidden><span id="bannerText"></span> <b id="bannerTime"></b><button id="bannerX" aria-label="close">x</button></div>
 <header>
   <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
-  <nav><ul><li><a href="/" class="on">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+  <nav><ul><li><a href="/" class="on">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/blog/">blog</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
 </header>
 <main>
   <article>
@@ -73,6 +82,7 @@
   </section>
 
   <fieldset id="specs"><legend>specs</legend>
+    <!-- no longer mine: the chromebook. it knows what it did -->
     <details><summary>cow (main pc)</summary><table class="kv">
       <tr><td>cpu</td><td>ryzen 7 9700x</td></tr>
       <tr><td>gpu</td><td>radeon rx 9070 xt</td></tr>
@@ -100,8 +110,24 @@
       <tr><td>youtube</td><td><a href="https://www.youtube.com/@cowlordd">@cowlordd</a></td></tr>
       <tr><td>steam</td><td><a href="https://steamcommunity.com/id/RealLandonCooL">RealLandonCooL</a></td></tr>
       <tr><td>scratch</td><td><a href="https://scratch.mit.edu/users/STBLandonC/">STBLandonC</a></td></tr>
-      <tr><td>on here</td><td><a href="/cowspace/">cowspace</a> / <a href="/chat/">chat</a> / <a href="/status/">status</a> / <a href="/til/">til</a> / <a href="/webring.jpg/">webring</a></td></tr>
     </table>
+  </fieldset>
+
+  <fieldset id="links"><legend>table of links</legend>
+    <ul>
+      <li><a href="/blog/">blog</a></li>
+      <li><a href="/projects/">every project</a></li>
+      <li><a href="/arcade/">arcade</a> (doom and retro bowl and stuff)</li>
+      <li><a href="/cowspace/">cowspace</a> (a social network for cows)</li>
+      <li><a href="/chat/">chat</a></li>
+      <li><a href="/til/">today i learned</a></li>
+      <li><a href="/versions/">every old version of this site</a></li>
+      <li><a href="/status/">is everything up</a></li>
+      <li><a href="https://l.landon.cool/">l.landon.cool</a> (my link shortener)</li>
+      <li><a href="https://bobunblocking.online/">bob unblocking co</a> (games that work offline)</li>
+      <li><a href="/assets.mp3/">every file on the site</a></li>
+      <li><a href="/webring.jpg/">webring</a></li>
+    </ul>
   </fieldset>
 
   <section class="buttons">
@@ -114,7 +140,7 @@
   </details>
 </main>
 <footer>
-  <span>made by landon (c) 2025-2026</span>
+  <span><label for="cowmode">cow mode</label> <input type="checkbox" id="cowmode"> / made by landon (c) 2025-2026</span>
   <span class="muted" id="weight"></span>
   <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
 </footer>
@@ -177,5 +203,6 @@ LCV.list().then(list => {
 }).catch(() => { $('updates').innerHTML = '<li><a href="/versions/"><span class="item-title">see every version</span></a></li>'; });
 LCV.ready().catch(() => {});
 </script>
+<!-- moo -->
 </body>
 </html>

@@ -5,7 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>til - landon.cool</title>
 <meta name="description" content="today i learned. stuff i figured out the hard way">
-<meta name="theme-color" content="#1e1e2e">
+<meta property="og:site_name" content="landon.cool">
+<meta property="og:title" content="today i learned - landon.cool">
+<meta property="og:description" content="stuff i figured out the hard way">
+<meta property="og:url" content="https://landon.cool/til/">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta name="twitter:card" content="summary">
+<meta name="keywords" content="landon, mrcowlord, nodnalnodnal, landon.cool, minecraft, cowspace, browser games, minecraft commands">
+<meta name="theme-color" content="#f5c542">
 <link rel="icon" href="/favicon.ico">
 <link rel="stylesheet" href="/assets/site.css">
 <script src="/assets/site.js"></script>
@@ -25,7 +32,7 @@
 <body>
 <header>
   <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
-  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/blog/">blog</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
 </header>
 <main>
   <h2 id="til" style="margin-top:0">today i learned</h2>
@@ -33,7 +40,11 @@
   <input type="search" id="q" placeholder="search" autocomplete="off">
   <ul class="til" id="list"></ul>
 </main>
-<footer><span>made by landon (c) 2025-2026</span><span class="muted" id="weight"></span></footer>
+<footer>
+  <span><label for="cowmode">cow mode</label> <input type="checkbox" id="cowmode"> / made by landon (c) 2025-2026</span>
+  <span class="muted" id="weight"></span>
+  <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
+</footer>
 <script>
 // newest first. add one by putting a new line at the top
 const TIL = [
