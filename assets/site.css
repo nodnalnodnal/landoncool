@@ -161,3 +161,12 @@ body > footer > .cow-badge { opacity: .8; }
 .copy-box { position: relative; }
 .copy-box code { display: block; padding: .6em .8em; margin: .4em 0; }
 .copy-box button { position: absolute; top: .3em; right: .3em; }
+
+/* cow mode. the checkbox in the footer, no js at all */
+:root:has(#cowmode:checked)::after {
+  content: ""; position: fixed; inset: 0; z-index: 1000; pointer-events: none; opacity: .16;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cpath d='M30 40c20-25 60-20 70 5s-10 50-40 45-45-25-30-50zM170 20c30-10 60 10 55 35s-40 30-60 15-20-40 5-50zM120 130c25-15 70-5 70 25s-35 45-65 35-35-45-5-60zM20 180c15-20 50-15 55 10s-20 40-40 35-30-25-15-45zM200 200c20-10 45 5 40 25s-30 25-45 15-15-30 5-40z' fill='%23000'/%3E%3C/svg%3E") repeat;
+}
+:root:has(#cowmode:checked) .title span::after { content: " (moo)"; color: var(--subtext0); font-size: .5em; }
+#cowmode { accent-color: var(--pink); vertical-align: middle; cursor: pointer; }
+label[for="cowmode"] { cursor: pointer; }

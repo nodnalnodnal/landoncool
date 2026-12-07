@@ -1,0 +1,10 @@
+[
+  {
+    "slug": "how-versions-works",
+    "title": "how /versions works",
+    "description": "every old version of this site still runs and it took one service worker to pull off",
+    "date": "2026-12-05T18:30:00-05:00",
+    "modified": "2026-12-07T18:30:00-05:00",
+    "tags": ["webdev", "landon.cool"]
+  }
+]
