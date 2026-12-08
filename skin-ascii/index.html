@@ -1,18 +1,35 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>skin to ascii</title>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>skin to ascii - landon.cool</title>
+<meta name="description" content="any minecraft skin as text">
+<meta property="og:site_name" content="landon.cool">
+<meta property="og:title" content="skin to ascii">
+<meta property="og:description" content="any minecraft skin as text">
+<meta property="og:url" content="https://landon.cool/skin-ascii/">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-html,body{margin:0;min-height:100%;background:#111;color:#ddd}
-body{font-family:Consolas,"Courier New",monospace;display:flex;flex-direction:column;align-items:center;padding:24px 16px;box-sizing:border-box;min-height:100vh}
-h1{margin:0 0 14px;font-size:20px;font-weight:normal}
-form,.opts{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:8px;font-size:13px}
-input,button,select{font:inherit;background:#111;color:inherit;border:1px solid #555;padding:6px 10px}
-button{cursor:pointer}button:hover{border-color:#ddd}
-label{display:flex;align-items:center;gap:6px}
-#out{margin:16px 0 0;white-space:pre;line-height:1;font-size:10px;user-select:text}
-#msg{font-size:12px;opacity:.6;min-height:1.2em}
-a{color:inherit;opacity:.6;font-size:11px;margin-top:auto;padding-top:20px}
-</style></head><body>
-<h1>skin to ascii</h1>
+form, .opts { display: flex; flex-wrap: wrap; gap: .5em; margin-bottom: .6em; align-items: center; }
+.opts label { display: flex; align-items: center; gap: .4em; }
+#msg { min-height: 1.2em; }
+main pre#out { margin: 1em 0 0; white-space: pre; line-height: 1; font-size: 10px; user-select: text; background: none; border: 0; padding: 0; overflow: auto; }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/blog/">blog</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+</header>
+<main>
+<h2 id="skin" style="margin-top:0">skin to ascii</h2>
+<p class="page-sub">any minecraft skin as text</p>
 <form id="f"><input id="name" placeholder="minecraft username" value="mrcowlord" spellcheck="false" autocomplete="off" aria-label="username"><button>go</button></form>
 <div class="opts">
   <select id="part" aria-label="what to show"><option value="face">face</option><option value="body">full body</option></select>
@@ -23,9 +40,14 @@ a{color:inherit;opacity:.6;font-size:11px;margin-top:auto;padding-top:20px}
   <label>size <input id="sz" type="range" min="1" max="6" value="3"></label>
   <button id="copy" type="button">copy</button>
 </div>
-<div id="msg"></div>
+<div id="msg" class="small"></div>
 <pre id="out"></pre>
-<a href="/">leave</a>
+</main>
+<footer>
+  <span><label for="cowmode">cow mode</label> <input type="checkbox" id="cowmode"> / made by landon (c) 2025-2026</span>
+  <span class="muted" id="weight"></span>
+  <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
+</footer>
 <script>
 const $=id=>document.getElementById(id);
 let skin=null;
@@ -79,4 +101,5 @@ const q=new URLSearchParams(location.search).get('u');if(q)$('name').value=q;
 load($('name').value);
 </script>
 <script src="/konami.js"></script>
-</body></html>
+</body>
+</html>

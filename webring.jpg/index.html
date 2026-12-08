@@ -1,83 +1,81 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>landon.cool webring</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>webring - landon.cool</title>
+<meta name="description" content="every site of mine plus every page and api endpoint on landon.cool">
+<meta property="og:site_name" content="landon.cool">
+<meta property="og:title" content="webring">
+<meta property="og:description" content="every site of mine plus every page and api endpoint on landon.cool">
+<meta property="og:url" content="https://landon.cool/webring.jpg/">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-body{margin:0;background:#e9e9e9;font:13px Verdana,Geneva,sans-serif;color:#000}
-.wrap{max-width:720px;margin:16px auto;background:#fff;border:1px solid #999}
-h1{font:bold 20px Verdana,sans-serif;margin:0;padding:12px 16px;border-bottom:1px solid #999;background:#d6dde8}
-h1 small{font-weight:normal;font-size:12px;color:#555;display:block;margin-top:2px}
-h2{font:bold 14px Verdana,sans-serif;margin:0 0 10px}
-section{padding:14px 16px;border-bottom:1px solid #ccc}
-section:last-child{border-bottom:0}
-.ring{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
-.ring li{border:1px solid #bbb;padding:8px 10px;background:#fafafa;min-width:0}
-.ring a{font-weight:bold;color:#0033cc;word-break:break-all}
-.ring .note{color:#555;font-size:12px;margin-top:3px}
-.ring .meta{font-size:11px;margin-top:5px;color:#777}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:1px;background:#aaa}
-.dot.up{background:#1a1}.dot.down{background:#c22}
-.ring li.down{opacity:.65}
-.paths{list-style:none;margin:0;padding:0;columns:200px 3;column-gap:16px}
-.paths li{break-inside:avoid;padding:3px 0;border-bottom:1px dotted #ddd;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.paths a{color:#0033cc}
-.paths .t{color:#777;font-size:11px;margin-left:4px}
-.api{list-style:none;margin:0;padding:0}
-.api li{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;padding:4px 0;border-bottom:1px dotted #ddd}
-.api code{font:12px monospace;min-width:150px}
-.api a{color:#0033cc}
-.api .m{font:10px Verdana;color:#555;border:1px solid #bbb;padding:0 4px;white-space:nowrap}
-.api .t{color:#777;font-size:12px}
-.dim{color:#666}
-.count{float:right;font-weight:normal;color:#777;font-size:12px}
-.links{text-align:center;color:#888;font-size:11px;margin:10px}
-.btns{display:flex;gap:14px;flex-wrap:wrap}
-.btns div{text-align:center}
-.btns img{width:88px;height:31px;image-rendering:pixelated;display:block;margin:0 auto 4px}
-.btns textarea{width:210px;height:58px;font:10px monospace;resize:none}
-.links a{color:#666}
+.count { font-size: .6em; font-weight: 400; color: var(--subtext0); margin-left: .5em; }
+.ring { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: .5em; }
+.ring li { border: 2px solid var(--surface0); padding: .5em .7em; min-width: 0; }
+.ring a { font-weight: 700; word-break: break-all; }
+.ring .note { color: var(--subtext0); font-size: .85em; margin-top: .2em; }
+.ring .meta { font-size: .75em; margin-top: .3em; color: var(--subtext0); }
+.dot { display: inline-block; width: .55em; height: .55em; margin-right: .4em; vertical-align: 1px; background: var(--subtext0); }
+.dot.up { background: var(--green); } .dot.down { background: var(--red); }
+.ring li.down { opacity: .6; }
+.paths { list-style: none; margin: 0; padding: 0; columns: 200px 3; column-gap: 1.2em; }
+.paths li { break-inside: avoid; padding: .15em 0; border-bottom: 1px dashed var(--surface1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.paths .t { color: var(--subtext0); font-size: .8em; margin-left: .3em; }
+.api { list-style: none; margin: 0; padding: 0; }
+.api li { display: flex; gap: .7em; align-items: baseline; flex-wrap: wrap; padding: .25em 0; border-bottom: 1px dashed var(--surface1); }
+.api code { min-width: 150px; }
+.api .m { font-size: .7em; color: var(--subtext0); border: 1px solid var(--surface1); padding: 0 .3em; white-space: nowrap; }
+.api .t { color: var(--subtext0); font-size: .85em; }
+.btns { display: flex; gap: 1em; flex-wrap: wrap; }
+.btns div { text-align: center; }
+.btns img { width: 88px; height: 31px; image-rendering: pixelated; display: block; margin: 0 auto .3em; }
+main .btns textarea { width: 210px; height: 64px; font-size: .7em; resize: none; }
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>the landon.cool webring<small>every site of mine, all of them, no random button</small></h1>
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/blog/">blog</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+</header>
+<main>
+<h2 id="webring" style="margin-top:0">webring</h2>
+<p class="page-sub">every site of mine. all of them. no random button</p>
 
-<section>
-<h2>link to landon.cool</h2>
-<p class="dim" style="margin:0 0 10px">88x31 buttons for your own site. copy the code under one. <a href="/buttons/">make your own</a></p>
+<h2 id="link">link to landon.cool</h2>
+<p class="dim">88x31 buttons for your own site. copy the code under one or <a href="/buttons/">make your own</a></p>
 <div class="btns">
 <div><img src="/assets/buttons/landoncool.gif" alt="landon.cool"><textarea readonly onclick="this.select()">&lt;a href="https://landon.cool/"&gt;&lt;img src="https://landon.cool/assets/buttons/landoncool.gif" width="88" height="31" alt="landon.cool"&gt;&lt;/a&gt;</textarea></div>
 <div><img src="/assets/buttons/cowspace.gif" alt="cowspace"><textarea readonly onclick="this.select()">&lt;a href="https://landon.cool/cowspace/"&gt;&lt;img src="https://landon.cool/assets/buttons/cowspace.gif" width="88" height="31" alt="cowspace"&gt;&lt;/a&gt;</textarea></div>
 <div><img src="/assets/buttons/100cow.gif" alt="100% cow"><textarea readonly onclick="this.select()">&lt;a href="https://landon.cool/"&gt;&lt;img src="https://landon.cool/assets/buttons/100cow.gif" width="88" height="31" alt="100% cow"&gt;&lt;/a&gt;</textarea></div>
 </div>
-</section>
 
-<section>
-<h2>sites <span class="count" id="siteCount"></span></h2>
-<ul class="ring" id="sites"><li class="dim">loading...</li></ul>
-</section>
+<h2 id="the-sites">sites <span class="count" id="siteCount"></span></h2>
+<ul class="ring" id="sites"><li class="dim">loading</li></ul>
 
-<section>
-<h2>every page on landon.cool <span class="count" id="pathCount"></span></h2>
-<ul class="paths" id="paths"><li class="dim">loading...</li></ul>
-</section>
+<h2 id="pages">every page on landon.cool <span class="count" id="pathCount"></span></h2>
+<ul class="paths" id="paths"><li class="dim">loading</li></ul>
 
-<section>
-<h2>api endpoints <span class="count" id="apiCount"></span></h2>
-<p class="dim" style="margin:0 0 10px">everything on api.landon.cool. GET ones you can open to see the data</p>
-<ul class="api" id="api"><li class="dim">loading...</li></ul>
-</section>
+<h2 id="api-h">api endpoints <span class="count" id="apiCount"></span></h2>
+<p class="dim">everything on api.landon.cool. you can open the GET ones to see the data</p>
+<ul class="api" id="api"><li class="dim">loading</li></ul>
 
-<section>
-<h2>mirrors <span class="count" id="mirrorCount"></span></h2>
-<p class="dim" style="margin:0 0 10px">other domains that show landon.cool. <a href="/ismysiteblocked/">add your own</a></p>
-<ul class="ring" id="mirrors"><li class="dim">loading...</li></ul>
-</section>
-</div>
-<div class="links">checked by the server every minute &middot; <a href="/status/">status</a> &middot; <a href="/assets.mp3/">every asset</a> &middot; <a href="/">back to landon.cool</a></div>
-
+<h2 id="the-mirrors">mirrors <span class="count" id="mirrorCount"></span></h2>
+<p class="dim">other domains that show landon.cool. <a href="/ismysiteblocked/">add your own</a></p>
+<ul class="ring" id="mirrors"><li class="dim">loading</li></ul>
+<p class="small">checked by the server every minute. see <a href="/status/">status</a> and <a href="/assets.mp3/">every asset</a></p>
+</main>
+<footer>
+  <span><label for="cowmode">cow mode</label> <input type="checkbox" id="cowmode"> / made by landon (c) 2025-2026</span>
+  <span class="muted" id="weight"></span>
+  <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
+</footer>
 <script>
 // same as the mirrors page: on landon.cool (github pages) go through api.landon.cool
 const API = /(^|\.)landon\.cool$/.test(location.hostname) || location.protocol === 'file:'

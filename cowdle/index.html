@@ -213,9 +213,9 @@ let showStats = function () {
 }
 
 $('share').addEventListener('click', async () => {
-  const icon = { green: '\u{1F7E9}', yellow: '\u{1F7E8}', gray: '⬛' };
+  const icon = { green: '#', yellow: '+', gray: '.' };
   const grid = game.guesses.map(g => score(g).map(c => icon[c]).join('')).join('\n');
-  const text = `cowdle #${day + 1} ${game.won ? game.guesses.length : 'X'}/6 \u{1F404}\n${grid}\nlandon.cool/cowdle`;
+  const text = `cowdle #${day + 1} ${game.won ? game.guesses.length : 'X'}/6 moo\n${grid}\nlandon.cool/cowdle`;
   try {
     if (navigator.share && matchMedia('(pointer:coarse)').matches) await navigator.share({ text });
     else { await navigator.clipboard.writeText(text); say('copied!'); }

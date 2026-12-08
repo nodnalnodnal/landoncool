@@ -1,61 +1,57 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>landon.cool mirrors</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>mirrors - landon.cool</title>
+<meta name="description" content="every domain that shows landon.cool and how to add your own">
+<meta property="og:site_name" content="landon.cool">
+<meta property="og:title" content="mirrors">
+<meta property="og:description" content="every domain that shows landon.cool and how to add your own">
+<meta property="og:url" content="https://landon.cool/ismysiteblocked/">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-body{margin:0;background:#e9e9e9;font:13px Verdana,Geneva,sans-serif;color:#000}
-.wrap{max-width:720px;margin:16px auto;background:#fff;border:1px solid #999}
-h1{font:bold 20px Verdana,sans-serif;margin:0;padding:12px 16px;border-bottom:1px solid #999;background:#d6dde8}
-h2{font:bold 14px Verdana,sans-serif;margin:0 0 8px}
-section{padding:14px 16px;border-bottom:1px solid #ccc}
-p{margin:0 0 8px;line-height:1.5}
-table{width:100%;border-collapse:collapse}
-th{text-align:left;padding:6px 8px;font-size:12px;border-bottom:1px solid #999;background:#eee}
-td{padding:7px 8px;border-bottom:1px solid #ddd;word-break:break-all}
-td.st{white-space:nowrap;word-break:normal}
-.up{color:#070;font-weight:bold}.down{color:#b00;font-weight:bold}.wait{color:#a60;font-weight:bold}
-.dim{color:#666}
-form{display:flex;gap:6px;flex-wrap:wrap}
-input{flex:1 1 220px;font:13px Verdana;padding:4px 6px;border:1px solid #999}
-button{font:13px Verdana;padding:4px 12px;cursor:pointer}
-#msg{margin-top:8px;min-height:1.5em}
-code{background:#f3f3f3;padding:1px 4px;border:1px solid #ddd}
-ol{margin:0;padding-left:20px;line-height:1.7}
-.links{text-align:center;color:#888;font-size:11px;margin:10px}
-.links a{color:#666}
+td.st { white-space: nowrap; }
+table.data td { word-break: break-all; }
+.up { color: var(--green); font-weight: 700; } .down { color: var(--red); font-weight: 700; } .wait { color: var(--yellow); font-weight: 700; }
+ol li { margin: .3em 0; }
 </style>
 </head>
 <body>
-<div class="wrap">
-<h1>landon.cool mirrors</h1>
-
-<section>
-<p>every domain here shows the same landon.cool. the server checks each one every 5 minutes.</p>
-<table>
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/blog/">blog</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+</header>
+<main>
+<h2 id="mirrors" style="margin-top:0">mirrors</h2>
+<p class="page-sub">every domain here shows the same landon.cool. the server checks each one every 5 minutes</p>
+<table class="data">
 <thead><tr><th>domain</th><th>status</th><th>speed</th></tr></thead>
-<tbody id="list"><tr><td colspan="3" class="dim">loading...</td></tr></tbody>
+<tbody id="list"><tr><td colspan="3" class="dim">loading</td></tr></tbody>
 </table>
-</section>
-
-<section>
-<h2>add your own</h2>
+<h2 id="add">add your own</h2>
 <ol>
 <li>make a free account on <a href="https://freedns.afraid.org/" target="_blank" rel="noopener">freedns.afraid.org</a></li>
-<li>go to <b>subdomains</b> &rarr; <b>add</b>, pick any shared domain from the list</li>
+<li>go to <b>subdomains</b> then <b>add</b> and pick any shared domain from the list</li>
 <li>set type to <b>A</b> and destination to <code id="ip">...</code></li>
-<li>wait a couple minutes, then put it in here:</li>
+<li>wait a couple minutes then put it in here</li>
 </ol>
-<form id="add" style="margin-top:10px">
-<input id="dom" placeholder="yourname.example-cool.example" aria-label="domain" autocomplete="off" spellcheck="false">
+<form id="add" class="row" style="margin-top:.8em">
+<input id="dom" placeholder="yourname.example-cool.example" aria-label="domain" autocomplete="off" spellcheck="false" style="flex:1 1 220px">
 <button>check it</button>
 </form>
-<div id="msg" class="dim"></div>
-</section>
-</div>
-<div class="links"><a href="/">back to landon.cool</a></div>
-
+<div id="msg" class="dim" style="margin-top:.6em;min-height:1.4em"></div>
+</main>
+<footer>
+  <span><label for="cowmode">cow mode</label> <input type="checkbox" id="cowmode"> / made by landon (c) 2025-2026</span>
+  <span class="muted" id="weight"></span>
+  <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
+</footer>
 <script>
 // on landon.cool itself (github pages) talk to the server through api.landon.cool,
 // on any mirror the server is right here

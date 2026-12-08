@@ -1,0 +1,26 @@
+/* the arcade.css classes (shop, cards, button maker) drawn in the plain site look */
+.top { display: flex; align-items: center; justify-content: flex-end; gap: 1em; flex-wrap: wrap; font-size: .85em; padding: .6em 2em 0; }
+@media (min-width: 900px) { .top { padding: .6em 4em 0; } }
+.top .logo, .top > .small:first-of-type, .top > b, .top .sp { display: none; }
+.top .coins { font-weight: 700; color: var(--pink); text-decoration: none; white-space: nowrap; }
+.wrap { max-width: none; margin: 0; padding: 0; }
+.win { border: 2px solid var(--text); padding: 0 1.1em 1em; margin: 1.6em 0; min-width: 0; }
+.win > .tb { display: inline-flex; align-items: center; gap: 1em; flex-wrap: wrap; margin: -.8em 0 .5em -.4em; padding: 0 .4em; background: var(--base); font-weight: 900; }
+.win > .tb .small { font-weight: 400; }
+.win > .in { padding: 0; }
+.btn, a.btn, a.btn:visited { display: inline-block; font: inherit; font-size: .9em; color: var(--text); background: var(--surface0); border: 0; padding: .35em .9em; cursor: pointer; text-decoration: none; }
+.btn:hover:not(:disabled) { background: var(--pink); color: var(--base); }
+.btn.go, .btn.gold { background: var(--pink); color: var(--base); font-weight: 700; }
+.btn:disabled { opacity: .45; cursor: default; }
+.tabs { display: flex; gap: .3em; flex-wrap: wrap; margin-bottom: .8em; }
+.tabs button { background: none; color: var(--subtext0); border: 2px solid var(--surface0); padding: .2em .7em; }
+.tabs button.on { background: var(--pink); color: var(--base); border-color: var(--pink); font-weight: 700; }
+.grid { display: grid; gap: .7em; }
+.npc { color: var(--subtext0); font-size: .75em; }
+.av { width: 20px; height: 20px; image-rendering: pixelated; vertical-align: middle; background: #fff; }
+table.lb { width: 100%; border-collapse: collapse; }
+table.lb td { padding: .25em .3em; border-bottom: 1px dashed var(--surface1); }
+table.lb td.n { text-align: right; font-variant-numeric: tabular-nums; }
+.toast { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--pink); color: var(--base); font-weight: 700; padding: .5em 1em; z-index: 50; }
+dialog { background: var(--base); color: var(--text); border: 2px solid var(--text); max-width: min(560px, 94vw); font-family: var(--font); }
+dialog::backdrop { background: #0009; }

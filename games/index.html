@@ -100,7 +100,7 @@
 <script src="/assets/arcade.js"></script>
 <script>
 const $ = id => document.getElementById(id), esc = CS.esc, GID = ARC.gid();
-const INFO = { ttt: ['❌', 'tic-tac-toe', 'cows vs pigs. 3 in a row'], c4: ['\u{1F535}', 'connect 4', 'drop discs, get 4 in a line'], checkers: ['⚫', 'checkers', 'captures are forced. jumps chain'], cow: ['\u{1F404}', 'battlecow', 'battleship, but you hide cows'] };
+const INFO = { ttt: ['x', 'tic-tac-toe', 'cows vs pigs. 3 in a row'], c4: ['o', 'connect 4', 'drop discs, get 4 in a line'], checkers: ['o', 'checkers', 'captures are forced. jumps chain'], cow: ['moo', 'battlecow', 'battleship, but you hide cows'] };
 let me = null, type = 'ttt', lbType = 'ttt', gameId = null, G = null, poller = null;
 try { type = localStorage.getItem('gameType') || 'ttt'; } catch (e) {}
 const call = (p, b) => ARC.call('/games' + p, b ? { gid: GID, ...b } : undefined);
@@ -181,7 +181,7 @@ function draw() {
   let s;
   if (g.status === 'over') {
     const w = g.winner;
-    s = w === null ? "it's a draw" : (mine ? (w === g.you ? 'you win! \u{1F389}' : 'you lose') : `${g.players[w].name} wins`);
+    s = w === null ? "it's a draw" : (mine ? (w === g.you ? 'you win' : 'you lose') : `${g.players[w].name} wins`);
     if (g.reason === 'time') s += ' (time ran out)'; if (g.reason === 'resigned') s += ' (resigned)';
     if (mine && g.eloChange) s += ` · elo ${g.eloChange[g.you] >= 0 ? '+' : ''}${g.eloChange[g.you]}`;
     if (mine && w === g.you && g.coins) s += ` · +${g.coins} moo coins`;

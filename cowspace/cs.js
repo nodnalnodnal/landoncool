@@ -164,7 +164,7 @@ a{color:#036}
       none: `<button data-act="friend">add to friends</button>`,
       requested: `<span class="note">friend request sent</span> <button class="sec" data-act="cancel">cancel</button>`,
       incoming: `<span class="note">${name} wants to be friends!</span> <button data-act="accept">accept</button> <button class="sec" data-act="decline">no thanks</button>`,
-      friends: `<span class="note">you're friends &#10003;</span> <button class="sec" data-act="unfriend">unfriend</button> <button class="sec" data-act="gift">send moo coins</button>`,
+      friends: `<span class="note">you're friends</span> <button class="sec" data-act="unfriend">unfriend</button> <button class="sec" data-act="gift">send moo coins</button>`,
     }[rel] || '';
     const play = rel !== 'self' ? `<a class="note" href="${site}/games/?vs=${encodeURIComponent(u.username)}" target="_top">challenge ${name} to a game</a>` : '';
     const top8 = (u.top8 || []).map(f => `<a class="friend" href="${at(f.username)}" target="_top"><img src="${avatarUrl(f.avatar, f.look && f.look.hat)}" alt="">${nameHtml(f.username, f.look)}</a>`).join('');
@@ -213,7 +213,7 @@ a{color:#036}
       ${u.npc ? '<div class="npc-tag">npc &middot; a landon.cool character</div>' : ''}
     </div></div>
     <div class="box stats"><h2>stats</h2><div class="in">${statRows}</div></div>
-    ${u.song >= 0 && songName(u.song) ? `<div class="box song"><h2>profile song</h2><div class="in"><b>&#9835;</b> ${esc(songName(u.song))}</div></div>` : ''}
+    ${u.song >= 0 && songName(u.song) ? `<div class="box song"><h2>profile song</h2><div class="in">${esc(songName(u.song))}</div></div>` : ''}
   </div>
   <div class="right">
     <div class="box about"><h2>about me</h2><div class="in">

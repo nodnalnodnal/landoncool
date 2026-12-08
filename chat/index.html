@@ -1,47 +1,57 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>cow chat</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cow chat - landon.cool</title>
+<meta name="description" content="one chat room for everybody on landon.cool">
+<meta property="og:site_name" content="landon.cool">
+<meta property="og:title" content="cow chat">
+<meta property="og:description" content="one chat room for everybody on landon.cool">
+<meta property="og:url" content="https://landon.cool/chat/">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-html,body{margin:0;height:100%;background:#008080;font:13px Tahoma,Verdana,sans-serif;color:#000}
-body{display:flex;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
-.win{width:100%;max-width:560px;height:min(640px,calc(100vh - 24px));background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;display:flex;flex-direction:column;box-shadow:2px 2px 0 #000}
-.bar{background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font-weight:bold;padding:4px 6px;display:flex;justify-content:space-between;align-items:center}
-.bar a{color:#fff;text-decoration:none;background:#c0c0c0;color:#000;border:1px solid;border-color:#fff #404040 #404040 #fff;padding:0 5px;font-size:11px}
-.info{padding:5px 8px;font-size:11px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
-#log{flex:1;margin:0 8px;background:#fff;border:2px solid;border-color:#404040 #fff #fff #404040;overflow-y:auto;padding:6px 8px;line-height:1.45}
-#log .m{margin:1px 0;word-wrap:break-word}
-#log .n{font-weight:bold}
-#log .t{color:#888;font-size:10px;margin-right:4px}
-#log .sys{color:#666;font-style:italic}
-#log a.n{text-decoration:none}
-#log a.n:hover{text-decoration:underline}
-#log .ok{color:#06c;font-size:10px}
-#log .npc{color:#999;font-size:9px}
-form{display:flex;gap:6px;padding:8px;flex-wrap:wrap}
-input{font:13px Tahoma,sans-serif;padding:3px 5px;border:2px solid;border-color:#404040 #fff #fff #404040;min-width:0}
-#name{width:90px}
-#msg{flex:1}
-button{font:bold 13px Tahoma;background:#c0c0c0;border:2px solid;border-color:#fff #404040 #404040 #fff;padding:2px 14px;cursor:pointer}
-button:active{border-color:#404040 #fff #fff #404040}
-#err{color:#a00;padding:0 8px 6px;font-size:11px;min-height:14px}
+.info { display: flex; justify-content: space-between; gap: .8em; flex-wrap: wrap; font-size: .85em; color: var(--subtext0); margin-bottom: .5em; }
+#log { height: min(56vh, 520px); overflow-y: auto; border: 2px solid var(--surface0); padding: .6em .8em; line-height: 1.45; margin-bottom: .6em; }
+#log .m { margin: 1px 0; word-wrap: break-word; }
+#log .n { font-weight: 700; }
+#log .t { color: var(--subtext0); font-size: .75em; margin-right: .3em; }
+#log .sys { color: var(--subtext0); font-style: italic; }
+#log a.n { text-decoration: none; }
+#log a.n:hover { text-decoration: underline; }
+#log .ok { color: var(--blue); font-size: .75em; }
+#log .npc { color: var(--subtext0); font-size: .7em; }
+#name { width: 110px; }
+#msg { flex: 1; min-width: 0; }
+#log button { font-size: .7em; padding: 0 .3em; background: none; color: var(--subtext0); }
 </style>
 </head>
 <body>
-<div class="win">
-<div class="bar"><span>&#128004; cow chat</span><a href="/" title="back to landon.cool">x</a></div>
-<div class="info"><span id="online">connecting...</span><span>be nice or the cow will find you</span></div>
-<div id="log" aria-live="polite"><div class="sys">loading messages...</div></div>
-<form id="f" autocomplete="off">
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/blog/">blog</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+</header>
+<main>
+<h2 id="chat" style="margin-top:0">cow chat</h2>
+<div class="info"><span id="online">connecting</span><span>be nice or the cow will find you</span></div>
+<div id="log" aria-live="polite"><div class="sys">loading messages</div></div>
+<form id="f" autocomplete="off" class="row">
 <input id="name" maxlength="20" placeholder="name" aria-label="your name" spellcheck="false">
 <input id="msg" maxlength="200" placeholder="say something" aria-label="message">
 <button>send</button>
 </form>
-<div id="err"></div>
-</div>
-
+<div id="err" class="err"></div>
+</main>
+<footer>
+  <span><label for="cowmode">cow mode</label> <input type="checkbox" id="cowmode"> / made by landon (c) 2025-2026</span>
+  <span class="muted" id="weight"></span>
+  <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
+</footer>
 <script src="/cowspace/cs.js"></script>
 <script>
 // real chat for everyone on landon.cool. api.landon.cool/api/chat keeps the

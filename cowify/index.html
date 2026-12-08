@@ -1,29 +1,51 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>cowify</title>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>cowify - landon.cool</title>
+<meta name="description" content="a chrome extension that turns every image on every website into a cow">
+<meta property="og:site_name" content="landon.cool">
+<meta property="og:title" content="cowify">
+<meta property="og:description" content="a chrome extension that turns every image on every website into a cow">
+<meta property="og:url" content="https://landon.cool/cowify/">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-body{margin:0;min-height:100vh;background:#c8e6ff;font-family:Verdana,sans-serif;color:#222;display:flex;flex-direction:column;align-items:center;padding:30px 16px;box-sizing:border-box}
-h1{margin:10px 0 4px;font-size:34px}
-.sub{margin:0 0 20px;opacity:.7}
-.cows{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:20px}
-.cows img{width:90px;image-rendering:pixelated;transition:transform .2s}
-.cows img:hover{transform:rotate(-8deg) scale(1.1)}
-.dl{font:inherit;font-size:18px;padding:10px 24px;border:3px solid #000;background:#5ad35a;color:#000;text-decoration:none;box-shadow:4px 4px 0 #000}
-.dl:active{transform:translate(4px,4px);box-shadow:none}
-ol{max-width:440px;line-height:1.7;font-size:14px;margin-top:26px}
-code{background:#fff8;padding:1px 5px}
-a.back{margin-top:auto;padding-top:20px;font-size:11px;color:#555}
-</style></head><body>
+.cows { display: flex; gap: .6em; flex-wrap: wrap; margin: 1em 0 1.2em; }
+.cows img { width: 72px; image-rendering: pixelated; transition: transform .2s; }
+.cows img:hover { transform: rotate(-8deg) scale(1.1); }
+ol li { margin: .3em 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/blog/">blog</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+</header>
+<main>
+<h2 id="cowify" style="margin-top:0">cowify</h2>
+<p class="page-sub">a chrome extension that turns every image on every website into a cow</p>
 <div class="cows"><img src="extension/cows/cow.png" alt=""><img src="extension/cows/cow-2.png" alt=""><img src="extension/cows/cow-4.png" alt=""><img src="extension/cows/cow-6.png" alt=""></div>
-<h1>cowify</h1>
-<p class="sub">every image on every website. cow.</p>
-<a class="dl" href="cowify.zip" download>download</a>
+<p><a class="bigbtn" href="cowify.zip" download>download cowify</a></p>
+<h2 id="install">install it</h2>
 <ol>
   <li>unzip it somewhere you won't delete it</li>
-  <li>go to <code>chrome://extensions</code> (works in edge/brave too)</li>
+  <li>go to <code>chrome://extensions</code> (works in edge and brave too)</li>
   <li>turn on <b>developer mode</b> (top right)</li>
   <li>click <b>load unpacked</b> and pick the folder</li>
   <li>open literally any website</li>
 </ol>
-<a class="back" href="/">leave</a>
+</main>
+<footer>
+  <span><label for="cowmode">cow mode</label> <input type="checkbox" id="cowmode"> / made by landon (c) 2025-2026</span>
+  <span class="muted" id="weight"></span>
+  <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
+</footer>
 <script src="/konami.js"></script>
-</body></html>
+</body>
+</html>

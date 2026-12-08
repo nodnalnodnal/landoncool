@@ -1,44 +1,67 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>88x31 button maker</title>
-<link rel="stylesheet" href="/assets/arcade.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>88x31 buttons - landon.cool</title>
+<meta name="description" content="make old web 88x31 buttons and put them on the wall">
+<meta property="og:site_name" content="landon.cool">
+<meta property="og:title" content="88x31 buttons">
+<meta property="og:description" content="make old web 88x31 buttons and put them on the wall">
+<meta property="og:url" content="https://landon.cool/buttons/">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/arcade-plain.css">
 <style>
 .ed{display:grid;grid-template-columns:1fr 220px;gap:12px}
 @media (max-width:760px){.ed{grid-template-columns:1fr}}
-#stage{width:100%;overflow:auto;background:repeating-conic-gradient(#222 0 25%,#111 0 50%) 0 0/12px 12px;border:2px solid #333;padding:6px}
+#stage{width:100%;overflow:auto;background:repeating-conic-gradient(#222 0 25%,#111 0 50%) 0 0/12px 12px;border:2px solid var(--surface0);padding:6px}
 #cv{display:block;image-rendering:pixelated;cursor:crosshair;touch-action:none;margin:0 auto;background:#000}
 .tools{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px}
-.tools button{font:12px Tahoma;background:#0a0a0a;color:#ccc;border:2px solid #333;padding:4px 9px;cursor:pointer}
-.tools button.on{background:#efefef;color:#000;border-color:#efefef;font-weight:700}
+.tools button{font-size:12px;background:var(--crust);color:var(--text);border:2px solid var(--surface0);padding:4px 9px;cursor:pointer}
+.tools button.on{background:var(--pink);color:var(--base);border-color:var(--pink);font-weight:700}
 .pal{display:grid;grid-template-columns:repeat(8,1fr);gap:3px}
-.pal button{aspect-ratio:1;border:2px solid #333;padding:0;cursor:pointer;min-width:0}
-.pal button.on{border-color:#fff;outline:2px solid #f2c230}
-.pal button.on2{border-color:#f2c230;border-style:dashed}
+.pal button{aspect-ratio:1;border:2px solid var(--surface0);padding:0;cursor:pointer;min-width:0}
+.pal button.on{border-color:#fff;outline:2px solid var(--pink)}
+.pal button.on2{border-color:var(--pink);border-style:dashed}
 .frames{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center}
-.frames img{width:88px;height:31px;image-rendering:pixelated;border:2px solid #333;cursor:pointer;background:#000}
-.frames img.on{border-color:#f2c230}
-.side label{display:block;font-size:11px;color:#8a8a8a;margin:8px 0 3px}
-.prev{text-align:center;padding:10px;background:#1d1d1d;border:1px solid #2a2a2a}
+.frames img{width:88px;height:31px;image-rendering:pixelated;border:2px solid var(--surface0);cursor:pointer;background:#000}
+.frames img.on{border-color:var(--pink)}
+.side label{display:block;font-size:11px;color:var(--subtext0);margin:8px 0 3px}
+.prev{text-align:center;padding:10px;background:var(--crust);border:1px solid var(--surface0)}
 .prev img{width:176px;height:62px;image-rendering:pixelated}
 .prev .real{width:88px;height:31px;display:block;margin:6px auto 0}
 .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px}
-.wb{background:#0a0a0a;border:2px solid #333;padding:6px;text-align:center;font-size:11px;min-width:0}
+.wb{background:var(--crust);border:2px solid var(--surface0);padding:6px;text-align:center;font-size:11px;min-width:0}
 .wb img{width:88px;height:31px;image-rendering:pixelated;display:block;margin:2px auto 5px}
 .wb .t{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.wb button{font:11px Tahoma;background:none;border:0;color:#aaa;cursor:pointer;text-decoration:underline;padding:0 3px}
-.wb button.liked{color:#e85d9e}
+.wb button{font-size:11px;background:none;border:0;color:var(--subtext0);cursor:pointer;text-decoration:underline;padding:0 3px}
+.wb button.liked{color:var(--red)}
 .official{display:flex;gap:14px;flex-wrap:wrap}
 .official div{text-align:center}
 .official img{width:88px;height:31px;image-rendering:pixelated;display:block;margin:0 auto 4px}
 .official textarea{width:220px;height:62px;font:10px monospace;resize:none}
+
+.tools button { font: inherit; font-size: .8em; }
+.side label { font-size: .8em; color: var(--subtext0); }
+main .official textarea { width: 220px; height: 62px; font-size: .7em; resize: none; }
 </style>
 </head>
 <body>
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/blog/">blog</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+</header>
+<main>
+<h2 id="buttons" style="margin-top:0">88x31 buttons</h2>
+<p class="page-sub">old web buttons like the ones sites used to link each other with. draw one, animate it, put it on the wall</p>
+
 <div class="wrap">
-  <div class="win"><div class="tb"><span>88x31 button maker</span><span class="small">old-web buttons, like the ones sites used to link each other with</span></div><div class="in">
+  <div class="win"><div class="tb"><span>editor</span></div><div class="in">
     <div class="ed">
       <div>
         <div class="tools" id="tools"></div>
@@ -48,7 +71,7 @@
         </div>
         <div class="row" style="margin-top:6px" id="gradRow" hidden><span class="small">gradient from your color to the dashed one, in a filled area:</span><select id="gdir"><option value="h">left to right</option><option value="v">top to bottom</option></select></div>
         <div class="frames" id="frames"></div>
-        <div class="row" style="margin-top:6px"><button class="btn" id="fAdd">+ blank frame</button><button class="btn" id="fDup">copy frame</button><button class="btn" id="fDel">delete frame</button>
+        <div class="row" style="margin-top:6px"><button class="btn" id="fAdd">new frame</button><button class="btn" id="fDup">copy frame</button><button class="btn" id="fDel">delete frame</button>
           <span class="small">speed</span><input id="delay" type="number" min="50" max="2000" step="50" value="300" style="width:70px"><span class="small">ms a frame</span></div>
       </div>
       <div class="side">
@@ -64,8 +87,14 @@
     </div>
   </div></div>
   <div class="win"><div class="tb"><span>official landon.cool buttons</span><span class="small">copy the code onto your own site</span></div><div class="in"><div class="official" id="official"></div></div></div>
-  <div class="win"><div class="tb"><span>the button wall</span><span class="small" id="wallN"></span></div><div class="in"><div class="wall" id="wall">loading...</div><div class="row" style="justify-content:center;margin-top:10px" id="pager"></div></div></div>
+  <div class="win"><div class="tb"><span>the button wall</span><span class="small" id="wallN"></span></div><div class="in"><div class="wall" id="wall">loading</div><div class="row" style="justify-content:center;margin-top:10px" id="pager"></div></div></div>
 </div>
+</main>
+<footer>
+  <span><label for="cowmode">cow mode</label> <input type="checkbox" id="cowmode"> / made by landon (c) 2025-2026</span>
+  <span class="muted" id="weight"></span>
+  <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
+</footer>
 <script src="/cowspace/cs.js"></script>
 <script src="/assets/arcade.js"></script>
 <script src="/assets/gif.js"></script>
@@ -183,7 +212,7 @@ async function wall(p = page) {
   $('wallN').textContent = j.total + ' buttons';
   $('wall').innerHTML = j.buttons.map(b => `<div class="wb"><img src="${LC_GIF.button(b)}" alt="${esc(b.title)}"><div class="t">${esc(b.title || 'untitled')}</div>
     <div>by <a href="/@${encodeURIComponent(b.u)}">@${esc(b.u)}</a></div>
-    <div><button data-like="${b.id}" class="${b.liked ? 'liked' : ''}">♥ ${b.likes}</button>${me && b.u === me.username ? `<button data-prof="${b.id}">${b.onProfile ? 'on your profile ✓' : 'put on profile'}</button><button data-del="${b.id}">delete</button>` : ''}
+    <div><button data-like="${b.id}" class="${b.liked ? 'liked' : ''}">♥ ${b.likes}</button>${me && b.u === me.username ? `<button data-prof="${b.id}">${b.onProfile ? 'on your profile' : 'put on profile'}</button><button data-del="${b.id}">delete</button>` : ''}
     <button data-edit="${b.id}">remix</button></div></div>`).join('') || '<span class="small">no buttons yet. make the first one!</span>';
   const n = Math.ceil(j.total / 30);
   $('pager').innerHTML = n > 1 ? [...Array(n).keys()].map(i => `<button class="btn${i === p ? ' go' : ''}" data-p="${i}">${i + 1}</button>`).join('') : '';

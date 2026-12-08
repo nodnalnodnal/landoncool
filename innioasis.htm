@@ -1,58 +1,44 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>innioasis g1 :: jailbreak, root and installing apps</title>
-<meta name="description" content="how to jailbreak the innioasis g1 android mp3 player so it can install any app. lumos, adb, sp flash tool, firmware versions and unbricking.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>innioasis g1 - landon.cool</title>
+<meta name="description" content="jailbreaking the innioasis g1 so it can install any app">
+<meta property="og:site_name" content="landon.cool">
+<meta property="og:title" content="innioasis g1">
+<meta property="og:description" content="jailbreaking the innioasis g1 so it can install any app">
+<meta property="og:url" content="https://landon.cool/innioasis.htm">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-body{margin:0;background:#001a00;background-image:radial-gradient(#3f3 1px,transparent 1.5px),radial-gradient(#9f9 1px,transparent 1.5px);background-size:61px 53px,37px 41px;background-position:0 0,19px 23px;color:#fff;font-family:"Times New Roman",Times,serif;font-size:17px}
-.wrap{max-width:720px;margin:0 auto;padding:16px}
-h1{text-align:center;color:#ffff00;font-size:44px;margin:10px 0 0;text-shadow:3px 3px 0 #ff00ff;font-style:italic}
-.sub{text-align:center;color:#99ffcc;margin:0 0 10px}
-h2{color:#ff9900;font-size:24px;margin:24px 0 8px;text-shadow:2px 2px 0 #660000}
-h3{color:#66ffff;font-size:19px;margin:16px 0 4px}
-.mq{overflow:hidden;white-space:nowrap;color:#00ff00;font-family:Verdana,Tahoma,sans-serif}
-.mq span{display:inline-block;padding-left:100%;animation:mq 18s linear infinite}
-@keyframes mq{to{transform:translateX(-100%)}}
-hr{border:0;height:6px;background:repeating-linear-gradient(90deg,red 0 20px,orange 20px 40px,yellow 40px 60px,lime 60px 80px,cyan 80px 100px,blue 100px 120px,magenta 120px 140px)}
-.warn{background:repeating-linear-gradient(45deg,#ff0000 0 14px,#000 14px 28px);padding:5px;margin:14px 0}
-.warn div{background:#ffd800;color:#000;font:bold 15px Arial;padding:8px 10px}
-.box{background:#c0c0c0;color:#000;border:3px outset #fff;padding:12px 14px;margin:14px 0}
-.box a{color:#0000ee}.box a:visited{color:#551a8b}
-.box b.t{display:block;background:linear-gradient(90deg,#000080,#1084d0);color:#fff;font:bold 14px Arial;margin:-12px -14px 10px;padding:3px 6px}
-.toc a{display:inline-block;margin:2px 6px}
-pre{background:#000;color:#33ff33;font:15px "Courier New",monospace;border:3px inset #666;padding:10px;overflow-x:auto;margin:8px 0;line-height:1.35}
-pre .c{color:#888}
-code{background:#000;color:#33ff33;font:15px "Courier New",monospace;padding:0 3px}
-table.w{width:100%;border-collapse:collapse;background:#003300;border:3px ridge #ccc;font-size:16px}
-table.w th{background:#006600;color:#ffff66;text-align:left;padding:5px 8px;border:1px solid #363}
-table.w td{border:1px solid #363;padding:5px 8px;vertical-align:top}
-table.w td:first-child{color:#ffff66;font-weight:bold;font-family:"Courier New",monospace;font-size:15px}
-.y{color:#33ff33;font-weight:bold}.n{color:#ff6666;font-weight:bold}
-ol li,ul li{margin:4px 0}
-.hits{text-align:center;margin:18px 0 6px;font-size:14px}
-.dig{display:inline-block;background:#000;color:#33ff33;font:bold 20px "Courier New",monospace;border:2px inset #666;padding:0 3px;margin:0 1px}
-.badges{text-align:center;margin:10px 0}
-.badge{display:inline-block;width:88px;height:31px;box-sizing:border-box;border:2px outset #ddd;font:bold 10px/12px Verdana,Arial;padding:3px 2px;margin:2px;vertical-align:middle;text-align:center}
-a{color:#00ffff}a:visited{color:#ff66ff}
-.ft{text-align:center;font-size:13px;color:#aaa;margin:24px 0}
-@media (max-width:520px){h1{font-size:32px}table.w{font-size:14px}}
+.toc a { display: inline-block; margin: .1em .4em .1em 0; }
+h3 { font-size: 1em; margin: 1.2em 0 .3em; color: var(--pink); }
+table.w { width: 100%; border-collapse: collapse; margin: .6em 0; }
+table.w th, table.w td { border: 2px solid var(--surface0); padding: .3em .6em; text-align: left; vertical-align: top; }
+table.w th { background: var(--crust); }
+table.w td:first-child { font-weight: 700; }
+ol li, ul li { margin: .25em 0; }
+.hc { color: var(--subtext0); font-size: .85em; margin-top: 1.6em; }
+#hc .dig { margin: 0 1px; }
+
+fieldset.warn ul { margin: .4em 0 0; }
+.links { columns: 220px 2; }
 </style>
 </head>
 <body>
-<div class="wrap">
-
-<h1>~*~ innioasis g1 zone ~*~</h1>
-<p class="sub">jailbreaking the <b>innioasis g1</b> so it can install <b>any app</b></p>
-<div class="mq"><span>its literally an android phone with no sim slot and they locked the app store!!! free your g1!!! nova launcher!!! real keyboard!!! any music app you want!!! read the warning first!!!</span></div>
-<hr>
-
-<div class="box toc">
-  <b class="t">contents.txt</b>
-  <a href="#what">what is it</a> &middot; <a href="#lock">whats locked</a> &middot; <a href="#warn">read this first</a> &middot; <a href="#lumos">lumos</a> &middot; <a href="#check">check your firmware</a> &middot; <a href="#install">install it</a> &middot; <a href="#after">after</a> &middot; <a href="#root">root</a> &middot; <a href="#unbrick">unbrick</a> &middot; <a href="#links">links</a>
-</div>
-
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/blog/">blog</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+</header>
+<main>
+<h2 id="g1" style="margin-top:0">innioasis g1</h2>
+<p class="page-sub">jailbreaking the innioasis g1 music player so it can install any app</p>
+<p class="toc"><a href="#what">what is it</a> <a href="#lock">whats locked</a> <a href="#warn">read this first</a> <a href="#lumos">lumos</a> <a href="#check">check your firmware</a> <a href="#install">install it</a> <a href="#after">after</a> <a href="#root">root</a> <a href="#unbrick">unbrick</a> <a href="#links">links</a></p>
 <h2 id="what">what even is a g1</h2>
 <p>the innioasis g1 is a little 4 inch touchscreen music player. its basically a tiny android phone without the phone part:</p>
 <table class="w">
@@ -70,14 +56,14 @@ a{color:#00ffff}a:visited{color:#ff66ff}
 <p>out of the box the g1 <b>wont let you install apps</b>. no play store, and sideloading is turned off. it only runs the apps it came with (spotify, amazon music, etc). innioasis keeps a whitelist so you can update those preinstalled apps with an apk, but anything new gets blocked.</p>
 <p>the bootloader cant be unlocked as far as anyone knows, so the usual phone stuff (unlock, flash twrp, magisk) is off the table. "jailbreaking" the g1 means patching the system so app installs work again.</p>
 
-<div class="warn" id="warn"><div>
-  read this first: the g1 jailbreak rewrites your boot and system partitions. stuff to know:<br>
-  &bull; it <b>can brick your g1</b>. if it gets stuck on the innioasis logo you have to reflash with sp flash tool.<br>
-  &bull; if you dont know how to use sp flash tool, <b>learn that before you do this</b>.<br>
-  &bull; have it <b>plugged in and above 20%</b> battery (lumos wont even start otherwise).<br>
-  &bull; <b>firmware updates wipe the jailbreak.</b> dont update without checking it still works.<br>
-  &bull; spanish firmware (G1_ES v6.xx) is <b>not supported</b>.
-</div></div>
+<fieldset class="warn" id="warn"><legend>read this first</legend>
+  the g1 jailbreak rewrites your boot and system partitions. stuff to know:<ul>
+  <li>it <b>can brick your g1</b>. if it gets stuck on the innioasis logo you have to reflash with sp flash tool.</li>
+  <li>if you dont know how to use sp flash tool, <b>learn that before you do this</b>.</li>
+  <li>have it <b>plugged in and above 20%</b> battery (lumos wont even start otherwise).</li>
+  <li><b>firmware updates wipe the jailbreak.</b> dont update without checking it still works.</li>
+  <li>spanish firmware (G1_ES v6.xx) is <b>not supported</b></li>
+</ul></fieldset>
 
 <h2 id="lumos">the jailbreak: lumos</h2>
 <p><b>lumos</b> by seph29 is an android app that runs on the g1 itself and patches it so you can install apps. no bootloader unlock needed.</p>
@@ -125,10 +111,10 @@ adb install lumos-v1.1.2.apk</pre>
 <h3>run it</h3>
 <ol>
   <li>plug the g1 into a charger, battery over 20%</li>
-  <li>open <b>lumos</b>, tap <b>INJECT</b></li>
+  <li>open <b>lumos</b>, tap <b>inject</b></li>
   <li>it patches boot and reboots</li>
-  <li>open lumos <b>again</b> and tap <b>INJECT</b> again</li>
-  <li>it patches system. done, apps install now.</li>
+  <li>open lumos <b>again</b> and tap <b>inject</b> again</li>
+  <li>it patches system. done. apps install now</li>
 </ol>
 
 <h2 id="after">step 2: now what</h2>
@@ -169,33 +155,25 @@ adb push song.flac /sdcard/Music/</pre>
 </ol>
 
 <h2 id="links">links</h2>
-<div class="box">
-  <b class="t">bookmarks.htm</b>
-  <a href="https://github.com/Seph29/Lumos-G1">lumos on github</a><br>
-  <a href="https://github.com/Seph29/Lumos-G1/releases">lumos releases (apk)</a><br>
-  <a href="https://seph29.github.io/Lumos-G1/">lumos site</a><br>
-  <a href="https://github.com/Seph29/Lumos-G1/blob/main/docs/build-compatibility.md">firmware compatibility table</a><br>
-  <a href="https://discord.gg/ttfbVCavBk">lumos discord</a><br>
-  <a href="https://www.youtube.com/watch?v=F3ZEJCmKp9I">lumos demo video</a><br>
-  <a href="https://developer.android.com/tools/releases/platform-tools">adb (platform tools)</a><br>
-  <a href="https://www.innioasis.com/products/g1">official g1 page</a>
-</div>
+<ul class="links">
+  <li><a href="https://github.com/Seph29/Lumos-G1">lumos on github</a></li>
+  <li><a href="https://github.com/Seph29/Lumos-G1/releases">lumos releases (apk)</a></li>
+  <li><a href="https://seph29.github.io/Lumos-G1/">lumos site</a></li>
+  <li><a href="https://github.com/Seph29/Lumos-G1/blob/main/docs/build-compatibility.md">firmware compatibility table</a></li>
+  <li><a href="https://discord.gg/ttfbVCavBk">lumos discord</a></li>
+  <li><a href="https://www.youtube.com/watch?v=F3ZEJCmKp9I">lumos demo video</a></li>
+  <li><a href="https://developer.android.com/tools/releases/platform-tools">adb (platform tools)</a></li>
+  <li><a href="https://www.innioasis.com/products/g1">official g1 page</a></li>
+</ul>
 
-<div class="warn"><div>not affiliated with innioasis. i didnt make lumos, seph29 did. go star the repo. jailbreak at your own risk, im not paying for your mp3 player.</div></div>
-
-<div class="hits">you are visitor number
-<span id="hc"></span></div>
-
-<div class="badges">
-  <span class="badge" style="background:#000;color:#33ff33">LUMOS<br>INJECTED</span>
-  <span class="badge" style="background:#3ddc84;color:#000">ANDROID<br>UNCHAINED</span>
-  <span class="badge" style="background:#c00;color:#fff">MAY CAUSE<br>BRICKS</span>
-  <span class="badge" style="background:#fff;color:#000">BEST VIEWED<br>480x800</span>
-</div>
-
-<p class="ft"><a href="/">back to landon.cool</a> &middot; <a href="/guestbook/">sign my guestbook</a><br>&copy; 2026 landon.cool</p>
-
-</div>
+<p class="small">not affiliated with innioasis. i didnt make lumos, seph29 did. go star the repo. jailbreak at your own risk, im not paying for your mp3 player</p>
+<p class="hc">visitor <span id="hc"></span></p>
+</main>
+<footer>
+  <span><label for="cowmode">cow mode</label> <input type="checkbox" id="cowmode"> / made by landon (c) 2025-2026</span>
+  <span class="muted" id="weight"></span>
+  <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
+</footer>
 <script>
 (function(){
   var n = 1337;

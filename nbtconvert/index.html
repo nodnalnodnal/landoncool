@@ -1,44 +1,50 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>nbt converter</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nbt converter - landon.cool</title>
+<meta name="description" content="java nbt to bedrock nbt and back. runs in your browser">
+<meta property="og:site_name" content="landon.cool">
+<meta property="og:title" content="nbt converter">
+<meta property="og:description" content="java nbt to bedrock nbt and back. runs in your browser">
+<meta property="og:url" content="https://landon.cool/nbtconvert/">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
 <style>
-:root{--bg:#1b1b1f;--panel:#26262c;--line:#3a3a42;--ink:#eaeaea;--dim:#8b8b95;--green:#5fbf4a;--yellow:#e3c14b;--red:#e5604f}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:14px "Courier New",monospace}
-main{max-width:980px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:28px;margin:0 0 4px;letter-spacing:1px}
-h1 span{color:var(--green)}
-.sub{color:var(--dim);margin:0 0 18px}
-button{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:8px 12px;border-radius:0;cursor:pointer}
-button:hover{border-color:var(--green)}
-button.go{border-color:var(--green);color:var(--green)}
-#drop{border:1px dashed var(--line);padding:28px 16px;text-align:center;color:var(--dim)}
-#drop.over{border-color:var(--green);background:var(--panel);color:var(--ink)}
-#drop input{margin-top:10px;color:var(--dim)}
-.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:16px 0}
-.info div{background:var(--panel);padding:8px 10px;border-left:3px solid var(--green)}
-.info b{display:block;color:var(--dim);font-weight:normal;font-size:12px;margin-bottom:2px}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
-#notes{padding:0;list-style:none;margin:0 0 16px}
-#notes li{border-left:3px solid var(--yellow);background:var(--panel);padding:6px 10px;margin-bottom:6px}
-#err{color:var(--red);min-height:1em;margin:10px 0}
-pre{background:#111114;border:1px solid var(--line);padding:12px;max-height:460px;overflow:auto;font:12px/1.45 "Courier New",monospace;color:#cfeec8;white-space:pre}
-details{margin-top:24px;background:var(--panel);border:1px solid var(--line);padding:10px 14px}
-summary{cursor:pointer;color:var(--green)}
-details li{margin:4px 0;color:#cfcfd6}
-.hidden{display:none}
-footer{margin-top:24px;color:var(--dim);font-size:12px}
-footer a{color:var(--dim)}
+.bar { display: flex; gap: .6em; align-items: end; flex-wrap: wrap; margin-bottom: .8em; }
+.bar label { display: flex; flex-direction: column; gap: .2em; color: var(--subtext0); font-size: .85em; }
+.ex { display: flex; gap: .4em; flex-wrap: wrap; margin: .4em 0 1em; }
+.ex button { font-size: .8em; }
+details { margin-top: 1.4em; border: 2px solid var(--surface0); padding: .5em .9em; }
+summary { cursor: pointer; color: var(--pink); }
+details li { margin: .3em 0; }
+
+#drop { border: 2px dashed var(--surface1); padding: 1.8em 1em; text-align: center; color: var(--subtext0); }
+#drop.over { border-color: var(--pink); color: var(--text); }
+#drop input { margin-top: .6em; }
+.info { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: .5em; margin: 1em 0; }
+.info div { padding: .4em .7em; border-left: 3px solid var(--pink); background: var(--crust); min-width: 0; }
+.info b { display: block; color: var(--subtext0); font-weight: 400; font-size: .8em; }
+.actions { display: flex; gap: .5em; flex-wrap: wrap; margin: .5em 0 1em; }
+#notes { padding: 0; list-style: none; margin: 0 0 1em; }
+#notes li { border-left: 3px solid var(--yellow); padding: .3em .7em; margin-bottom: .4em; background: var(--crust); }
+#err { color: var(--red); min-height: 1em; margin: .6em 0; }
+main pre#tree { max-height: 460px; overflow: auto; font-size: .8em; white-space: pre; }
 </style>
 </head>
 <body>
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/blog/">blog</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+</header>
 <main>
-<h1>nbt <span>converter</span></h1>
-<p class="sub">java nbt to bedrock nbt. drop a structure .nbt and get a .mcstructure you can load with a bedrock structure block, or flip any nbt file between java (big endian, gzipped) and bedrock (little endian). everything runs in your browser.</p>
-
+<h2 id="nbt" style="margin-top:0">nbt converter</h2>
+<p class="page-sub">java nbt to bedrock nbt. drop a structure .nbt and get a .mcstructure you can load with a bedrock structure block. or flip any nbt file between java (big endian, gzipped) and bedrock (little endian). everything runs in your browser</p>
 <div id="drop">
   drop a .nbt / .mcstructure / .dat file here<br>
   <input type="file" id="pick" accept=".nbt,.mcstructure,.dat,.dat_old,.schem,.litematic">
@@ -63,9 +69,13 @@ footer a{color:var(--dim)}
 </ul>
 </details>
 
-<footer><a href="/">landon.cool</a> · see also <a href="/commandporter">command porter</a></footer>
+<p class="small">see also <a href="/commandporter/">command porter</a></p>
 </main>
-
+<footer>
+  <span><label for="cowmode">cow mode</label> <input type="checkbox" id="cowmode"> / made by landon (c) 2025-2026</span>
+  <span class="muted" id="weight"></span>
+  <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
+</footer>
 <script src="nbt.js"></script>
 <script>
 const $ = (id) => document.getElementById(id);

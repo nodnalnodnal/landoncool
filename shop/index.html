@@ -1,49 +1,71 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="auto">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>moo coin shop</title>
-<link rel="stylesheet" href="/assets/arcade.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>moo coin shop - landon.cool</title>
+<meta name="description" content="spend moo coins on hats, name colors, effects and card packs">
+<meta property="og:site_name" content="landon.cool">
+<meta property="og:title" content="moo coin shop">
+<meta property="og:description" content="spend moo coins on hats, name colors, effects and card packs">
+<meta property="og:url" content="https://landon.cool/shop/">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#f5c542">
+<link rel="icon" href="/favicon.ico">
+<script src="/assets/site.js"></script>
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/arcade-plain.css">
 <style>
 .wallet{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
-.wallet .big{font:700 30px Tahoma,sans-serif;color:#f2c230}
+.wallet .big{font-weight:700;font-size:30px;color:var(--pink)}
 .bars{flex:1;min-width:220px}
-.meter{height:10px;background:#000;border:1px solid #333;margin:3px 0 8px}
-.meter i{display:block;height:100%;background:#f2c230}
+.meter{height:10px;background:var(--crust);border:1px solid var(--surface0);margin:3px 0 8px}
+.meter i{display:block;height:100%;background:var(--pink)}
 .items{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
-.item{background:#0a0a0a;border:2px solid #333;padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.item.own{border-color:#4a7a4a}
-.item.worn{border-color:#f2c230}
-.item .pic{height:84px;display:grid;place-items:center;background:#1d1d1d;border:1px solid #2a2a2a;font-size:38px;overflow:hidden}
+.item{background:var(--crust);border:2px solid var(--surface0);padding:8px;display:flex;flex-direction:column;gap:6px;min-width:0}
+.item.own{border-color:var(--green)}
+.item.worn{border-color:var(--pink)}
+.item .pic{height:84px;display:grid;place-items:center;background:var(--crust);border:1px solid var(--surface0);font-size:28px;overflow:hidden}
 .item .pic img{height:76px;image-rendering:pixelated}
 .item .nm{font-weight:700}
-.item .ds{color:#8a8a8a;font-size:11px;min-height:14px}
-.item .pr{color:#f2c230;font-weight:700}
+.item .ds{color:var(--subtext0);font-size:11px;min-height:14px}
+.item .pr{color:var(--pink);font-weight:700}
 .item .row{justify-content:space-between}
-.item .namep{font:700 15px Tahoma,sans-serif;background:#fff;color:#111;padding:4px 8px}
+.item .namep{font-weight:700;font-size:15px;background:#fff;color:#111;padding:4px 8px}
 .ledger{max-height:260px;overflow:auto}
-.ledger div{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px dotted #333;font-size:12px}
-.ledger .p{color:#7ddc7d}.ledger .m{color:#ff8a8a}
+.ledger div{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-bottom:1px dotted var(--surface0);font-size:12px}
+.ledger .p{color:var(--green)}.ledger .m{color:var(--red)}
 .cols{display:grid;grid-template-columns:2fr 1fr;gap:14px}
 @media (max-width:760px){.cols{grid-template-columns:1fr}}
 .pack{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+
+.item .pic .tx { font-size: 18px; font-weight: 700; color: var(--pink); }
+.wallet .big { font-size: 30px; font-weight: 700; color: var(--pink); }
 </style>
 </head>
 <body>
+<header>
+  <h1><a href="/" class="title"><img src="/assets/cow.png" alt="landon's cow" width="48" height="48" class="pixelated"><span>landon.cool</span></a></h1>
+  <nav><ul><li><a href="/">home</a></li><li><a href="/projects/">projects</a></li><li><a href="/blog/">blog</a></li><li><a href="/arcade/">arcade</a></li><li><a href="/versions/">versions</a></li><li><button class="theme-btn" id="themeBtn" title="change theme">auto</button></li></ul></nav>
+</header>
+<main>
+<h2 id="shop" style="margin-top:0">moo coin shop</h2>
+<p class="page-sub">earn coins playing stuff around the site and spend them here</p>
+
 <div class="wrap">
-  <div class="win"><div class="tb"><span>your wallet</span><span class="small" id="cap"></span></div><div class="in" id="wallet">loading...</div></div>
+  <div class="win"><div class="tb"><span>your wallet</span><span class="small" id="cap"></span></div><div class="in" id="wallet">loading</div></div>
   <div class="cols">
     <div>
-      <div class="win"><div class="tb"><span>the moo coin shop</span></div><div class="in">
+      <div class="win"><div class="tb"><span>shop</span></div><div class="in">
         <div class="tabs" id="tabs"></div>
         <div class="err" id="err"></div>
         <div class="grid items" id="items"></div>
       </div></div>
-      <div class="win" id="packWin" hidden><div class="tb"><span>you opened a pack!</span><button class="btn" id="packClose">close</button></div><div class="in"><div class="pack" id="pack"></div></div></div>
+      <div class="win" id="packWin" hidden><div class="tb"><span>you opened a pack</span><button class="btn" id="packClose">close</button></div><div class="in"><div class="pack" id="pack"></div></div></div>
     </div>
     <div>
-      <div class="win"><div class="tb"><span>how to earn</span></div><div class="in small" style="line-height:1.6;color:#bbb">
+      <div class="win"><div class="tb"><span>how to earn</span></div><div class="in small" style="line-height:1.6">
         <b>games</b> (up to 400 a day): flappy bird (1 per pipe, up to 30), cowdle (20 + bonus for fewer guesses), <a href="/games/">minigames</a> (10 a win), <a href="/typing/">typing race</a><br>
         <b>being around</b> (up to 60 a day): chat 1, placing a pixel 1, forum posts 3<br>
         <b>friends</b> can send you coins from your profile<br>
@@ -58,6 +80,12 @@
     </div>
   </div>
 </div>
+</main>
+<footer>
+  <span><label for="cowmode">cow mode</label> <input type="checkbox" id="cowmode"> / made by landon (c) 2025-2026</span>
+  <span class="muted" id="weight"></span>
+  <a class="cow-badge" href="/versions/" title="moo" aria-label="made by a cow"></a>
+</footer>
 <script src="/cowspace/cs.js"></script>
 <script src="/assets/arcade.js"></script>
 <script src="/assets/cards.js"></script>
@@ -70,10 +98,11 @@ try { tab = sessionStorage.getItem('shopTab') || 'hat'; } catch (e) {}
 function pic(it) {
   if (it.kind === 'hat') return `<img src="${CS.avatarUrl(me && me.avatar, it.id.slice(4))}" alt="">`;
   if (it.kind === 'color') return `<span class="namep">${CS.nameHtml(me ? me.username : 'your name', { color: it.color })}</span>`;
-  if (it.kind === 'fx') return { fx_sparkle: '✨', fx_snow: '❄️', fx_hearts: '\u{1F495}', fx_glitter: '\u{1F308}' }[it.id] || '✨';
-  if (it.kind === 'trail') return { trail_stars: '⭐', trail_moo: '<span style="font:700 22px Verdana">moo</span>', trail_rainbow: '\u{1F308}' }[it.id];
-  if (it.kind === 'token') return it.id === 'tok_rename' ? '✏️' : '\u{1F4CC}';
-  if (it.kind === 'pack') return '\u{1F0CF}';
+  const tx = t => `<span class="tx">${t}</span>`;
+  if (it.kind === 'fx') return tx({ fx_sparkle: 'sparkle', fx_snow: 'snow', fx_hearts: 'hearts', fx_glitter: 'glitter' }[it.id] || 'fx');
+  if (it.kind === 'trail') return tx({ trail_stars: 'stars', trail_moo: 'moo', trail_rainbow: 'rainbow' }[it.id] || 'trail');
+  if (it.kind === 'token') return tx(it.id === 'tok_rename' ? 'rename' : 'pin');
+  if (it.kind === 'pack') return tx('pack');
   return esc(it.icon || '★');
 }
 function render() {
