@@ -1,0 +1,47 @@
+/* holiday stuff. only loads from dec 1 to jan 7 (or with ?xmas in the url) */
+
+/* snow piled on buttons and boxes */
+.xmas :is(main button, .bigbtn, .theme-btn, .cow-badge, main .btn, main .win, fieldset):not(.pal button, .sw, .x, [hidden]) { position: relative; }
+.xmas :is(main button, .bigbtn, .theme-btn, .cow-badge, main .btn):not(.pal button, .sw, .x)::before,
+.xmas :is(fieldset, main .win)::before {
+  content: ""; position: absolute; z-index: 1; pointer-events: none;
+  left: -3px; right: -3px; top: -7px; height: 11px;
+  background:
+    radial-gradient(circle at 50% 100%, var(--snow) 4.5px, transparent 5px) 0 0 / 11px 8px repeat-x,
+    radial-gradient(circle at 50% 100%, var(--snow) 3.5px, transparent 4px) 5px 2px / 8px 7px repeat-x,
+    linear-gradient(var(--snow), var(--snow)) 0 6px / 100% 4px no-repeat,
+    radial-gradient(ellipse at 50% 0, var(--snow) 2px, transparent 2.5px) 9px 9px / 23px 4px repeat-x;
+  filter: drop-shadow(0 0 .7px var(--snow-edge)) drop-shadow(0 1px 0 var(--snow-edge));
+}
+/* boxes only get a pile on the right so legends stay readable */
+.xmas :is(fieldset, main .win)::before { left: auto; right: 10px; width: min(40%, 180px); top: -8px; }
+:root { --snow: #fff; --snow-edge: rgba(0, 0, 0, .18); }
+@media (prefers-color-scheme: light) { :root[data-theme="auto"] { --snow-edge: rgba(70, 58, 30, .6); } }
+:root[data-theme="light"] { --snow-edge: rgba(70, 58, 30, .6); }
+:root[data-theme="terminal"] { --snow: #c6ffc6; --snow-edge: transparent; }
+
+/* string of lights across the top of the page */
+.xlights { display: block; width: 100%; flex: 0 0 100%; grid-column: 1 / -1; height: 26px; margin: -1.4em 0 .6em; overflow: visible; pointer-events: none; }
+.xlights path { fill: none; stroke: var(--subtext0); stroke-width: 1.5; opacity: .6; }
+.xlights .b { animation: xblink 1.6s steps(1) infinite; }
+.xlights .b:nth-child(3n) { animation-delay: .53s; }
+.xlights .b:nth-child(3n+1) { animation-delay: 1.07s; }
+@keyframes xblink { 50% { opacity: .25; } }
+
+.xnote { margin: .6em 0 0; font-size: .85em; color: var(--subtext0); }
+.xnote b { color: var(--pink); font-variant-numeric: tabular-nums; }
+
+/* the tree */
+#xtree { position: fixed; right: 14px; bottom: 10px; width: 78px; margin: 0; z-index: 50; cursor: pointer; background: none; border: 0; padding: 0; line-height: 0; filter: drop-shadow(0 3px 4px rgba(0, 0, 0, .35)); transition: transform .2s; }
+#xtree:hover { transform: rotate(-3deg) scale(1.05); }
+#xtree svg { width: 100%; height: auto; display: block; }
+#xtree .l { animation: xblink 1.3s steps(1) infinite; }
+#xtree .l:nth-of-type(2n) { animation-delay: .65s; }
+#xtree .star { animation: xstar 2.4s ease-in-out infinite; transform-origin: 40px 9px; }
+@keyframes xstar { 50% { transform: scale(1.18); } }
+@media (max-width: 600px) { #xtree { width: 50px; right: 6px; bottom: 6px; } }
+@media print { #xtree, #xsnow, .xlights { display: none; } }
+
+#xsnow, #xboom { position: fixed; inset: 0; width: 100% !important; height: 100%; margin: 0 !important; padding: 0; background: none !important; pointer-events: none; z-index: 40; }
+
+@media (prefers-reduced-motion: reduce) { .xlights .b, #xtree .l, #xtree .star { animation: none; } }
