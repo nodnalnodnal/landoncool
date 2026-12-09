@@ -1,0 +1,9 @@
+# lets netlify host a copy of landon.cool. no build, just the files
+[build]
+  publish = "."
+  command = ""
+
+[[headers]]
+  for = "/sw*.js"
+  [headers.values]
+    Cache-Control = "no-cache"
