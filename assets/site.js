@@ -13,6 +13,9 @@
     if (b) b.textContent = t;
   }
   apply(get());
+  // holiday decorations (the file checks the date itself)
+  { const m = new Date().getMonth(), d = new Date().getDate();
+    if (m === 11 || (m === 0 && d <= 7) || /[?&]xmas\b/.test(location.search)) { const x = document.createElement('script'); x.src = '/assets/xmas.js'; x.defer = true; document.head.appendChild(x); } }
   window.LCTheme = {
     cycle() { const t = THEMES[(THEMES.indexOf(get()) + 1) % THEMES.length]; try { localStorage.setItem(KEY, t); } catch (e) {} apply(t); },
   };
