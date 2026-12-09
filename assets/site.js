@@ -32,6 +32,23 @@
     });
   });
 
+  // works offline: sw.js saves the whole site the first time you visit
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    addEventListener('load', () => navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(() => {}));
+  }
+  function offlineNote() {
+    let n = document.getElementById('offlineNote');
+    if (navigator.onLine) { if (n) n.remove(); return; }
+    const main = document.querySelector('main');
+    if (n || !main) return;
+    n = document.createElement('p');
+    n.id = 'offlineNote'; n.className = 'small';
+    n.textContent = 'youre offline. this is the saved copy and anything that needs the server wont work till youre back';
+    main.prepend(n);
+  }
+  addEventListener('online', offlineNote); addEventListener('offline', offlineNote);
+  document.addEventListener('DOMContentLoaded', offlineNote);
+
   // how heavy this page was to load
   addEventListener('load', () => setTimeout(() => {
     const el = document.getElementById('weight');

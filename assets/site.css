@@ -200,3 +200,5 @@ fieldset.warn legend { color: var(--red); }
 .bigbtn:hover { background: var(--rosewater); color: var(--base); }
 .dig { display: inline-block; background: var(--crust); color: var(--pink); font-family: var(--mono); border: 1px solid var(--surface0); padding: 0 .25em; margin: 0 1px; }
 [hidden] { display: none !important; }
+
+#offlineNote { border: 2px dashed var(--yellow); padding: .4em .8em; margin: 0 0 1em; color: var(--text); }
