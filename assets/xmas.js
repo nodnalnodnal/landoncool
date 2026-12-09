@@ -15,25 +15,21 @@
   const snowOn = () => { try { const v = localStorage.getItem(SNOW); return v ? v === '1' : !still; } catch (e) { return !still; } };
 
   // ---------- falling snow ----------
-  let cv, cx, flakes = [], raf = 0;
-  function light() {
-    const t = root.dataset.theme;
-    return t === 'light' || (t === 'auto' && matchMedia('(prefers-color-scheme: light)').matches);
-  }
+  let cv, cx, flakes = [], raf = 0, font = 'monospace';
   function size() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
   function flake(top) {
-    return { x: Math.random() * innerWidth, y: top ? Math.random() * innerHeight : -8, r: .8 + Math.random() * 2.2, s: .3 + Math.random() * .9, w: Math.random() * 6.28, o: .35 + Math.random() * .6 };
+    return { x: Math.random() * innerWidth, y: top ? Math.random() * innerHeight : -8, c: Math.random() < .35 ? '*' : '.', z: 11 + Math.random() * 7 | 0, s: .25 + Math.random() * .6, w: Math.random() * 6.28, o: .3 + Math.random() * .5 };
   }
   function tick() {
     const p = devicePixelRatio;
     cx.setTransform(p, 0, 0, p, 0, 0);
     cx.clearRect(0, 0, innerWidth, innerHeight);
-    cx.fillStyle = root.dataset.theme === 'terminal' ? '#c6ffc6' : light() ? '#9fb2c8' : '#fff';
+    cx.fillStyle = getComputedStyle(root).getPropertyValue('--subtext0') || '#aaa';
     for (const f of flakes) {
       f.y += f.s; f.w += .01 + f.s * .01; f.x += Math.sin(f.w) * .35;
       if (f.y > innerHeight + 8) Object.assign(f, flake(false));
       cx.globalAlpha = f.o;
-      cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.29); cx.fill();
+      cx.font = f.z + 'px ' + font; cx.fillText(f.c, f.x, f.y);
     }
     raf = requestAnimationFrame(tick);
   }
@@ -41,7 +37,8 @@
     if (cv) return;
     cv = document.createElement('canvas'); cv.id = 'xsnow'; cv.setAttribute('aria-hidden', 'true');
     document.body.appendChild(cv); cx = cv.getContext('2d'); size();
-    const n = Math.round(Math.min(110, innerWidth * innerHeight / 12000));
+    font = getComputedStyle(root).getPropertyValue('--font') || 'monospace';
+    const n = Math.round(Math.min(60, innerWidth * innerHeight / 22000));
     flakes = Array.from({ length: n }, () => flake(true));
     addEventListener('resize', size);
     raf = requestAnimationFrame(tick);
@@ -90,43 +87,29 @@
   }
 
   // ---------- the tree ----------
-  const TREE = `<svg viewBox="0 0 80 112" aria-hidden="true">
-<polygon class="star" fill="#f5c542" points="40,1 42.4,6.8 48.6,7 43.8,10.8 45.5,16.8 40,13.4 34.5,16.8 36.2,10.8 31.4,7 37.6,6.8"/>
-<polygon fill="#1f6b35" points="40,12 57,38 23,38"/>
-<polygon fill="#1a5c2d" points="40,26 64,60 16,60"/>
-<polygon fill="#164f27" points="40,44 72,86 8,86"/>
-<path d="M28 34 Q40 40 53 33 M21 56 Q40 64 60 54 M14 81 Q40 90 67 79" stroke="#f5c542" stroke-width="1.6" fill="none" opacity=".75"/>
-<rect x="34" y="86" width="12" height="11" fill="#6b4226"/>
-<rect x="8" y="95" width="18" height="15" fill="#c0392b"/><rect x="15.5" y="95" width="3" height="15" fill="#f5c542"/>
-<rect x="52" y="98" width="20" height="12" fill="#2e6fbd"/><rect x="60.5" y="98" width="3" height="12" fill="#fff"/>
-<rect x="30" y="100" width="16" height="10" fill="#f5c542"/><rect x="36.5" y="100" width="3" height="10" fill="#c0392b"/>
-<circle class="l" cx="35" cy="29" r="2.4" fill="#ff5b5b"/><circle class="l" cx="46" cy="33" r="2.4" fill="#5bc0ff"/>
-<circle class="l" cx="27" cy="52" r="2.6" fill="#f5c542"/><circle class="l" cx="41" cy="58" r="2.6" fill="#ff5b5b"/>
-<circle class="l" cx="55" cy="51" r="2.6" fill="#7dff7d"/><circle class="l" cx="20" cy="78" r="2.8" fill="#5bc0ff"/>
-<circle class="l" cx="34" cy="84" r="2.8" fill="#f5c542"/><circle class="l" cx="49" cy="84" r="2.8" fill="#ff8af0"/>
-<circle class="l" cx="62" cy="77" r="2.8" fill="#ff5b5b"/><circle class="l" cx="40" cy="70" r="2.4" fill="#7dff7d"/>
-</svg>`;
+  // ascii tree. o and * are the lights
+  const ROWS = ['     *     ', '    /o\\    ', '   /.*.\\   ', '  /o.o.*\\  ', ' /*.o.*.o\\ ', '/o.*..o.*.\\', '    |_|    '];
+  const COLS = ['r', 'g', 'y', 'b'];
+  let k = 0;
+  const TREE = '<pre aria-hidden="true">' + ROWS.map((r, n) => [...r].map(c =>
+    n === 0 && c === '*' ? '<b class="st">*</b>' :
+    (c === 'o' || c === '*') ? `<b class="l ${COLS[k++ % 4]}">${c}</b>` :
+    n === 6 ? `<i>${c}</i>` : c).join('')).join('\n') + '</pre>';
 
   // ---------- lights over the header ----------
   function lights(h) {
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-    svg.setAttribute('class', 'xlights'); svg.setAttribute('aria-hidden', 'true');
-    h.prepend(svg);
-    const cols = ['#ff5b5b', '#7dff7d', '#f5c542', '#5bc0ff', '#ff8af0'];
+    const el = document.createElement('div');
+    el.className = 'xlights'; el.setAttribute('aria-hidden', 'true');
+    h.prepend(el);
     const draw = () => {
-      const w = svg.getBoundingClientRect().width || 300, gap = 34, n = Math.max(4, Math.floor(w / gap));
-      svg.setAttribute('viewBox', `0 0 ${w} 26`);
-      let path = 'M0 4', bulbs = '';
-      for (let i = 0; i < n; i++) {
-        const x0 = i * w / n, x1 = (i + 1) * w / n, mx = (x0 + x1) / 2;
-        path += ` Q${mx} 18 ${x1} 4`;
-        bulbs += `<g class="b"><rect x="${mx - 2.5}" y="9" width="5" height="3" fill="#555"/><ellipse cx="${mx}" cy="16" rx="3.6" ry="5" fill="${cols[i % cols.length]}"/></g>`;
-      }
-      svg.innerHTML = `<path d="${path}"/>` + bulbs;
+      const ch = parseFloat(getComputedStyle(el).fontSize) * .6 || 8;
+      const n = Math.max(3, Math.floor(el.clientWidth / ch / 5));
+      let out = '';
+      for (let i = 0; i < n; i++) out += `--<b class="${['r', 'g', 'y', 'b'][i % 4]}">o</b>--`;
+      el.innerHTML = out;
     };
-    svg.style.width = '100%'; svg.style.height = '26px';
     let last = 0;
-    new ResizeObserver(() => { const w = Math.round(svg.getBoundingClientRect().width); if (w && w !== last) { last = w; draw(); } }).observe(svg);
+    new ResizeObserver(() => { const w = el.clientWidth; if (w && w !== last) { last = w; draw(); } }).observe(el);
   }
 
   function init() {
@@ -147,7 +130,7 @@
 
     const b = document.createElement('button');
     b.id = 'xtree'; b.type = 'button'; b.innerHTML = TREE;
-    const label = () => { b.title = snowOn() ? 'click to stop the snow' : 'click to make it snow'; b.setAttribute('aria-label', b.title); };
+    const label = () => { b.title = snowOn() ? 'stop the snow' : 'make it snow'; b.setAttribute('aria-label', b.title); };
     b.onclick = () => {
       const v = !snowOn();
       try { localStorage.setItem(SNOW, v ? '1' : '0'); } catch (e) {}
