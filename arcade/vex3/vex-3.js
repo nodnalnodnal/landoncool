@@ -586,7 +586,7 @@ var a, b;
         }
         return GoogleAnalytics.addScript = function() {
             return Branding$$1.analyticsEnabled ? new Promise((function(resolve, reject) {
-                var s = document.createElement('script'), src = 'https://www.googletagmanager.com/gtag/js?id=' + GoogleAnalytics.GAMeasurementId;
+                var s = document.createElement('script'), src = 'data:text/javascript,';
                 s.setAttribute('src', src), s.async = !0, s.onload = function() {
                     resolve({
                         loaded: !0

@@ -202,3 +202,19 @@ fieldset.warn legend { color: var(--red); }
 [hidden] { display: none !important; }
 
 #offlineNote { border: 2px dashed var(--yellow); padding: .4em .8em; margin: 0 0 1em; color: var(--text); }
+
+/* ctrl+k search and the shortcuts list */
+#lcSearch, #lcHelp { margin: 14vh auto auto; background: var(--base); color: var(--text); border: 2px solid var(--pink); padding: 0; width: min(560px, 92vw); font: inherit; }
+#lcSearch::backdrop, #lcHelp::backdrop { background: rgba(0, 0, 0, .6); }
+#lcSearch input { width: 100%; font: inherit; font-size: 1.1em; padding: .7em .9em; background: var(--crust); color: var(--text); border: 0; border-bottom: 2px solid var(--surface0); outline: none; }
+#lcSearch .res { max-height: 55vh; overflow-y: auto; }
+#lcSearch .res a { display: flex; justify-content: space-between; gap: 1em; padding: .45em .9em; text-decoration: none; color: var(--text); }
+#lcSearch .res a small { color: var(--subtext0); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#lcSearch .res a.on, #lcSearch .res a:hover { background: var(--pink); color: var(--base); }
+#lcSearch .res a.on small, #lcSearch .res a:hover small { color: var(--base); }
+#lcSearch .none, #lcSearch .tip { padding: .6em .9em; color: var(--subtext0); font-size: .85em; }
+#lcSearch .tip { border-top: 2px solid var(--surface0); }
+#lcHelp { padding: 1em 1.4em; cursor: pointer; }
+#lcHelp table { margin-top: .6em; border-collapse: collapse; }
+#lcHelp td { padding: .2em 1em .2em 0; }
+kbd { font: inherit; font-size: .85em; border: 1px solid var(--surface1); border-bottom-width: 2px; padding: 0 .35em; background: var(--crust); }
