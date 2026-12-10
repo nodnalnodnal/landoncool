@@ -525,7 +525,7 @@ const server = http.createServer(async (req, res) => {
     if (!f.startsWith(PUB)) return send(res, 403, 'no', 'text/plain');
     if (p.endsWith('/') || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(PUB, 'index.html');
     const ext = path.extname(f);
-    const cache = p.startsWith('/assets/') ? 'public, max-age=86400' : 'no-cache';
+    const cache = /\.(woff2|png)$/.test(p) ? 'public, max-age=86400' : 'no-cache';
     res.writeHead(200, { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': cache, 'x-content-type-options': 'nosniff' });
     if (req.method === 'HEAD') return res.end();
     fs.createReadStream(f).pipe(res);
