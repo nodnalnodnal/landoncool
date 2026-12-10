@@ -53,7 +53,7 @@ deployed at /srv/server/ridgesmp.
 
 ## phase 5: polish (about 1h)
 
-- server side rendered titles and og images for player pages so links look good in discord
+- [x] real page titles and discord previews for player and server pages
 - gif version of the live buttons for sites that block svg
 - add ridgesmp.net to the landon.cool webring and sites list
 - uptime alerts when a server is down for 5 minutes

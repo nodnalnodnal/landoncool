@@ -525,6 +525,27 @@ const server = http.createServer(async (req, res) => {
     if (!f.startsWith(PUB)) return send(res, 403, 'no', 'text/plain');
     if (p.endsWith('/') || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(PUB, 'index.html');
     const ext = path.extname(f);
+    if (f === path.join(PUB, 'index.html')) {
+      // real titles and previews so links look right in discord
+      let title = 'ridgesmp.net', desc = 'landons minecraft servers. whos on, leaderboards and player stats';
+      const pm = p.match(/^\/p\/([A-Za-z0-9_]{1,16})$/), sm = p.match(/^\/s\/([a-z0-9-]+)/);
+      if (pm) {
+        loadUsercache();
+        for (const s of servers().filter(s => s.world)) {
+          const pl = readStats(s).players.find(x => x.name && x.name.toLowerCase() === pm[1].toLowerCase());
+          if (pl) { title = pl.name + ' - ridgesmp.net'; desc = `${pl.playtime}h on ${s.name}, ${pl.deaths} deaths, ${pl.mobKills} mob kills, ${pl.mined} blocks mined`; break; }
+        }
+      } else if (sm) {
+        const st = (await getStatus()).find(s => s.id === sm[1]);
+        if (st) { title = st.name + ' - ridgesmp.net'; desc = st.online ? `${st.players.online}/${st.players.max} online. join at ${st.join}` : `offline right now. join at ${st.join}`; }
+      } else if (p.startsWith('/top')) title = 'leaderboards - ridgesmp.net';
+      const e = x => x.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const html = fs.readFileSync(f, 'utf8')
+        .replace('<title>ridgesmp.net</title>', `<title>${e(title)}</title>`)
+        .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${e(title)}">`)
+        .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${e(desc)}">`);
+      return send(res, p === '/' || /^\/(top|players|p|s|ridgesmp|buttons)(\/|$)/.test(p) ? 200 : 404, html, TYPES['.html']);
+    }
     const cache = /\.(woff2|png)$/.test(p) ? 'public, max-age=86400' : 'no-cache';
     res.writeHead(200, { 'content-type': TYPES[ext] || 'application/octet-stream', 'cache-control': cache, 'x-content-type-options': 'nosniff' });
     if (req.method === 'HEAD') return res.end();
