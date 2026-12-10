@@ -1,0 +1,19 @@
+{
+  "name": "landon.cool",
+  "short_name": "landon.cool",
+  "description": "landon's website. minecraft tools, browser games and a lot of small dumb pages",
+  "start_url": "/arcade/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#141211",
+  "theme_color": "#141211",
+  "icons": [
+    { "src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "/assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "home", "url": "/" },
+    { "name": "command porter", "url": "/commandporter/" },
+    { "name": "gradient forge", "url": "/gradient/" }
+  ]
+}
