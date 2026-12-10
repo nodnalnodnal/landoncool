@@ -176,6 +176,22 @@ const recordPath = mod('@rrweb/record/dist/record.umd.min.cjs');
 app.get('/r.js', (req, res) => res.type('js').set('Cache-Control', 'public, max-age=604800').sendFile(recordPath));
 app.get('/health', (req, res) => res.send('ok'));
 
+const pcache = new Map();
+app.get('/p', (req, res) => {
+  const o = req.headers.origin;
+  if (!o || !ORIGINS.has(o)) return res.sendStatus(403);
+  res.set({ 'Access-Control-Allow-Origin': o, Vary: 'Origin', 'Cache-Control': 'no-store' });
+  const p = String(req.query.path || '/').slice(0, 300);
+  const hit = pcache.get(p);
+  if (hit && Date.now() - hit.at < 15e3) return res.json(hit.v);
+  const online = db.prepare('SELECT COUNT(*) AS n FROM sessions WHERE last > ?').get(Date.now() - 45e3).n;
+  const views = db.prepare('SELECT COUNT(*) AS n FROM views WHERE path = ? AND ts > ?').get(p, Date.now() - 30 * 864e5).n;
+  const v = { online, views };
+  if (pcache.size > 500) pcache.clear();
+  pcache.set(p, { at: Date.now(), v });
+  res.json(v);
+});
+
 function auth(req, res, next) {
   const [type, val] = (req.headers.authorization || '').split(' ');
   if (type === 'Basic' && val) {
