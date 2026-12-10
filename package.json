@@ -1,0 +1,15 @@
+{
+  "name": "landon-analytics",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "scripts": { "start": "node server.js" },
+  "dependencies": {
+    "@rrweb/record": "2.4.0",
+    "express": "^5.1.0",
+    "geoip-country": "^5.0.0",
+    "rrweb-player": "2.4.0"
+  },
+  "engines": { "node": ">=22.13" }
+}

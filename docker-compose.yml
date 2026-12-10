@@ -1,0 +1,10 @@
+services:
+  analytics:
+    build: .
+    container_name: landon-analytics
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "3300:3300"
+    volumes:
+      - ./data:/data

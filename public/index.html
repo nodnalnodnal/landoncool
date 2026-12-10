@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>stats</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+  <b class="logo">stats</b>
+  <nav>
+    <a href="#overview">overview</a>
+    <a href="#live">live <span id="liveCount"></span></a>
+    <a href="#sessions">sessions</a>
+    <a href="#heatmap">heatmap</a>
+  </nav>
+  <div class="range">
+    <select id="preset">
+      <option value="1">today</option>
+      <option value="7" selected>7 days</option>
+      <option value="30">30 days</option>
+      <option value="custom">custom</option>
+    </select>
+    <input type="date" id="from"> <input type="date" id="to">
+  </div>
+</header>
+<main id="view"></main>
+<script src="app.js"></script>
+</body>
+</html>
