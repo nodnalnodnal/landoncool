@@ -1,0 +1,20 @@
+# ridgesmp.net site. caddy proxies ridgesmp.net to ridgesmp-web:8080
+services:
+  ridgesmp-web:
+    build: .
+    container_name: ridgesmp-web
+    restart: unless-stopped
+    volumes:
+      - ./data:/data
+      - /srv/server/minecraft/world:/mc/ridge/world:ro
+      - /srv/server/minecraft/usercache.json:/mc/ridge/usercache.json:ro
+      - /srv/server/minecraft-creative/world:/mc/creative/world:ro
+      - /srv/server/minecraft-creative/usercache.json:/mc/creative/usercache.json:ro
+      - /home/landon/chaoscraft/data/world:/mc/chaos/world:ro
+      - /home/landon/chaoscraft/data/usercache.json:/mc/chaos/usercache.json:ro
+    networks: [server_default, chaoscraft_default]
+networks:
+  server_default:
+    external: true
+  chaoscraft_default:
+    external: true

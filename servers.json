@@ -1,0 +1,32 @@
+[
+  {
+    "id": "ridge",
+    "name": "RidgeSMP",
+    "host": "minecraft",
+    "port": 25565,
+    "join": "ridgesmp.net",
+    "note": "the og ridgesmp world. survival and pvp, now landons test server",
+    "world": "/mc/ridge/world",
+    "usercache": "/mc/ridge/usercache.json"
+  },
+  {
+    "id": "creative",
+    "name": "Creative",
+    "host": "minecraft-creative",
+    "port": 25565,
+    "join": "ridgesmp.net:28282",
+    "note": "flat creative world for building stuff",
+    "world": "/mc/creative/world",
+    "usercache": "/mc/creative/usercache.json"
+  },
+  {
+    "id": "chaos",
+    "name": "ChaosCraft",
+    "host": "chaoscraft",
+    "port": 25565,
+    "join": "cart-organization.gl.joinmc.link",
+    "note": "guns, tnt, building and villagers. java and bedrock",
+    "world": "/mc/chaos/world",
+    "usercache": "/mc/chaos/usercache.json"
+  }
+]
