@@ -132,19 +132,23 @@ function heatmap(heat) {
   return h + '</div><p class="dim" style="font-size:11px">when they play, by hour of the week (new york time)</p>';
 }
 
-let statsP = null;
-const stats = () => (statsP = statsP || get('/api/stats'));
+const statsP = {};
+const stats = (days = 0) => (statsP[days] = statsP[days] || get('/api/stats' + (days ? '?days=' + days : '')));
 
 async function board(sid, cat) {
-  const d = await stats();
+  const days = +new URLSearchParams(location.search).get('days') || 0;
+  const d = await stats(days);
+  const q = days ? '?days=' + days : '';
   const srv = d.servers.find(s => s.id === sid) || d.servers.find(s => s.players.length) || d.servers[0];
   const c = d.cats.find(x => x.key === cat) || d.cats[0];
   document.title = c.label + ' - ridgesmp.net';
   const rows = srv.players.filter(p => p[c.key] > 0).sort((a, b) => b[c.key] - a[c.key]);
   const max = rows.length ? rows[0][c.key] : 1;
   app.innerHTML = `<h1>leaderboards</h1>
-<div class="tabs">${d.servers.map(s => `<a class="btn${s.id === srv.id ? ' on' : ''}" href="/top/${s.id}/${c.key}">${esc(s.name)} (${s.players.length})</a>`).join('')}</div>
-<div class="tabs">${d.cats.map(x => `<a class="btn${x.key === c.key ? ' on' : ''}" href="/top/${srv.id}/${x.key}">${x.label}</a>`).join('')}</div>
+<div class="tabs">${[[0, 'all time'], [7, 'this week'], [30, 'this month']].map(([n, l]) => `<a class="btn${n === days ? ' on' : ''}" href="/top/${srv.id}/${c.key}${n ? '?days=' + n : ''}">${l}</a>`).join('')}</div>
+${days && d.since ? `<p class="dim">counting since ${d.since}. this only goes back as far as the site has been running</p>` : ''}
+<div class="tabs">${d.servers.map(s => `<a class="btn${s.id === srv.id ? ' on' : ''}" href="/top/${s.id}/${c.key}${q}">${esc(s.name)} (${s.players.length})</a>`).join('')}</div>
+<div class="tabs">${d.cats.map(x => `<a class="btn${x.key === c.key ? ' on' : ''}" href="/top/${srv.id}/${x.key}${q}">${x.label}</a>`).join('')}</div>
 ${rows.length ? `<table><tr><th>#</th><th>player</th><th style="text-align:right">${c.label}${c.unit ? ' (' + c.unit + ')' : ''}</th></tr>
 ${rows.map((p, i) => `<tr class="g${i + 1}"><td class="rk">${i + 1}</td><td><a class="who" href="/p/${esc(p.name || p.uuid)}"><img src="${head(p.uuid)}" alt="" loading="lazy">${esc(pname(p))}</a><span class="bar" style="width:${Math.max(1, (p[c.key] / max) * 100)}%"></span></td><td class="n">${fmt(p[c.key])}</td></tr>`).join('')}
 </table>
@@ -276,7 +280,7 @@ document.addEventListener('click', e => {
   const a = e.target.closest('a');
   if (!a || a.target || e.ctrlKey || e.metaKey || e.shiftKey || a.origin !== location.origin || a.pathname.startsWith('/api/') || a.pathname.startsWith('/badge/')) return;
   e.preventDefault();
-  if (a.pathname !== location.pathname) history.pushState(null, '', a.pathname);
+  if (a.pathname + a.search !== location.pathname + location.search) history.pushState(null, '', a.pathname + a.search);
   scrollTo(0, 0);
   route();
 });

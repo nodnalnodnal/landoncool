@@ -359,6 +359,34 @@ function readStats(server) {
   return data;
 }
 
+// ---------------- daily snapshots for "this week" boards ----------------
+const SNAP = path.join(DATA, 'snaps');
+fs.mkdirSync(SNAP, { recursive: true });
+const today = () => new Date().toLocaleDateString('en-CA');
+function snapshot() {
+  const f = path.join(SNAP, today() + '.json');
+  if (fs.existsSync(f)) return;
+  const out = {};
+  for (const s of servers().filter(s => s.world)) {
+    out[s.id] = {};
+    for (const p of readStats(s).players) out[s.id][p.uuid] = Object.fromEntries(CATS.map(c => [c.key, p[c.key]]));
+  }
+  fs.writeFileSync(f, JSON.stringify(out));
+  // keep 60 days
+  for (const x of fs.readdirSync(SNAP).sort().slice(0, -60)) fs.unlinkSync(path.join(SNAP, x));
+}
+setInterval(() => { try { snapshot(); } catch (e) {} }, 10 * 60e3);
+setTimeout(() => { try { loadUsercache(); snapshot(); } catch (e) {} }, 5000);
+
+// the snapshot closest to n days ago (or the oldest one we have)
+function baseline(days) {
+  const want = new Date(Date.now() - days * 864e5).toLocaleDateString('en-CA');
+  const files = fs.readdirSync(SNAP).filter(f => f.endsWith('.json')).sort();
+  const pick = files.filter(f => f.slice(0, 10) <= want).pop() || files[0];
+  if (!pick) return null;
+  try { return { date: pick.slice(0, 10), data: JSON.parse(fs.readFileSync(path.join(SNAP, pick), 'utf8')) }; } catch (e) { return null; }
+}
+
 // ---------------- badges ----------------
 // 3x5 pixel font so the badges stay crisp
 const F3 = {
@@ -434,8 +462,21 @@ const server = http.createServer(async (req, res) => {
     }
     if (p === '/api/stats') {
       loadUsercache();
-      const out = servers().filter(s => s.world).map(s => ({ id: s.id, name: s.name, ...readStats(s) }));
-      return send(res, 200, { cats: CATS, servers: out }, 'application/json', { 'access-control-allow-origin': '*' });
+      const days = +u.searchParams.get('days') || 0;
+      const base = days ? baseline(days) : null;
+      const out = servers().filter(s => s.world).map(s => {
+        const st = readStats(s);
+        if (!base) return { id: s.id, name: s.name, ...st };
+        // only whats been gained since the baseline day
+        const b = base.data[s.id] || {};
+        const players = st.players.map(p => {
+          const o = { ...p };
+          for (const c of CATS) o[c.key] = Math.round((p[c.key] - ((b[p.uuid] || {})[c.key] || 0)) * 100) / 100;
+          return o;
+        });
+        return { id: s.id, name: s.name, players, totals: Object.fromEntries(CATS.map(c => [c.key, Math.round(players.reduce((a, p) => a + Math.max(0, p[c.key]), 0) * 100) / 100])) };
+      });
+      return send(res, 200, { cats: CATS, servers: out, since: base ? base.date : null }, 'application/json', { 'access-control-allow-origin': '*' });
     }
     if ((m = p.match(/^\/api\/player\/([A-Za-z0-9_-]{1,36})$/))) {
       loadUsercache();
