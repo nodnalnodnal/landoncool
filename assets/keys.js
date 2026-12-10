@@ -54,7 +54,7 @@
   let help;
   function showHelp() {
     if (!help) {
-      const rows = [['ctrl k or /', 'search every page'], ['g h', 'home'], ['g p', 'projects'], ['g b', 'blog'], ['g a', 'arcade'], ['g v', 'versions'], ['r', 'random page'], ['t', 'switch theme'], ['?', 'this']];
+      const rows = [['ctrl k or /', 'search every page'], ['g h', 'home'], ['g p', 'projects'], ['g b', 'blog'], ['g a', 'arcade'], ['g v', 'versions'], ['r', 'random page'], ['t', 'switch theme'], ['moo', 'try it'], ['?', 'this']];
       help = $('dialog', { id: 'lcHelp' }, $('b', { textContent: 'keyboard shortcuts' }),
         $('table', {}, ...rows.map(([k, v]) => $('tr', {}, $('td', {}, $('kbd', { textContent: k })), $('td', { textContent: v })))));
       help.onclick = () => help.close();
@@ -77,13 +77,66 @@
     else if (e.key === '?') showHelp();
     else if (e.key === 'r') location.href = '/random/';
     else if (e.key === 't' && window.LCTheme) LCTheme.cycle();
+    typed = (typed + e.key).slice(-3);
+    if (typed === 'moo') stampede();
   });
+
+  // ---------- moo ----------
+  let typed = '';
+  function stampede() {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || document.querySelector('.lcCow')) return;
+    const n = 6 + Math.random() * 6 | 0;
+    for (let i = 0; i < n; i++) {
+      const c = $('img', { src: '/assets/cow.png', alt: '', className: 'lcCow' });
+      const size = 40 + Math.random() * 50, dur = 2.5 + Math.random() * 2.5;
+      c.style.cssText = `width:${size}px;top:${10 + Math.random() * 75}vh;animation-duration:${dur}s;animation-delay:${Math.random() * 1.2}s`;
+      c.addEventListener('animationend', () => c.remove());
+      document.body.append(c);
+    }
+  }
+
+  // ---------- prefetch on hover ----------
+  const fetched = new Set();
+  const pre = e => {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a || fetched.size >= 25 || a.origin !== location.origin || a.hasAttribute('download') || a.target === '_blank') return;
+    const u = a.pathname + a.search;
+    if (u === location.pathname + location.search || fetched.has(u) || /\.(zip|mp3|mp4|png|jpe?g|gif|vsix|jar)$/i.test(a.pathname)) return;
+    fetched.add(u);
+    document.head.append($('link', { rel: 'prefetch', href: u }));
+  };
+  addEventListener('mouseover', pre, { passive: true });
+  addEventListener('touchstart', pre, { passive: true });
+
+  // ---------- long pages: progress bar and back to top ----------
+  const longPage = () => document.documentElement.scrollHeight > innerHeight * 3;
+  const bar = $('div', { id: 'lcProgress' });
+  const top = $('button', { id: 'lcTop', type: 'button', textContent: 'top', hidden: true });
+  top.onclick = () => scrollTo({ top: 0, behavior: 'smooth' });
+  document.body.append(bar, top);
+  const onScroll = () => {
+    if (!longPage()) { bar.style.width = '0'; top.hidden = true; return; }
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (scrollY / max * 100).toFixed(1) + '%';
+    top.hidden = scrollY < innerHeight * 2;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
   // ---------- updated x ago ----------
   const foot = document.querySelector('body > footer');
   if (foot) {
     const s = $('span', { className: 'muted', id: 'updated' });
-    foot.append(s, $('span', { className: 'muted', innerHTML: 'press <kbd>?</kbd> for shortcuts' }));
+    const here = $('span', { className: 'muted', id: 'here' });
+    foot.append(s, here, $('span', { className: 'muted', innerHTML: 'press <kbd>?</kbd> for shortcuts' }));
+    const count = () => fetch('https://stats.coolshome.duckdns.org/p?path=' + encodeURIComponent(location.pathname))
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(d => {
+        const on = Math.max(1, d.online);
+        here.textContent = `${on} ${on === 1 ? 'person' : 'people'} here now, this page has ${d.views} ${d.views === 1 ? 'view' : 'views'} this month`;
+      }).catch(() => {});
+    count();
+    setInterval(() => { if (!document.hidden) count(); }, 30000);
     const ago = t => {
       const m = Math.round((Date.now() - t) / 60e3);
       return m < 1 ? 'just now' : m < 60 ? m + 'm ago' : m < 1440 ? Math.round(m / 60) + 'h ago' : Math.round(m / 1440) + 'd ago';

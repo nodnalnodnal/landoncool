@@ -1,6 +1,6 @@
 // shared bits for the plain pages: theme switch, # links on headings, page weight
 (() => {
-  const KEY = 'lcTheme', THEMES = ['auto', 'dark', 'light', 'terminal'];
+  const KEY = 'lcTheme', THEMES = ['auto', 'dark', 'light', 'terminal', 'gameboy', 'cga'];
   const get = () => { try { return localStorage.getItem(KEY) || 'auto'; } catch (e) { return 'auto'; } };
   function apply(t) {
     document.documentElement.dataset.theme = t;

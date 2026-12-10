@@ -218,3 +218,19 @@ fieldset.warn legend { color: var(--red); }
 #lcHelp table { margin-top: .6em; border-collapse: collapse; }
 #lcHelp td { padding: .2em 1em .2em 0; }
 kbd { font: inherit; font-size: .85em; border: 1px solid var(--surface1); border-bottom-width: 2px; padding: 0 .35em; background: var(--crust); }
+
+/* extra themes */
+:root[data-theme="gameboy"] { --base: #9bbc0f; --crust: #8bac0f; --surface0: #8bac0f; --surface1: #306230; --text: #0f380f; --subtext0: #306230; --subtext1: #0f380f; --pink: #0f380f; --rosewater: #306230; --blue: #306230; --mauve: #0f380f; --green: #0f380f; --yellow: #306230; --red: #0f380f; color-scheme: light; }
+:root[data-theme="gameboy"] img { filter: grayscale(1) sepia(1) hue-rotate(40deg) saturate(3) brightness(.8); }
+:root[data-theme="cga"] { --base: #000; --crust: #000; --surface0: #555; --surface1: #aaa; --text: #fff; --subtext0: #55ffff; --subtext1: #ff55ff; --pink: #ff55ff; --rosewater: #55ffff; --blue: #55ffff; --mauve: #ff55ff; --green: #55ffff; --yellow: #ff55ff; --red: #ff55ff; color-scheme: dark; }
+
+/* moo */
+.lcCow { position: fixed; left: 100vw; background: none !important; margin: 0 !important; z-index: 70; pointer-events: none; image-rendering: pixelated; animation: lcRun linear forwards; }
+@keyframes lcRun { 0% { transform: translateX(0) translateY(0); } 25% { transform: translateX(-30vw) translateY(-8px); } 50% { transform: translateX(-60vw) translateY(0); } 75% { transform: translateX(-90vw) translateY(-8px); } 100% { transform: translateX(calc(-100vw - 120px)) translateY(0); } }
+
+/* reading progress and back to top */
+#lcProgress { position: fixed; top: 0; left: 0; height: 3px; width: 0; margin: 0 !important; background: var(--pink); z-index: 65; pointer-events: none; }
+#lcTop { position: fixed; right: 14px; bottom: 120px; z-index: 55; width: auto !important; margin: 0 !important; font: inherit; font-size: .85em; background: var(--surface0); color: var(--text); border: 2px solid var(--pink); padding: .2em .8em; cursor: pointer; }
+#lcTop:hover { background: var(--pink); color: var(--base); }
+#lcTop[hidden] { display: none; }
+@media print { #lcProgress, #lcTop { display: none; } }
