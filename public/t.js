@@ -47,6 +47,9 @@
   addEventListener('pagehide', () => flush(true));
   document.addEventListener('visibilitychange', () => { if (document.hidden) flush(true); });
 
+  let noReplay = false;
+  try { noReplay = localStorage.getItem('lcReplay') === 'off'; } catch (e) {}
+  if (noReplay) return;
   const s = document.createElement('script');
   s.src = API + '/r.js';
   s.async = true;
