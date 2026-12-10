@@ -49,6 +49,9 @@
   addEventListener('online', offlineNote); addEventListener('offline', offlineNote);
   document.addEventListener('DOMContentLoaded', offlineNote);
 
+  // search, keyboard shortcuts and the updated line
+  addEventListener('load', () => { const k = document.createElement('script'); k.src = '/assets/keys.js'; document.body.appendChild(k); });
+
   // how heavy this page was to load
   addEventListener('load', () => setTimeout(() => {
     const el = document.getElementById('weight');

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>random - landon.cool</title>
+<link rel="icon" href="/favicon.ico">
+<style>html{background:#141211;color:#f5c542;font:16px ui-monospace,monospace}body{display:grid;place-items:center;height:100vh;margin:0}</style>
+</head>
+<body>
+<p>rolling the dice</p>
+<script>
+fetch('/assets/pages.json').then(r => r.json()).then(all => {
+  const ref = document.referrer ? new URL(document.referrer).pathname : '';
+  const pick = all.filter(p => p.p !== '/random/' && p.p !== ref);
+  location.replace(pick[Math.random() * pick.length | 0].p);
+}).catch(() => location.replace('/'));
+</script>
+</body>
+</html>
