@@ -1,6 +1,5 @@
-// holiday stuff. runs dec 1 to jan 7, or any time with ?xmas in the url
-// snow is scott schillers dhtml snowstorm (2003) and the lights are from his
-// christmas light smashfest. both bsd, see /assets/xmas/LICENSE-schillmania.txt
+// holiday stuff: snow, a tree in the corner, lights and a countdown
+// runs dec 1 to jan 7. add ?xmas to the url to see it any time
 (() => {
   const now = new Date(), m = now.getMonth(), d = now.getDate();
   const on = (m === 11) || (m === 0 && d <= 7) || /[?&]xmas\b/.test(location.search);
@@ -11,114 +10,44 @@
   css.rel = 'stylesheet'; css.href = '/assets/xmas.css';
   document.head.appendChild(css);
 
-  const DIR = '/assets/xmas/';
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const phone = matchMedia('(max-width: 600px)').matches;
   const SNOW = 'lcSnow';
   const snowOn = () => { try { const v = localStorage.getItem(SNOW); return v ? v === '1' : !still; } catch (e) { return !still; } };
-  const light = () => { const t = root.dataset.theme; return t === 'light' || (t === 'auto' && matchMedia('(prefers-color-scheme: light)').matches); };
 
-  // ---------- snowstorm ----------
-  let loading = false;
+  // ---------- falling snow ----------
+  let cv, cx, flakes = [], raf = 0, font = 'monospace';
+  function size() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+  function flake(top) {
+    return { x: Math.random() * innerWidth, y: top ? Math.random() * innerHeight : -8, c: Math.random() < .35 ? '*' : '.', z: 11 + Math.random() * 7 | 0, s: .25 + Math.random() * .6, w: Math.random() * 6.28, o: .3 + Math.random() * .5 };
+  }
+  function tick() {
+    const p = devicePixelRatio;
+    cx.setTransform(p, 0, 0, p, 0, 0);
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    cx.fillStyle = getComputedStyle(root).getPropertyValue('--subtext0') || '#aaa';
+    for (const f of flakes) {
+      f.y += f.s; f.w += .01 + f.s * .01; f.x += Math.sin(f.w) * .35;
+      if (f.y > innerHeight + 8) Object.assign(f, flake(false));
+      cx.globalAlpha = f.o;
+      cx.font = f.z + 'px ' + font; cx.fillText(f.c, f.x, f.y);
+    }
+    raf = requestAnimationFrame(tick);
+  }
   function startSnow() {
-    if (window.snowStorm) { if (!snowStorm.active) snowStorm.toggleSnow(); return; }
-    if (loading) return;
-    loading = true;
-    const s = document.createElement('script');
-    s.src = DIR + 'snowstorm-min.js';
-    s.onload = () => {
-      const S = window.snowStorm;
-      S.autoStart = false;
-      S.excludeMobile = false;
-      S.flakesMaxActive = phone ? 24 : 48;
-      S.flakesMax = phone ? 60 : 110;
-      S.snowColor = root.dataset.theme === 'terminal' ? '#c6ffc6' : light() ? '#a9bbd0' : '#fff';
-      S.className = 'xflake';
-      S.zIndex = 45;
-      S.start();
-    };
-    document.head.appendChild(s);
+    if (cv) return;
+    cv = document.createElement('canvas'); cv.id = 'xsnow'; cv.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cv); cx = cv.getContext('2d'); size();
+    font = getComputedStyle(root).getPropertyValue('--font') || 'monospace';
+    const n = Math.round(Math.min(60, innerWidth * innerHeight / 22000));
+    flakes = Array.from({ length: n }, () => flake(true));
+    addEventListener('resize', size);
+    raf = requestAnimationFrame(tick);
   }
-  function stopSnow() { if (window.snowStorm && snowStorm.active) snowStorm.toggleSnow(); }
-
-  // ---------- christmas light smashfest ----------
-  // sprite rows are blue green red white. columns are lit, unlit, then broken
-  function lights() {
-    const wrap = document.createElement('div');
-    wrap.id = 'xlsf'; wrap.setAttribute('aria-hidden', 'true');
-    root.appendChild(wrap);
-    const sounds = [0, 1, 2, 3, 4, 5].map(i => DIR + `glass${i}.mp3`);
-    let bulbs = [], size = 0;
-
-    function setFrame(b, col) { b.el.style.backgroundPosition = `${-col * size}px ${-b.type * size}px`; }
-
-    function burst(b) {
-      const r = b.el.getBoundingClientRect(), k = size / 50;
-      const box = document.createElement('div');
-      box.className = 'xlsf-burst';
-      box.style.left = (r.left + scrollX + (size - 50) / 2) + 'px'; box.style.top = (r.top + scrollY + (size - 50) / 2) + 'px';
-      root.appendChild(box);
-      const dirs = [[-5, -5], [0, -5], [5, -5], [-5, 0], [0, 0], [5, 0], [5, -5], [5, 0], [5, 5]];
-      let left = dirs.length;
-      dirs.forEach(([vx, vy]) => {
-        const f = document.createElement('div');
-        f.className = 'xlsf-frag';
-        box.appendChild(f);
-        vx *= 1.5 + Math.random(); vy *= 1.5 + Math.random();
-        const t0 = performance.now();
-        (function step(t) {
-          const p = Math.min(1, (t - t0) / 1000), e = 1 - Math.pow(1 - p, 4);
-          const phase = 1 + Math.min(3, Math.floor(p * 4));
-          f.style.backgroundPosition = `${-phase * 50}px ${-b.type * 50}px`;
-          f.style.transform = `translate(${vx * 8 * e}px, ${vy * 8 * e + 150 * p * p}px) scale(${k})`;
-          f.style.opacity = 1 - p * p;
-          if (p < 1) requestAnimationFrame(step); else if (!--left) box.remove();
-        })(t0);
-      });
-    }
-
-    function smash(b) {
-      if (b.broken) return;
-      b.broken = true;
-      try { const a = new Audio(sounds[Math.random() * 6 | 0]); a.volume = .35; a.play().catch(() => {}); } catch (e) {}
-      if (!still) burst(b);
-      setFrame(b, 2);
-      setTimeout(() => { b.broken = false; setFrame(b, 0); }, 30000 + Math.random() * 20000);
-    }
-
-    function build() {
-      size = innerWidth > 900 ? 50 : 32;
-      wrap.innerHTML = '';
-      wrap.style.height = size + 'px';
-      const n = Math.ceil(innerWidth / size);
-      bulbs = [];
-      for (let i = 0; i < n; i++) {
-        const el = document.createElement('div');
-        el.className = 'xlsf-light';
-        el.style.left = (i * size) + 'px';
-        el.style.width = el.style.height = size + 'px';
-        el.style.backgroundImage = `url(${DIR}bulbs-${size}x${size}-top.png)`;
-        const b = { el, type: Math.random() * 4 | 0, broken: false };
-        wrap.appendChild(el);
-        setFrame(b, 0);
-        el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') smash(b); });
-        el.addEventListener('pointerdown', () => smash(b));
-        bulbs.push(b);
-      }
-    }
-    build();
-    let last = innerWidth;
-    addEventListener('resize', () => { if (Math.abs(innerWidth - last) > 40) { last = innerWidth; build(); } });
-
-    // random flicker like the original
-    if (!still) setInterval(() => {
-      if (document.hidden) return;
-      for (let i = 0; i < Math.max(1, bulbs.length / 12); i++) {
-        const b = bulbs[Math.random() * bulbs.length | 0];
-        if (b && !b.broken) setFrame(b, Math.random() < .5 ? 1 : 0);
-      }
-    }, 500);
-  }
+  function stopSnow() { cancelAnimationFrame(raf); if (cv) cv.remove(); cv = null; removeEventListener('resize', size); }
+  document.addEventListener('visibilitychange', () => {
+    if (!cv) return;
+    if (document.hidden) cancelAnimationFrame(raf); else raf = requestAnimationFrame(tick);
+  });
 
   // ---------- countdown ----------
   function note() {
@@ -157,36 +86,58 @@
     })();
   }
 
+  // ---------- the tree ----------
+  // ascii tree. o and * are the lights
+  const ROWS = ['     *     ', '    /o\\    ', '   /.*.\\   ', '  /o.o.*\\  ', ' /*.o.*.o\\ ', '/o.*..o.*.\\', '    |_|    '];
+  const COLS = ['r', 'g', 'y', 'b'];
+  let k = 0;
+  const TREE = '<pre aria-hidden="true">' + ROWS.map((r, n) => [...r].map(c =>
+    n === 0 && c === '*' ? '<b class="st">*</b>' :
+    (c === 'o' || c === '*') ? `<b class="l ${COLS[k++ % 4]}">${c}</b>` :
+    n === 6 ? `<i>${c}</i>` : c).join('')).join('\n') + '</pre>';
+
+  // ---------- lights over the header ----------
+  function lights(h) {
+    const el = document.createElement('div');
+    el.className = 'xlights'; el.setAttribute('aria-hidden', 'true');
+    h.prepend(el);
+    const draw = () => {
+      const ch = parseFloat(getComputedStyle(el).fontSize) * .6 || 8;
+      const n = Math.max(3, Math.floor(el.clientWidth / ch / 5));
+      let out = '';
+      for (let i = 0; i < n; i++) out += `--<b class="${['r', 'g', 'y', 'b'][i % 4]}">o</b>--`;
+      el.innerHTML = out;
+    };
+    let last = 0;
+    new ResizeObserver(() => { const w = el.clientWidth; if (w && w !== last) { last = w; draw(); } }).observe(el);
+  }
+
   function init() {
     const h = document.querySelector('body > header');
     if (h) {
+      lights(h);
       const p = document.createElement('p'); p.className = 'xnote';
       p.innerHTML = note(); h.appendChild(p);
-      if (m === 11 && d === 31) {
+      if (now.getMonth() === 11 && now.getDate() === 31) {
         const iv = setInterval(() => {
           p.innerHTML = note();
           if (new Date().getMonth() === 0) { clearInterval(iv); boom(); }
         }, 1000);
       }
     }
-    if (m === 0) { try { if (!sessionStorage.getItem('lcBoom')) { sessionStorage.setItem('lcBoom', '1'); setTimeout(boom, 600); } } catch (e) {} }
+    // a few fireworks once a visit in the first days of january
+    if (now.getMonth() === 0) { try { if (!sessionStorage.getItem('lcBoom')) { sessionStorage.setItem('lcBoom', '1'); setTimeout(boom, 600); } } catch (e) {} }
 
-    lights();
-
-    // snow on/off switch in the footer next to cow mode
-    const f = document.querySelector('body > footer');
-    if (f) {
-      const l = document.createElement('label');
-      l.className = 'xsnow-toggle';
-      l.innerHTML = '<input type="checkbox"> snow';
-      const cb = l.firstChild;
-      cb.checked = snowOn();
-      cb.onchange = () => {
-        try { localStorage.setItem(SNOW, cb.checked ? '1' : '0'); } catch (e) {}
-        cb.checked ? startSnow() : stopSnow();
-      };
-      f.prepend(l);
-    }
+    const b = document.createElement('button');
+    b.id = 'xtree'; b.type = 'button'; b.innerHTML = TREE;
+    const label = () => { b.title = snowOn() ? 'stop the snow' : 'make it snow'; b.setAttribute('aria-label', b.title); };
+    b.onclick = () => {
+      const v = !snowOn();
+      try { localStorage.setItem(SNOW, v ? '1' : '0'); } catch (e) {}
+      v ? startSnow() : stopSnow(); label();
+    };
+    label();
+    document.body.appendChild(b);
     if (snowOn()) startSnow();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
