@@ -40,6 +40,12 @@ main .btns textarea { width: 210px; height: 64px; font-size: .7em; resize: none;
 .btns img.wide { width: 468px; height: 60px; max-width: 100%; height: auto; }
 main .btns.big textarea { width: min(468px, 100%); }
 .btns.big div { width: 100%; }
+.gal { display: flex; gap: 1em; flex-wrap: wrap; align-items: flex-end; margin-bottom: 1.2em; }
+.gal div { text-align: center; max-width: 100%; }
+.gal img { image-rendering: pixelated; display: block; margin: 0 auto .3em; max-width: 100%; height: auto; }
+.gal img { cursor: pointer; }
+.gal div { position: relative; }
+.gal div.ok::after { content: 'copied'; position: absolute; left: 0; right: 0; top: 100%; font-size: .7em; }
 </style>
 <script defer src="https://stats.coolshome.duckdns.org/t.js"></script>
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png"><script defer src="/assets/consent.js"></script>
@@ -61,9 +67,62 @@ main .btns.big textarea { width: min(468px, 100%); }
 <div><img src="/assets/buttons/100cow.gif" alt="100% cow"><textarea readonly onclick="this.select()">&lt;a href="https://landon.cool/"&gt;&lt;img src="https://landon.cool/assets/buttons/100cow.gif" width="88" height="31" alt="100% cow"&gt;&lt;/a&gt;</textarea></div>
 <div><img src="https://bobunblocking.online/assets/bob88x31.gif" alt="bob unblocking co"><textarea readonly onclick="this.select()">&lt;a href="https://bobunblocking.online/"&gt;&lt;img src="https://bobunblocking.online/assets/bob88x31.gif" width="88" height="31" alt="bob unblocking co"&gt;&lt;/a&gt;</textarea></div>
 </div>
-<p class="dim">the big one, 468x60 like old web banners</p>
-<div class="btns big">
-<div><img src="/assets/buttons/landoncool-468x60.gif" alt="landon.cool" class="wide"><textarea readonly onclick="this.select()">&lt;a href="https://landon.cool/"&gt;&lt;img src="https://landon.cool/assets/buttons/landoncool-468x60.gif" width="468" height="60" alt="landon.cool"&gt;&lt;/a&gt;</textarea></div>
+<p class="dim">click any of these to copy its code</p>
+<p class="dim">more 88x31s</p>
+<div class="gal">
+<div><img src="/assets/buttons/lc-win95.gif" width="88" height="31" alt="landon.cool" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/lc-win95.gif&quot; width=&quot;88&quot; height=&quot;31&quot; alt=&quot;landon.cool&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/lc-terminal.gif" width="88" height="31" alt="landon.cool" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/lc-terminal.gif&quot; width=&quot;88&quot; height=&quot;31&quot; alt=&quot;landon.cool&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/lc-grass.gif" width="88" height="31" alt="landon.cool" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/lc-grass.gif&quot; width=&quot;88&quot; height=&quot;31&quot; alt=&quot;landon.cool&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/lc-cowprint.gif" width="88" height="31" alt="landon.cool" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/lc-cowprint.gif&quot; width=&quot;88&quot; height=&quot;31&quot; alt=&quot;landon.cool&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/lc-bestviewed.gif" width="88" height="31" alt="best viewed with a cow" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/lc-bestviewed.gif&quot; width=&quot;88&quot; height=&quot;31&quot; alt=&quot;best viewed with a cow&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/lc-marquee.gif" width="88" height="31" alt="landon.cool" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/lc-marquee.gif&quot; width=&quot;88&quot; height=&quot;31&quot; alt=&quot;landon.cool&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+</div>
+<p class="dim">80x15 badges</p>
+<div class="gal">
+<div><img src="/assets/buttons/b-landoncool.gif" width="80" height="15" alt="landon.cool" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/b-landoncool.gif&quot; width=&quot;80&quot; height=&quot;15&quot; alt=&quot;landon.cool&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/b-cowpowered.gif" width="80" height="15" alt="powered by cows" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/b-cowpowered.gif&quot; width=&quot;80&quot; height=&quot;15&quot; alt=&quot;powered by cows&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/b-moo.gif" width="80" height="15" alt="moo 100% real" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/b-moo.gif&quot; width=&quot;80&quot; height=&quot;15&quot; alt=&quot;moo 100% real&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/b-debian.gif" width="80" height="15" alt="hosted on debian" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/b-debian.gif&quot; width=&quot;80&quot; height=&quot;15&quot; alt=&quot;hosted on debian&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/b-minecraft.gif" width="80" height="15" alt="minecraft 1.21" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/b-minecraft.gif&quot; width=&quot;80&quot; height=&quot;15&quot; alt=&quot;minecraft 1.21&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/b-nojs.gif" width="80" height="15" alt="no frameworks" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/b-nojs.gif&quot; width=&quot;80&quot; height=&quot;15&quot; alt=&quot;no frameworks&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/b-notepad.gif" width="80" height="15" alt="made with a cow" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/b-notepad.gif&quot; width=&quot;80&quot; height=&quot;15&quot; alt=&quot;made with a cow&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="https://bobunblocking.online/assets/buttons/b-bob.gif" width="80" height="15" alt="bob unblocked" loading="lazy" data-code="&lt;a href=&quot;https://bobunblocking.online/&quot;&gt;&lt;img src=&quot;https://bobunblocking.online/assets/buttons/b-bob.gif&quot; width=&quot;80&quot; height=&quot;15&quot; alt=&quot;bob unblocked&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+</div>
+<p class="dim">blinkies 150x20</p>
+<div class="gal">
+<div><img src="/assets/buttons/bl-iheartlc.gif" width="150" height="20" alt="i love landon.cool" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/bl-iheartlc.gif&quot; width=&quot;150&quot; height=&quot;20&quot; alt=&quot;i love landon.cool&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/bl-moo.gif" width="150" height="20" alt="moo moo moo moo" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/bl-moo.gif&quot; width=&quot;150&quot; height=&quot;20&quot; alt=&quot;moo moo moo moo&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/bl-survived.gif" width="150" height="20" alt="i survived landon.cool" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/bl-survived.gif&quot; width=&quot;150&quot; height=&quot;20&quot; alt=&quot;i survived landon.cool&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/bl-mcserver.gif" width="150" height="20" alt="i run a mc server" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/bl-mcserver.gif&quot; width=&quot;150&quot; height=&quot;20&quot; alt=&quot;i run a mc server&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="https://bobunblocking.online/assets/buttons/bl-bob.gif" width="150" height="20" alt="bob unblocked me" loading="lazy" data-code="&lt;a href=&quot;https://bobunblocking.online/&quot;&gt;&lt;img src=&quot;https://bobunblocking.online/assets/buttons/bl-bob.gif&quot; width=&quot;150&quot; height=&quot;20&quot; alt=&quot;bob unblocked me&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+</div>
+<p class="dim">userbars 350x19</p>
+<div class="gal">
+<div><img src="/assets/buttons/ub-landoncool.gif" width="350" height="19" alt="landon.cool user" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/ub-landoncool.gif&quot; width=&quot;350&quot; height=&quot;19&quot; alt=&quot;landon.cool user&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/ub-minecraft.gif" width="350" height="19" alt="i run a minecraft server" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/ub-minecraft.gif&quot; width=&quot;350&quot; height=&quot;19&quot; alt=&quot;i run a minecraft server&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="https://bobunblocking.online/assets/buttons/ub-bob.gif" width="350" height="19" alt="bob unblocked my school wifi" loading="lazy" data-code="&lt;a href=&quot;https://bobunblocking.online/&quot;&gt;&lt;img src=&quot;https://bobunblocking.online/assets/buttons/ub-bob.gif&quot; width=&quot;350&quot; height=&quot;19&quot; alt=&quot;bob unblocked my school wifi&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+</div>
+<p class="dim">stamps 99x56</p>
+<div class="gal">
+<div><img src="/assets/buttons/st-ilovecows.gif" width="99" height="56" alt="i love cows" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/st-ilovecows.gif&quot; width=&quot;99&quot; height=&quot;56&quot; alt=&quot;i love cows&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="https://bobunblocking.online/assets/buttons/st-bob.gif" width="99" height="56" alt="bob student approved" loading="lazy" data-code="&lt;a href=&quot;https://bobunblocking.online/&quot;&gt;&lt;img src=&quot;https://bobunblocking.online/assets/buttons/st-bob.gif&quot; width=&quot;99&quot; height=&quot;56&quot; alt=&quot;bob student approved&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+</div>
+<p class="dim">weird shapes</p>
+<div class="gal">
+<div><img src="/assets/buttons/shape-seal.gif" width="64" height="64" alt="moo certified" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/shape-seal.gif&quot; width=&quot;64&quot; height=&quot;64&quot; alt=&quot;moo certified&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/shape-new.gif" width="52" height="52" alt="new" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/shape-new.gif&quot; width=&quot;52&quot; height=&quot;52&quot; alt=&quot;new&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/shape-cowdot.gif" width="31" height="31" alt="landon.cool" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/shape-cowdot.gif&quot; width=&quot;31&quot; height=&quot;31&quot; alt=&quot;landon.cool&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/shape-sign.gif" width="100" height="31" alt="landon.cool this way" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/shape-sign.gif&quot; width=&quot;100&quot; height=&quot;31&quot; alt=&quot;landon.cool this way&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/tall-31x88.gif" width="31" height="88" alt="landon.cool" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/tall-31x88.gif&quot; width=&quot;31&quot; height=&quot;88&quot; alt=&quot;landon.cool&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+</div>
+<p class="dim">ad sizes</p>
+<div class="gal">
+<div><img src="/assets/buttons/sq-125.gif" width="125" height="125" alt="landon.cool" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/sq-125.gif&quot; width=&quot;125&quot; height=&quot;125&quot; alt=&quot;landon.cool&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/cga-120x60.gif" width="120" height="60" alt="landon.cool" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/cga-120x60.gif&quot; width=&quot;120&quot; height=&quot;60&quot; alt=&quot;landon.cool&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/win-120x90.gif" width="120" height="90" alt="visit landon.cool" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/win-120x90.gif&quot; width=&quot;120&quot; height=&quot;90&quot; alt=&quot;visit landon.cool&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/half-234x60.gif" width="234" height="60" alt="landon.cool" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/half-234x60.gif&quot; width=&quot;234&quot; height=&quot;60&quot; alt=&quot;landon.cool&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/tall-120x240.gif" width="120" height="240" alt="landon.cool" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/tall-120x240.gif&quot; width=&quot;120&quot; height=&quot;240&quot; alt=&quot;landon.cool&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
+<div><img src="/assets/buttons/landoncool-468x60.gif" width="468" height="60" alt="landon.cool" loading="lazy" data-code="&lt;a href=&quot;https://landon.cool/&quot;&gt;&lt;img src=&quot;https://landon.cool/assets/buttons/landoncool-468x60.gif&quot; width=&quot;468&quot; height=&quot;60&quot; alt=&quot;landon.cool&quot;&gt;&lt;/a&gt;" title="click to copy"></div>
 </div>
 
 <h2 id="the-sites">sites <span class="count" id="siteCount"></span></h2>
@@ -149,6 +208,16 @@ async function load() {
 
 load();
 setInterval(load, 60000);
+</script>
+<script>
+document.querySelectorAll('.gal img').forEach(function (i) {
+  i.onclick = function () {
+    navigator.clipboard.writeText(i.dataset.code).then(function () {
+      i.parentNode.classList.add('ok');
+      setTimeout(function () { i.parentNode.classList.remove('ok'); }, 1200);
+    });
+  };
+});
 </script>
 </body>
 </html>
