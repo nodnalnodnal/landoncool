@@ -4,6 +4,8 @@ services:
     build: .
     container_name: ridgesmp-web
     restart: unless-stopped
+    environment:
+      - TZ=America/New_York
     volumes:
       - ./data:/data
       - /srv/server/minecraft/world:/mc/ridge/world:ro

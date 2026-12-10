@@ -139,9 +139,70 @@ try {
   history = fs.readFileSync(HIST, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(h => Date.now() - h.t < KEEP);
 } catch (e) {}
 
+// ---------------- sessions and events ----------------
+// built from the player list each ping returns. servers only list up to 12 people
+// so on a packed server some joins get missed, fine for us
+const EVENTS = path.join(DATA, 'events.ndjson');
+const SESS = path.join(DATA, 'sessions.ndjson');
+const LIVE = path.join(DATA, 'live.json');
+const readNd = f => { try { return fs.readFileSync(f, 'utf8').trim().split('\n').filter(Boolean).map(l => JSON.parse(l)).filter(x => Date.now() - (x.t || x.end) < KEEP); } catch (e) { return []; } };
+let events = readNd(EVENTS);
+let sessions = readNd(SESS);
+let live = {};
+try { live = JSON.parse(fs.readFileSync(LIVE, 'utf8')); } catch (e) {}
+
+function event(e) {
+  e.t = e.t || Date.now();
+  events.push(e);
+  fs.appendFileSync(EVENTS, JSON.stringify(e) + '\n');
+}
+
+function track(st) {
+  const now = Date.now();
+  for (const s of st) {
+    const prev = live[s.id] || { up: null, players: {} };
+    const up = !!s.online;
+    // one missed ping is usually just lag, so wait for two before calling it down
+    if (!up && prev.up !== false && (prev.fails || 0) < 1) {
+      live[s.id] = { ...prev, fails: (prev.fails || 0) + 1 };
+      continue;
+    }
+    if (prev.up !== null && prev.up !== up) event({ type: up ? 'up' : 'down', server: s.id });
+    const cur = {};
+    if (up) for (const p of s.players.sample) cur[p.id] = { name: p.name, since: (prev.players[p.id] && prev.players[p.id].since) || now };
+    for (const [id, p] of Object.entries(cur)) if (!prev.players[id]) event({ type: 'join', server: s.id, uuid: id, name: p.name });
+    for (const [id, p] of Object.entries(prev.players)) {
+      if (cur[id]) continue;
+      event({ type: 'leave', server: s.id, uuid: id, name: p.name, mins: Math.round((now - p.since) / 60e3) });
+      const se = { server: s.id, uuid: id, name: p.name, start: p.since, end: now };
+      sessions.push(se);
+      fs.appendFileSync(SESS, JSON.stringify(se) + '\n');
+      names[id] = names[id] || p.name;
+    }
+    live[s.id] = { up, players: cur, fails: 0 };
+  }
+  fs.writeFileSync(LIVE, JSON.stringify(live));
+}
+
+function playerSessions(uuid) {
+  const out = sessions.filter(x => x.uuid === uuid).map(x => ({ ...x }));
+  for (const [sid, l] of Object.entries(live)) if (l.players[uuid]) out.push({ server: sid, uuid, name: l.players[uuid].name, start: l.players[uuid].since, end: null });
+  out.sort((a, b) => (b.end || Date.now()) - (a.end || Date.now()));
+  // hour of week heatmap, minutes online per hour slot
+  const heat = Array(168).fill(0);
+  for (const x of out) {
+    for (let t = x.start; t < (x.end || Date.now()); t += 60e3) {
+      const d = new Date(t);
+      heat[d.getDay() * 24 + d.getHours()]++;
+    }
+  }
+  return { recent: out.slice(0, 25), heat, tracked: Math.round(out.reduce((a, x) => a + ((x.end || Date.now()) - x.start), 0) / 60e3) };
+}
+
 async function sample() {
   statusCache.t = 0;
   const st = await getStatus();
+  try { track(st); } catch (e) { console.error('track', e); }
   const h = { t: Date.now(), s: {} };
   for (const s of st) h.s[s.id] = s.online ? s.players.online : -1;
   history.push(h);
@@ -150,9 +211,13 @@ async function sample() {
   if (history.length && Date.now() - history[0].t > KEEP) {
     history = history.filter(x => Date.now() - x.t < KEEP);
     fs.writeFileSync(HIST, history.map(x => JSON.stringify(x)).join('\n') + '\n');
+    events = events.filter(x => Date.now() - x.t < KEEP);
+    fs.writeFileSync(EVENTS, events.map(x => JSON.stringify(x)).join('\n') + '\n');
+    sessions = sessions.filter(x => Date.now() - x.end < KEEP);
+    fs.writeFileSync(SESS, sessions.map(x => JSON.stringify(x)).join('\n') + '\n');
   }
 }
-setInterval(() => sample().catch(() => {}), 60e3);
+setInterval(() => sample().catch(() => {}), +process.env.SAMPLE_MS || 60e3);
 setTimeout(() => sample().catch(() => {}), 2000);
 
 function summary(id, hours) {
@@ -380,8 +445,32 @@ const server = http.createServer(async (req, res) => {
         const pl = readStats(s).players.find(x => (x.name && x.name.toLowerCase() === q) || x.uuid === q || x.uuid.slice(0, 8) === q);
         if (pl) out.push({ server: s.id, serverName: s.name, ...pl });
       }
-      if (!out.length) return send(res, 404, { error: 'never played here' });
-      return send(res, 200, { name: out[0].name, uuid: out[0].uuid, servers: out });
+      if (!out.length) {
+        // seen online but not in any stats file yet (stats save on leave)
+        const se = sessions.concat(events).find(x => x.name && (x.name.toLowerCase() === q || x.uuid === q));
+        if (!se) return send(res, 404, { error: 'never played here' });
+        return send(res, 200, { name: se.name, uuid: se.uuid, servers: [], activity: playerSessions(se.uuid) });
+      }
+      return send(res, 200, { name: out[0].name, uuid: out[0].uuid, servers: out, activity: playerSessions(out[0].uuid) });
+    }
+    if (p === '/api/events') {
+      const n = Math.min(+u.searchParams.get('n') || 30, 200);
+      const sid = u.searchParams.get('server');
+      return send(res, 200, events.filter(e => !sid || e.server === sid).slice(-n).reverse(), 'application/json', { 'access-control-allow-origin': '*' });
+    }
+    if ((m = p.match(/^\/api\/server\/([a-z0-9-]+)$/))) {
+      const conf = servers().find(s => s.id === m[1]);
+      if (!conf) return send(res, 404, { error: 'no server' });
+      loadUsercache();
+      const st = (await getStatus()).find(s => s.id === conf.id);
+      const s = conf.world ? readStats(conf) : { players: [], totals: {} };
+      const tops = Object.fromEntries(CATS.map(c => [c.key, s.players.filter(p => p[c.key] > 0).sort((a, b) => b[c.key] - a[c.key]).slice(0, 3).map(p => ({ uuid: p.uuid, name: p.name, v: p[c.key] }))]));
+      const recent = sessions.filter(x => x.server === conf.id).slice(-15).reverse();
+      const now = Object.entries((live[conf.id] || {}).players || {}).map(([uuid, x]) => ({ uuid, name: x.name, since: x.since }));
+      return send(res, 200, {
+        ...st, day: summary(conf.id, 24), week: summary(conf.id, 168), month: summary(conf.id, 720),
+        cats: CATS, tops, totals: s.totals, playerCount: s.players.length, recent, now,
+      }, 'application/json', { 'access-control-allow-origin': '*' });
     }
     if ((m = p.match(/^\/badge\/([a-z0-9-]+?)(-80x15)?\.svg$/))) {
       const st = (await getStatus()).find(s => s.id === m[1]);

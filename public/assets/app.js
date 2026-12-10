@@ -30,19 +30,32 @@ function motd(s) {
   return out;
 }
 
-function spark(h) {
+function spark(h, hours = 24, W = 300, H = 40) {
   const pts = h.points;
   if (pts.length < 2) return '<span class="dim">no history yet, give it a bit</span>';
-  const W = 300, H = 40, max = Math.max(1, ...pts.map(p => p.players));
-  const t0 = Date.now() - 24 * 36e5, bw = W / (24 * 36e5 / h.bucket);
+  const max = Math.max(1, ...pts.map(p => p.players));
+  const span = hours * 36e5, t0 = Date.now() - span, bw = W / (span / h.bucket);
   let bars = '';
   for (const p of pts) {
-    const x = ((p.t - t0) / (24 * 36e5)) * W;
-    if (p.up < 0.5) { bars += `<rect x="${x.toFixed(1)}" y="${H - 3}" width="${Math.max(1, bw - 1).toFixed(1)}" height="3" fill="#e04545"/>`; continue; }
+    const x = ((p.t - t0) / span) * W;
+    const w = Math.max(1, bw - (bw > 3 ? 1 : 0)).toFixed(1);
+    if (p.up < 0.5) { bars += `<rect x="${x.toFixed(1)}" y="${H - 3}" width="${w}" height="3" fill="#e04545"><title>down</title></rect>`; continue; }
     const bh = Math.max(1, (p.players / max) * (H - 4));
-    bars += `<rect x="${x.toFixed(1)}" y="${(H - bh).toFixed(1)}" width="${Math.max(1, bw - 1).toFixed(1)}" height="${bh.toFixed(1)}" fill="#5d9b2f"/>`;
+    bars += `<rect x="${x.toFixed(1)}" y="${(H - bh).toFixed(1)}" width="${w}" height="${bh.toFixed(1)}" fill="#5d9b2f"><title>${new Date(p.t).toLocaleString('en-US', { weekday: 'short', hour: 'numeric', minute: '2-digit' })}: ${p.players}</title></rect>`;
   }
-  return `<svg class="spark" width="${W}" height="${H + 12}" viewBox="0 0 ${W} ${H + 12}"><rect width="${W}" height="${H}" fill="#111"/>${bars}<text x="0" y="${H + 10}">24h ago</text><text x="${W}" y="${H + 10}" text-anchor="end">now  peak ${max}</text></svg>`;
+  const lbl = hours <= 24 ? '24h ago' : hours <= 168 ? '7 days ago' : '30 days ago';
+  return `<svg class="spark" width="100%" style="max-width:${W}px" viewBox="0 0 ${W} ${H + 12}" preserveAspectRatio="none"><rect width="${W}" height="${H}" fill="#111"/>${bars}<text x="0" y="${H + 10}">${lbl}</text><text x="${W}" y="${H + 10}" text-anchor="end">now  peak ${max}</text></svg>`;
+}
+
+const sname = id => ({ ridge: 'RidgeSMP', creative: 'Creative', chaos: 'ChaosCraft' }[id] || id);
+function feed(list) {
+  if (!list.length) return '<p class="dim">nothing yet. this fills up as people join and leave</p>';
+  return `<ul class="feed">${list.map(e => {
+    const who = e.uuid ? `<a class="who" href="/p/${esc(e.name)}"><img src="${head(e.uuid)}" alt="" loading="lazy">${esc(e.name)}</a>` : '';
+    const sv = `<a href="/s/${e.server}">${esc(sname(e.server))}</a>`;
+    const txt = e.type === 'join' ? `${who} joined ${sv}` : e.type === 'leave' ? `${who} left ${sv}${e.mins ? ` after ${e.mins < 60 ? e.mins + 'm' : (e.mins / 60).toFixed(1) + 'h'}` : ''}` : e.type === 'up' ? `${sv} <span class="ca">came back up</span>` : `${sv} <span class="cc">went down</span>`;
+    return `<li><span class="dim">${ago(e.t)}</span> ${txt}</li>`;
+  }).join('')}</ul>`;
 }
 
 // ---------------- pages ----------------
@@ -55,7 +68,7 @@ async function servers() {
 ${list.map(s => `<div class="srv" id="s-${s.id}">
   <img class="fav" src="${s.favicon || '/assets/icon.png'}" alt="">
   <div>
-    <div class="name"><span class="dot${s.online ? ' on' : ''}"></span>${esc(s.name)}${s.version ? `<span class="dim" style="font-size:11px">${esc(s.version)}</span>` : ''}</div>
+    <div class="name"><span class="dot${s.online ? ' on' : ''}"></span><a href="/s/${s.id}" style="color:inherit">${esc(s.name)}</a>${s.version ? `<span class="dim" style="font-size:11px">${esc(s.version)}</span>` : ''}</div>
     <div class="motd">${s.online ? motd(s.motd) : '<span class="cc">offline</span>'}</div>
   </div>
   <div class="right">${s.online ? `<div class="count">${s.players.online}/${s.players.max}</div>players` : ''}</div>
@@ -71,9 +84,52 @@ ${list.map(s => `<div class="srv" id="s-${s.id}">
     </div>
     <div data-hist="${s.id}"></div>
   </div>
-</div>`).join('')}`;
+</div>`).join('')}
+<h2>whats been happening</h2><div id="feed"><p class="dim">loading</p></div>`;
+  get('/api/events?n=15').then(ev => { $('#feed').innerHTML = feed(ev); }).catch(() => {});
   for (const el of app.querySelectorAll('[data-hist]')) get('/api/history/' + el.dataset.hist + '?h=24').then(h => { el.innerHTML = spark(h); }).catch(() => {});
   $('#upd').textContent = 'checked ' + new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+}
+
+async function serverPage(id, hours) {
+  hours = +hours || 24;
+  const d = await get('/api/server/' + id).catch(() => null);
+  if (!d) { app.innerHTML = '<h1>404</h1><p class="dim">no server called that</p>'; return; }
+  document.title = d.name + ' - ridgesmp.net';
+  app.innerHTML = `<div class="prof"><img class="fav" src="${d.favicon || '/assets/icon.png'}" width="64" height="64" style="image-rendering:pixelated;background:#000" alt="">
+<div><h1><span class="dot${d.online ? ' on' : ''}"></span> ${esc(d.name)}</h1><div class="motd">${d.online ? motd(d.motd) : '<span class="cc">offline</span>'}</div>
+<p class="dim">${esc(d.note)}</p>
+<div class="join"><code>${esc(d.join)}</code><button data-copy="${esc(d.join)}">copy ip</button></div></div></div>
+<div class="grid" style="margin-top:16px">
+<div class="stat"><span>online now</span><b>${d.online ? d.players.online + '/' + d.players.max : 'down'}</b></div>
+<div class="stat"><span>version</span><b style="font-size:12px">${esc(d.version || '-')}</b></div>
+<div class="stat"><span>uptime 24h / 7d</span><b>${d.day.uptime ?? '-'}% / ${d.week.uptime ?? '-'}%</b></div>
+<div class="stat"><span>peak 24h / 7d / 30d</span><b>${d.day.peak ?? '-'} / ${d.week.peak ?? '-'} / ${d.month.peak ?? '-'}</b></div>
+<div class="stat"><span>players ever</span><b>${d.playerCount}</b></div>
+<div class="stat"><span>hours played total</span><b>${fmt(d.totals.playtime)}</b></div>
+</div>
+<h2>players online</h2>
+<div class="tabs">${[24, 168, 720].map(h => `<a class="btn${h === hours ? ' on' : ''}" href="/s/${id}/${h}">${h === 24 ? '24 hours' : h === 168 ? '7 days' : '30 days'}</a>`).join('')}</div>
+<div id="chart"></div>
+${d.now.length ? `<h2>on right now</h2><div class="heads">${d.now.map(p => `<a href="/p/${esc(p.name)}"><img src="${head(p.uuid)}" alt="">${esc(p.name)} <span class="dim">${ago(p.since).replace(' ago', '')}</span></a>`).join('')}</div>` : ''}
+${d.playerCount ? `<h2>top players</h2><div class="lists">${d.cats.filter(c => d.tops[c.key].length).map(c => `<div><h3><a href="/top/${id}/${c.key}" style="color:inherit">${c.label}</a></h3><ol>${d.tops[c.key].map(p => `<li><a href="/p/${esc(p.name || p.uuid)}">${esc(p.name || p.uuid.slice(0, 8))}</a> <span class="dim">${fmt(p.v)}${c.unit ? ' ' + c.unit : ''}</span></li>`).join('')}</ol></div>`).join('')}</div>` : ''}
+<h2>recent sessions</h2>${d.recent.length ? `<table>${d.recent.map(x => `<tr><td><a class="who" href="/p/${esc(x.name)}"><img src="${head(x.uuid)}" alt="" loading="lazy">${esc(x.name)}</a></td><td class="n dim">${new Date(x.start).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</td><td class="n">${dur(x.end - x.start)}</td></tr>`).join('')}</table>` : '<p class="dim">none tracked yet</p>'}`;
+  get(`/api/history/${id}?h=${hours}`).then(h => { $('#chart').innerHTML = spark(h, hours, 900, 120); }).catch(() => {});
+}
+const dur = ms => { const m = Math.round(ms / 60e3); return m < 60 ? m + 'm' : (m / 60).toFixed(1) + 'h'; };
+
+function heatmap(heat) {
+  const max = Math.max(1, ...heat);
+  const days = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  let h = '<div class="heat">';
+  for (let d = 0; d < 7; d++) {
+    h += `<span class="dim">${days[d]}</span>`;
+    for (let hr = 0; hr < 24; hr++) {
+      const v = heat[d * 24 + hr];
+      h += `<i title="${days[d]} ${hr}:00, ${v} min" style="background:${v ? `rgba(121,192,67,${0.15 + 0.85 * v / max})` : '#1d1d1d'}"></i>`;
+    }
+  }
+  return h + '</div><p class="dim" style="font-size:11px">when they play, by hour of the week (new york time)</p>';
 }
 
 let statsP = null;
@@ -132,7 +188,9 @@ async function player(name) {
   <img class="body" src="https://mc-heads.net/body/${d.uuid}/100" width="100" alt="">
   <div style="flex:1;min-width:260px">
     <h1>${esc(n)}</h1>
-    <p class="dim">plays on ${d.servers.map(x => esc(x.serverName)).join(', ')}. last seen ${ago(Math.max(...d.servers.map(x => x.lastSeen)))}</p>
+    <p class="dim">${d.servers.length ? `plays on ${d.servers.map(x => esc(x.serverName)).join(', ')}. last seen ${ago(Math.max(...d.servers.map(x => x.lastSeen)))}` : 'new here, stats show up after they log off once'}</p>
+    ${d.activity && d.activity.recent.length ? `<h2>activity</h2><p class="dim">${dur(d.activity.tracked * 60e3)} online since tracking started</p>${heatmap(d.activity.heat)}
+    <table style="margin-top:10px">${d.activity.recent.slice(0, 10).map(x => `<tr><td><a href="/s/${x.server}">${esc(sname(x.server))}</a></td><td class="n dim">${new Date(x.start).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</td><td class="n">${x.end ? dur(x.end - x.start) : '<span class="ca">online now</span>'}</td></tr>`).join('')}</table>` : ''}
     ${d.servers.map(x => `<h2>${esc(x.serverName)}</h2>
     <div class="grid">${s.cats.map(c => `<a class="stat" href="/top/${x.server}/${c.key}" style="color:inherit"><span>${c.label}</span><b>${fmt(x[c.key])}${c.unit ? ' ' + c.unit : ''}</b></a>`).join('')}</div>
     <div class="lists">${LISTS.filter(([k]) => x[k] && x[k].length).map(([k, label]) => `<div><h3>${label}</h3><ol>${x[k].map(([what, v]) => `<li>${esc(what.replace(/_/g, ' '))} <span class="dim">${fmt(v)}</span></li>`).join('')}</ol></div>`).join('')}</div>`).join('')}
@@ -197,6 +255,7 @@ async function route() {
     if (p === '/') await servers();
     else if ((m = p.match(/^\/top(?:\/([a-z0-9-]+))?(?:\/([a-zA-Z]+))?$/))) await board(m[1], m[2]);
     else if (p === '/players') await players();
+    else if ((m = p.match(/^\/s\/([a-z0-9-]+)(?:\/(\d+))?$/))) await serverPage(m[1], m[2]);
     else if ((m = p.match(/^\/p\/(.+)$/))) await player(m[1]);
     else if (p === '/ridgesmp') ridgesmp();
     else if (p === '/buttons') await buttons();

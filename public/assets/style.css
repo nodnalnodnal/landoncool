@@ -66,6 +66,14 @@ footer { max-width: 980px; margin: 0 auto; padding: 16px; border-top: 1px solid 
 .spark { display: block; }
 .spark text { font: 10px ui-monospace, monospace; fill: var(--dim); }
 
+.feed { list-style: none; padding: 0; margin: 0; font-size: 13px; }
+.feed li { padding: 4px 0; border-bottom: 1px solid #222; display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.feed .who, .heads a { display: inline-flex; align-items: center; gap: 4px; }
+.feed .who img { width: 16px; height: 16px; image-rendering: pixelated; }
+.heat { display: grid; grid-template-columns: 30px repeat(24, 1fr); gap: 2px; max-width: 520px; font-size: 10px; align-items: center; }
+.heat i { display: block; aspect-ratio: 1; }
+.prof .fav { flex: none; }
+
 /* tables */
 .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
 table { border-collapse: collapse; width: 100%; font-size: 13px; }
