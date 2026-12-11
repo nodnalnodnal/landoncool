@@ -171,3 +171,15 @@ table.t img { width: 48px; height: 30px; object-fit: cover; vertical-align: midd
   .kr button { min-width: 28px; padding: 0 3px; }
   .kr button.wide { min-width: 48px; }
 }
+
+/* cow */
+.petwrap { display: flex; flex-wrap: wrap; gap: 30px; align-items: flex-start; }
+.petcow { text-align: center; background: var(--bg2); border: 2px solid var(--line); padding: 20px 30px; }
+.petcow .px { font-size: 18px; margin: 8px 0 2px; }
+.petinfo { flex: 1; min-width: 280px; }
+.meter { display: grid; grid-template-columns: 50px 1fr; gap: 10px; align-items: center; margin-top: 12px; font-size: 13px; color: var(--dim); }
+.meter b { height: 14px; background: var(--bg3); border: 2px solid var(--line); display: block; }
+.meter i { display: block; height: 100%; background: var(--ok); }
+.cow.hop { animation: hop 1.2s infinite steps(2); }
+@keyframes hop { 50% { transform: translateY(-6px); } }
+.btn[disabled] { opacity: .5; cursor: default; }

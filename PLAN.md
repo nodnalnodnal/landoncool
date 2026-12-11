@@ -32,5 +32,6 @@ and pulls it every hour), with stuff neither bob nor landon.cool has.
 
 - [ ] cool.ridgesmp.net and bob.ridgesmp.net are still plain mirrors, keep or drop
 - [ ] party chat (needs some kind of filter first)
-- [ ] cowgotchi rebuilt inside ridge
-- [ ] ridgle streaks and a monthly leaderboard
+- [x] your cow at /cow: eats hay you earn by playing, likes and ridgles keep it happy, levels with play time
+- [x] ridgle streak and win rate
+- [ ] ridgle monthly leaderboard

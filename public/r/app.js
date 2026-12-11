@@ -41,6 +41,7 @@
     ['speed', 'speedrunner', 'submit a time to a leaderboard', () => !!me.ran],
     ['ridgle', 'wordsmith', 'solve a ridgle', () => !!me.ridgled],
     ['weekly', 'grinder', 'finish all 3 weekly challenges', () => Object.keys(me.badges || {}).length >= 1],
+    ['cow', 'farmer', 'adopt a cow and feed it 5 times', () => !!(me.pet && me.pet.fed >= 5)],
     ['offline', 'no wifi no problem', 'save a game for offline', () => Object.keys(me.offline || {}).length >= 1],
   ];
   const total = () => Object.values(me.games).reduce((a, g) => a + g.secs, 0);
@@ -267,6 +268,7 @@ ${gotd ? `<a class="gotd" href="/play/${esc(gotd.id)}?gotd=1"><img src="${thumb(
 <span><span class="btn hot">play it</span></span></div></a>
 <p class="dim" style="font-size:12px;margin:0 0 6px">new one every day at midnight. play it 3 days for an achievement</p>` : ''}
 ${weeklyBox()}
+${me.pet && me.pet.name ? (() => { const pp = pet(); return pp.food < 30 ? `<p style="margin:12px 0 0"><a href="/cow" class="btn hot">${esc(pp.name)} is hungry${pp.hay ? ', you have ' + pp.hay + ' hay' : ''}</a></p>` : ''; })() : ''}
 ${recent.length ? `<h2>keep playing</h2><div class="strip">${recent.map(g => card(g, { meta: `<span>you: ${dur(me.games[g.id].secs)}</span>` })).join('')}</div>` : ''}
 ${trend.length ? `<h2>trending this week <span class="dim">by time people actually spent playing</span></h2><div class="strip">${trend.map((g, i) => card(g, { rank: '#' + (i + 1), meta: `<span>${fmt(g.week)} min this week</span>` })).join('')}</div>` : ''}
 <h2>everything <span class="dim">${d.games.length} games, ${fmt(d.total.hours)} hours played here so far</span></h2>
@@ -350,7 +352,7 @@ ${related.length ? `<div><h2>more ${esc(g.cat)}</h2><div class="grid" style="gri
       const on = !me.likes[id];
       try {
         const r = await post('/api/like/' + id, { cid, on });
-        if (on) { me.likes[id] = 1; week().likes[id] = 1; } else delete me.likes[id];
+        if (on) { me.likes[id] = 1; week().likes[id] = 1; petFun(5); } else delete me.likes[id];
         checkWeek();
         saveMe();
         checkAch();
@@ -394,7 +396,7 @@ ${related.length ? `<div><h2>more ${esc(g.cat)}</h2><div class="grid" style="gri
     const d = await data();
     document.title = 'stuff - ridge';
     view.innerHTML = `<h1>stuff</h1>
-<h2 style="margin-top:12px">ridge originals</h2><div class="tiles"><a class="tile" href="/ridgle">ridgle<span>daily minecraft word</span></a><a class="tile" href="/oracle">the cow oracle<span>yes or no, the cow knows</span></a><a class="tile" href="/party">party<span>play with friends</span></a></div>
+<h2 style="margin-top:12px">ridge originals</h2><div class="tiles"><a class="tile" href="/ridgle">ridgle<span>daily minecraft word</span></a><a class="tile" href="/oracle">the cow oracle<span>yes or no, the cow knows</span></a><a class="tile" href="/cow">your cow<span>feed it by playing games</span></a><a class="tile" href="/party">party<span>play with friends</span></a></div>
 <h2>tools</h2><p class="dim">these open right here, from bob unblocking</p>
 <div class="tiles">${d.tools.map(t => `<a class="tile" href="/use/${esc(t.id)}">${esc(t.name)}<span>bob tool</span></a>`).join('')}</div>
 <h2>over on landon.cool</h2><p class="dim">these live on landons main site and open there</p>
@@ -612,6 +614,7 @@ ${list.length ? list.map(r => `<div class="req${r.done ? ' done' : ''}"><button 
           store.set('name', name);
           store.set('party', { code: r.code, name });
           me.partied = 1;
+          petFun(10);
           saveMe();
           checkAch();
           lastParty = {};
@@ -664,6 +667,7 @@ ${list.length ? list.map(r => `<div class="req${r.done ? ' done' : ''}"><button 
       view.innerHTML = `<h1>ridgle</h1><p class="dim">a minecraft word every day. 6 tries. green is right spot, yellow is in the word somewhere</p>
 <div class="wgrid">${rows.join('')}</div>
 ${st.done ? `<div class="box" style="max-width:420px;margin:14px auto"><b class="px">${st.win ? `got it in ${st.rows.length}` : 'out of tries'}</b>${st.answer ? `<p>the word was <b>${esc(st.answer)}</b></p>` : ''}
+${(() => { const r = me.rdays || {}, ds = Object.keys(r); let streak = 0; const d0 = new Date(info.day + 'T12:00'); for (let i = 0; ; i++) { const k = new Date(d0 - i * 864e5).toLocaleDateString('en-CA'); if (r[k] > 0) streak++; else break; } const wins = ds.filter(k => r[k] > 0).length; return `<p class="dim" style="margin:6px 0">you: ${ds.length} played, ${ds.length ? Math.round((wins / ds.length) * 100) : 0}% won, streak ${streak}</p>`; })()}
 <p class="dim" style="margin:6px 0">how everyone did today (${total})</p>${info.dist.map((n, i) => `<div class="dist"><span>${i < 6 ? i + 1 : 'x'}</span><i style="width:${total ? Math.max(4, (n / Math.max(...info.dist)) * 100) : 4}%">${n}</i></div>`).join('')}
 <p><button class="btn sky" id="share">copy result</button></p></div>` : `<div class="kb">${kb}</div>`}
 <p class="dim" id="wmsg" style="text-align:center"></p>`;
@@ -684,7 +688,12 @@ ${st.done ? `<div class="box" style="max-width:420px;margin:14px auto"><b class=
           st.win = r.win;
           const fin = await post('/api/ridgle/done', { cid, tries: r.win ? st.rows.length : 7 }).catch(() => null);
           if (fin) { info.dist = fin.dist; if (fin.answer) st.answer = fin.answer; }
-          if (r.win) { me.ridgled = 1; saveMe(); checkAch(); }
+          if (r.win) { me.ridgled = 1; petFun(20); }
+          // streak: consecutive days with a finished ridgle
+          me.rdays = me.rdays || {};
+          me.rdays[info.day] = r.win ? st.rows.length : 0;
+          saveMe();
+          checkAch();
         }
         store.set(key, st);
         draw();
@@ -749,6 +758,70 @@ ${st.done ? `<div class="box" style="max-width:420px;margin:14px auto"><b class=
     view.onclick = e => { const b = e.target.closest('[data-a]'); if (b) act('/api/admin/requests/' + b.dataset.a, { [b.dataset.f]: b.dataset.v === 'true' }); };
   }
 
+
+  // ---------------- the cow (ridge pet) ----------------
+  // every 5 minutes you play a game earns a hay bale. hunger drops over real time,
+  // likes, ridgles and parties make it happy, total play time levels it up
+  function pet() {
+    const p = Object.assign({ name: '', born: Date.now(), food: 80, fun: 70, t: Date.now(), hay: 0, earned: 0, fed: 0 }, me.pet || {});
+    const hrs = (Date.now() - p.t) / 36e5;
+    p.food = Math.max(0, p.food - hrs * 4);
+    p.fun = Math.max(0, p.fun - hrs * 3);
+    p.t = Date.now();
+    const bales = Math.floor(total() / 300);
+    if (bales > p.earned) { p.hay += bales - p.earned; p.earned = bales; }
+    me.pet = p;
+    return p;
+  }
+  const petFun = n => { const p = pet(); p.fun = Math.min(100, p.fun + n); saveMe(); };
+  const petLevel = () => Math.floor(Math.sqrt(total() / 600)) + 1;
+  const COWPX = [
+    '..bb........bb..',
+    '..bwwwwwwwwwwb..',
+    '...wwbbwwwwbww..',
+    '...wwbbwwwwwww..',
+    '...weewwwweeww..',
+    '...wwwwwwwwwww..',
+    '....pppppppp....',
+    '....pnpppnpp....',
+    '.wwwwbbwwwwbbwww',
+    '.wwwbbbwwwwbbwwt',
+    '.wbwwwwwwwwwwwww',
+    '.wwwwwwbbbwwwwww',
+    '.wwwwwbbbbwwwwbw',
+    '..ww.ww...ww.ww.',
+    '..ww.ww...ww.ww.',
+    '..kk.kk...kk.kk.',
+  ];
+  function cowSvg(mood) {
+    const col = { b: '#1a1a1a', w: '#f2f2f2', p: '#f4a7b9', n: '#b85c74', e: mood === 'sad' ? '#5ec8ff' : '#111', k: '#3a3a3a', t: '#1a1a1a' };
+    let r = '';
+    COWPX.forEach((row, y) => [...row].forEach((c, x) => { if (col[c]) r += `<rect x="${x}" y="${y}" width="1" height="1" fill="${col[c]}"/>`; }));
+    return `<svg viewBox="0 0 16 16" width="192" height="192" shape-rendering="crispEdges" class="cow${mood === 'happy' ? ' hop' : ''}">${r}</svg>`;
+  }
+  function petPage() {
+    document.title = 'your cow - ridge';
+    const p = pet();
+    saveMe();
+    if (!p.name) {
+      view.innerHTML = `<div style="max-width:520px;margin:0 auto;text-align:center"><h1>adopt a cow</h1><p class="dim">it eats hay, you get hay by playing games. 5 minutes of any game is one bale</p>${cowSvg('ok')}<div class="row" style="justify-content:center"><input type="text" id="cname" maxlength="16" placeholder="name it"><button class="btn hot" id="adopt">adopt</button></div></div>`;
+      $('#adopt').onclick = () => { const n = $('#cname').value.trim().slice(0, 16); if (n.length < 1) return; p.name = n; p.born = Date.now(); me.pet = p; saveMe(); petPage(); };
+      return;
+    }
+    const mood = p.food < 20 || p.fun < 20 ? 'sad' : p.food > 70 && p.fun > 70 ? 'happy' : 'ok';
+    const say = mood === 'sad' ? (p.food < 20 ? 'its starving. go play something' : 'its bored. like a game or do the ridgle') : mood === 'happy' ? 'moo' : 'its doing fine';
+    const days = Math.max(1, Math.round((Date.now() - p.born) / 864e5));
+    view.innerHTML = `<div class="petwrap"><div class="petcow">${cowSvg(mood)}<p class="px">${esc(p.name)}</p><p class="dim">${esc(say)}</p></div>
+<div class="petinfo">
+<div class="tiles"><div class="tile"><span>level</span><div class="big">${petLevel()}</div></div><div class="tile"><span>age</span><div class="big">${days}d</div></div><div class="tile"><span>hay</span><div class="big">${p.hay}</div></div><div class="tile"><span>times fed</span><div class="big">${p.fed}</div></div></div>
+<div class="meter"><span>food</span><b><i style="width:${p.food}%"></i></b></div>
+<div class="meter"><span>fun</span><b><i style="width:${p.fun}%;background:var(--sky)"></i></b></div>
+<div class="row" style="margin-top:12px"><button class="btn hot" id="feed"${p.hay ? '' : ' disabled'}>feed a bale${p.hay ? '' : ' (no hay)'}</button><button class="btn" id="pat">pat it</button><a class="btn" href="/ridgle">ridgle (+fun)</a></div>
+<p class="dim" style="font-size:13px">hay comes from playing, 1 bale per 5 minutes. food goes down 4 an hour, fun 3 an hour. it levels up as you play more. it never dies, it just gets sad</p></div></div>`;
+    $('#feed').onclick = () => { if (!p.hay) return; p.hay--; p.fed++; p.food = Math.min(100, p.food + 25); me.pet = p; saveMe(); petPage(); };
+    $('#pat').onclick = () => { if (Date.now() - (p.pat || 0) < 60e3) return toast('it already got pats, give it a minute'); p.pat = Date.now(); p.fun = Math.min(100, p.fun + 5); me.pet = p; saveMe(); petPage(); };
+  }
+
   // ---------------- router ----------------
   async function route() {
     if (!open) return;
@@ -757,7 +830,7 @@ ${st.done ? `<div class="box" style="max-width:420px;margin:14px auto"><b class=
     if (!p.startsWith('/play/')) { playing = null; document.title = 'ridge'; }
     for (const a of document.querySelectorAll('#top nav a')) {
       const h = a.getAttribute('href');
-      a.classList.toggle('on', h === '/' ? p === '/' || p.startsWith('/play/') : p.startsWith(h) || (h === '/stuff' && /^\/(use|ridgle|oracle)/.test(p)));
+      a.classList.toggle('on', h === '/' ? p === '/' || p.startsWith('/play/') : p.startsWith(h) || (h === '/stuff' && /^\/(use|ridgle|oracle|cow)/.test(p)));
     }
     let m;
     try {
@@ -772,6 +845,7 @@ ${st.done ? `<div class="box" style="max-width:420px;margin:14px auto"><b class=
       else if (p === '/party') await party();
       else if (p === '/ridgle') await ridgle();
       else if (p === '/oracle') oracle();
+      else if (p === '/cow') petPage();
       else if (p === '/admin') await admin();
       else view.innerHTML = '<h1>404</h1><p class="dim">nothing here</p><p><a class="btn" href="/">games</a></p>';
     } catch (e) {

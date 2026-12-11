@@ -479,7 +479,7 @@ http.createServer(async (req, res) => {
     if (p === '/favicon.ico') return file(req, res, path.join(PUB, 'r', 'icon.png'), 'public, max-age=86400');
 
     // everything else is the app (or the dead server page, until you know the code)
-    const known = p === '/' || /^\/(play\/[a-z0-9_-]+|use\/[a-z]+|stuff|me|cloud|requests|top|party|ridgle|oracle|admin)\/?$/.test(p);
+    const known = p === '/' || /^\/(play\/[a-z0-9_-]+|use\/[a-z]+|stuff|me|cloud|requests|top|party|ridgle|oracle|admin|cow)\/?$/.test(p);
     return send(res, known ? 200 : 404, fs.readFileSync(path.join(PUB, 'index.html'), 'utf8'), TYPES['.html']);
   } catch (e) {
     console.error(e);
