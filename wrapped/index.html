@@ -1,0 +1,859 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>wrapped 2026 - landon.cool</title>
+<meta name="description" content="landon.cool wrapped 2026. everything that happened to the site this year, with music">
+<meta property="og:site_name" content="landon.cool">
+<meta property="og:title" content="landon.cool wrapped 2026">
+<meta property="og:description" content="from one page called joe to 100 pages and a social network for cows">
+<meta property="og:url" content="https://landon.cool/wrapped/">
+<meta property="og:image" content="https://landon.cool/assets/cow.png">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#141211">
+<link rel="icon" href="/favicon.ico">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<script defer src="https://stats.coolshome.duckdns.org/t.js"></script>
+<script defer src="/assets/consent.js"></script>
+<style>
+:root { --base:#141211; --crust:#0b0a09; --s0:#2a2622; --s1:#3a352f; --text:#fff; --muted:#9b958c; --sub:#cfc9bf; --gold:#f5c542; --gold2:#ffd97a; --a:#f5c542;
+  --font:"Hack","JetBrains Mono",ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace; color-scheme:dark; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; background:var(--crust); color:var(--text); font-family:var(--font); overflow:hidden; -webkit-tap-highlight-color:transparent; }
+a { color:var(--gold); }
+button { font:inherit; }
+::-webkit-scrollbar { display:none; }
+
+#stage { position:fixed; inset:0; margin:auto; width:100%; height:100dvh; overflow:hidden; overflow:clip; background:var(--base); user-select:none; -webkit-user-select:none; touch-action:manipulation; }
+@media (min-width:640px) { #stage { width:min(480px, 56dvh); height:min(860px, 96dvh); border:2px solid var(--s0); box-shadow:0 30px 80px #000c, 0 0 0 1px #0008; } }
+
+/* moving blobs in the chapter color */
+#bg { position:absolute; inset:-20%; pointer-events:none; filter:blur(50px); opacity:.55; transition:opacity .6s; }
+#bg i { position:absolute; width:55%; aspect-ratio:1; border-radius:50%; background:var(--a); transition:background 1.2s; animation:drift 14s ease-in-out infinite alternate; }
+#bg i:nth-child(1) { left:-5%; top:5%; }
+#bg i:nth-child(2) { right:-10%; top:35%; background:color-mix(in srgb, var(--a) 55%, #000); animation-duration:18s; animation-delay:-6s; }
+#bg i:nth-child(3) { left:20%; bottom:-10%; width:40%; background:color-mix(in srgb, var(--a) 40%, var(--gold)); animation-duration:11s; animation-delay:-3s; }
+@keyframes drift { 0% { transform:translate(0,0) scale(1); } 50% { transform:translate(12%,-8%) scale(1.15); } 100% { transform:translate(-8%,10%) scale(.9); } }
+#grain { position:absolute; inset:0; pointer-events:none; opacity:.18; background:repeating-linear-gradient(0deg, #0000 0 2px, #0006 2px 3px); mix-blend-mode:multiply; }
+
+#top { position:absolute; left:0; right:0; top:0; z-index:5; padding:12px 14px 0; }
+#bars { display:flex; gap:4px; height:3px; }
+#bars b { flex:1; background:#fff3; overflow:hidden; border-radius:2px; }
+#bars b i { display:block; height:100%; width:0; background:#fff; }
+#row { display:flex; align-items:center; justify-content:space-between; margin-top:10px; font-size:12px; color:var(--sub); gap:8px; }
+#chap { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#ctl { display:flex; gap:4px; }
+#ctl button, #ctl a { all:unset; cursor:pointer; padding:3px 7px; border:1px solid #fff3; color:#fff; font-size:11px; line-height:1.4; background:#0004; }
+#ctl button:hover, #ctl a:hover { border-color:var(--gold); }
+#now { position:absolute; left:14px; right:14px; bottom:12px; z-index:5; font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; transition:opacity .4s; }
+#now b { color:var(--sub); font-weight:400; }
+#hint { position:absolute; left:0; right:0; bottom:34px; z-index:5; text-align:center; font-size:11px; color:var(--muted); opacity:0; transition:opacity .4s; pointer-events:none; }
+#hint.on { opacity:1; animation:blink 1.6s steps(2) infinite; }
+@keyframes blink { 50% { opacity:.4; } }
+#paused { position:absolute; inset:0; z-index:6; display:none; place-items:center; pointer-events:none; font-size:12px; color:#fffa; letter-spacing:.2em; }
+#stage.held #paused { display:grid; }
+#stage.held #card { filter:brightness(.6); }
+
+#card { position:absolute; inset:0; z-index:2; padding:74px 26px 60px; display:flex; flex-direction:column; justify-content:center; gap:14px; transition:filter .2s; overflow-x:hidden; overflow-y:auto; scrollbar-width:none; }
+#card.top { justify-content:flex-start; }
+.k { font-size:12px; letter-spacing:.18em; color:var(--a); text-transform:lowercase; }
+.h { font-size:clamp(26px, 7.4vw, 38px); line-height:1.08; font-weight:800; margin:0; letter-spacing:-.02em; }
+.hh { font-size:clamp(40px, 13vw, 72px); line-height:.95; font-weight:800; margin:0; letter-spacing:-.04em; }
+.huge { font-size:clamp(70px, 26vw, 140px); line-height:.9; font-weight:800; margin:0; letter-spacing:-.05em; color:var(--a); }
+.p { font-size:15px; line-height:1.5; color:var(--sub); margin:0; }
+.s { font-size:12px; color:var(--muted); margin:0; }
+.g { color:var(--gold); }
+.ac { color:var(--a); }
+.r { opacity:0; transform:translateY(16px); animation:rise .7s cubic-bezier(.2,.8,.2,1) forwards; animation-delay:calc(var(--i, 0) * 140ms + 120ms); }
+@keyframes rise { to { opacity:1; transform:none; } }
+.pop { opacity:0; transform:scale(.6); animation:pop .45s cubic-bezier(.2,1.6,.4,1) forwards; animation-delay:calc(var(--i, 0) * 50ms + 200ms); }
+@keyframes pop { to { opacity:1; transform:none; } }
+.old { display:inline-block; font-size:12px; border:1px solid var(--a); color:var(--a); padding:4px 9px; text-decoration:none; background:#0005; }
+.old:hover { background:var(--a); color:var(--base); }
+.btn { all:unset; cursor:pointer; display:inline-block; padding:10px 16px; background:var(--gold); color:var(--base); font-weight:800; font-size:14px; text-align:center; box-shadow:4px 4px 0 #000; transition:transform .1s; }
+.btn:active { transform:translate(2px,2px); box-shadow:2px 2px 0 #000; }
+.btn.ghost { background:#0006; color:#fff; border:1px solid #fff5; box-shadow:none; }
+.cow { image-rendering:pixelated; width:96px; height:96px; }
+.bob { animation:bob 1.2s ease-in-out infinite; }
+@keyframes bob { 50% { transform:translateY(-10px) rotate(-4deg); } }
+.term { background:#000a; border:1px solid var(--s1); padding:10px 12px; font-size:13px; line-height:1.6; color:var(--sub); }
+.term .t { color:var(--muted); }
+.list { margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:6px; }
+.list li { display:flex; gap:10px; font-size:13px; line-height:1.4; align-items:baseline; }
+.list li .t { color:var(--a); min-width:44px; font-size:12px; }
+.tags { display:flex; flex-wrap:wrap; gap:5px; }
+.tags a, .tags span { font-size:12px; padding:3px 7px; border:1px solid #fff3; color:#fff; text-decoration:none; background:#0005; }
+.tags a:hover { border-color:var(--a); color:var(--a); }
+.chart { display:flex; align-items:flex-end; gap:3px; height:150px; }
+.chart div { flex:1; background:var(--a); min-height:2px; transform-origin:bottom; transform:scaleY(0); animation:grow .9s cubic-bezier(.2,.8,.2,1) forwards; animation-delay:calc(var(--i) * 40ms + 300ms); position:relative; }
+.chart div.z { background:#fff2; }
+.chart div span { position:absolute; bottom:100%; left:50%; transform:translateX(-50%); font-size:10px; color:#fff; padding-bottom:2px; }
+@keyframes grow { to { transform:scaleY(1); } }
+.axis { display:flex; gap:3px; font-size:9px; color:var(--muted); }
+.axis span { flex:1; text-align:center; }
+.rank { display:flex; flex-direction:column; gap:10px; }
+.rank div { display:flex; align-items:center; gap:12px; font-size:16px; }
+.rank b { color:var(--a); width:22px; font-size:22px; }
+.rank small { margin-left:auto; color:var(--muted); font-size:12px; }
+.bar { height:22px; background:var(--a); transform-origin:left; transform:scaleX(0); animation:growx 1s cubic-bezier(.2,.8,.2,1) forwards; animation-delay:calc(var(--i) * 120ms + 300ms); display:flex; align-items:center; padding:0 6px; font-size:11px; color:var(--base); font-weight:700; white-space:nowrap; min-width:max-content; }
+@keyframes growx { to { transform:scaleX(1); } }
+.opts { display:flex; flex-direction:column; gap:8px; }
+.opts button { all:unset; cursor:pointer; padding:11px 13px; border:1px solid #fff4; background:#0006; font-size:14px; transition:background .15s, border-color .15s; }
+.opts button:hover { border-color:var(--a); }
+.opts button.yes { background:var(--green, #43b581); border-color:#43b581; color:#000; }
+.opts button.no { background:#f04747; border-color:#f04747; color:#000; }
+.opts button:disabled { cursor:default; }
+input[type=range] { width:100%; accent-color:var(--a); height:30px; }
+canvas.nt { display:block; width:100%; touch-action:none; }
+.frame { position:relative; width:100%; aspect-ratio:16/10; border:1px solid var(--s1); overflow:hidden; background:#000; }
+.frame iframe { position:absolute; left:0; top:0; width:1280px; height:800px; border:0; transform-origin:0 0; pointer-events:none; }
+.frame .ph { position:absolute; inset:0; display:grid; place-items:center; color:var(--muted); font-size:12px; text-align:center; padding:10px; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.stat { background:#0006; border:1px solid #fff2; padding:10px; }
+.stat b { display:block; font-size:24px; color:var(--a); line-height:1.1; }
+.stat span { font-size:11px; color:var(--muted); }
+.thumbs { display:grid; grid-template-columns:repeat(4, 1fr); gap:5px; }
+.thumbs a { display:block; aspect-ratio:1; background:#000 center/cover; border:1px solid #fff2; }
+.thumbs a:hover { border-color:var(--a); }
+.type::after { content:"_"; animation:blink 1s steps(2) infinite; color:var(--a); }
+.shake { animation:shake .5s; }
+@keyframes shake { 20%, 60% { transform:translateX(-6px); } 40%, 80% { transform:translateX(6px); } }
+.swatch { display:flex; height:46px; border:1px solid #fff3; }
+.swatch i { flex:1; }
+.big-q { font-size:18px; line-height:1.35; margin:0; font-weight:700; }
+.credits { font-size:12px; line-height:1.7; color:var(--sub); }
+.credits b { color:#fff; font-weight:400; }
+.mute-note { font-size:11px; color:var(--muted); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="bg"><i></i><i></i><i></i></div>
+  <div id="grain"></div>
+  <div id="top">
+    <div id="bars"></div>
+    <div id="row"><span id="chap"></span><span id="ctl"><button id="pauseBtn" title="pause (p)">pause</button><button id="muteBtn" title="mute (m)">mute</button><a href="/" title="back to landon.cool">x</a></span></div>
+  </div>
+  <div id="card"></div>
+  <div id="hint"></div>
+  <div id="paused">paused</div>
+  <div id="now"></div>
+</div>
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const fmt = n => Number(n).toLocaleString('en-US');
+const LS = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const J = k => { try { return JSON.parse(LS(k)); } catch (e) { return null; } };
+const old = (sha, label) => `<a class="old" href="/v/${sha}/" target="_blank" rel="noopener">${label || 'see it how it looked'}</a>`;
+
+// every track is kevin macleod (incompetech.com), cc by 4.0. trimmed and re-encoded, otherwise untouched
+const TRACKS = {
+  start: 'pixelland', joe: 'itty bitty 8 bit', void: 'local forecast - elevator', october: 'raving energy',
+  december: 'carefree', numbers: 'funkorama', boss: '8bit dungeon boss', you: 'monkeys spinning monkeys', outro: 'inspired',
+};
+const CH = {
+  start: { n: 'landon.cool wrapped 2026', a: '#f5c542', m: 'start' },
+  joe: { n: 'chapter 1: the joe era', a: '#7ec8ff', m: 'joe' },
+  void: { n: 'chapter 2: the void', a: '#8a847b', m: 'void' },
+  oct: { n: 'chapter 3: october', a: '#ff7a29', m: 'october' },
+  nov: { n: 'november', a: '#8a847b', m: 'void' },
+  dec: { n: 'chapter 4: the glow-up', a: '#43b581', m: 'december' },
+  num: { n: 'by the numbers', a: '#f5c542', m: 'numbers' },
+  boss: { n: 'boss fight', a: '#f04747', m: 'boss' },
+  you: { n: 'your wrapped', a: '#e85d9e', m: 'you' },
+  end: { n: 'see you in 2027', a: '#f5c542', m: 'outro' },
+};
+
+// ---------- data that comes from the server, filled in the background ----------
+const LIVE = { visits: null, members: null, chat: null, guest: null, pages: null, csName: null };
+const API = 'https://api.landon.cool/api';
+const getJ = (u, o) => fetch(u, o).then(r => r.ok ? r.json() : Promise.reject());
+function loadLive() {
+  getJ(API + '/visits').then(j => LIVE.visits = j.visits).catch(() => {});
+  getJ(API + '/cs/members').then(j => LIVE.members = j.total).catch(() => {});
+  getJ(API + '/chat').then(j => { const m = j.messages || []; if (m.length) LIVE.chat = Math.max(...m.map(x => x.id || 0)); }).catch(() => {});
+  getJ(API + '/guestbook').then(j => LIVE.guest = (j.entries || []).length).catch(() => {});
+  const tok = LS('csToken');
+  if (tok) getJ(API + '/cs/me', { headers: { authorization: 'Bearer ' + tok } }).then(j => LIVE.csName = j.user && j.user.username).catch(() => {});
+}
+function loadPages() {
+  if (LIVE.pages) return;
+  LIVE.pages = [];
+  const P = ['/', '/arcade/', '/cowspace/', '/chat/', '/commandporter/', '/flappy/', '/cowdle/', '/place/', '/world/', '/draw/', '/radio/', '/clicker/', '/bonk/', '/void/', '/scream/', '/blog/', '/projects/', '/versions/', '/typing/', '/games/', '/seed/', '/nbtconvert/', '/gradient/', '/guestbook/', '/plain.htm', '/innioasis.htm', '/elevator/', '/pacman/', '/ismysiteblocked/', '/wrapped/'];
+  Promise.allSettled(P.map(p => getJ('https://stats.coolshome.duckdns.org/p?path=' + encodeURIComponent(p)).then(d => ({ p, v: d.views || 0 }))))
+    .then(rs => { LIVE.pages = rs.filter(r => r.status === 'fulfilled' && r.value.v > 0).map(r => r.value).sort((a, b) => b.v - a.v).slice(0, 6); });
+}
+
+// ---------- what this browser has done on the site ----------
+function me() {
+  const w = J('lcWrap') || {}, ck = J('cowclicker') || {}, coin = J('coin') || {}, ach = J('lc_ach') || {};
+  const p = w.p || {};
+  return {
+    pages: Object.keys(p).length, views: Object.values(p).reduce((a, b) => a + b, 0),
+    top: Object.entries(p).sort((a, b) => b[1] - a[1]).slice(0, 3), days: (w.d || []).length, first: w.first || 0,
+    bonks: +LS('bonks') || 0, doors: +LS('doors') || 0, voided: +LS('void') || 0, piano: +LS('piano') || 0,
+    corners: +LS('corners') || 0, flips: (coin.h || 0) + (coin.t || 0) + (coin.e || 0), cows: Math.floor(ck.total || 0),
+    flappy: +LS('flappyBest') || 0, fcoins: +LS('flappyCoins') || 0, ach: Object.keys(ach).filter(k => ach[k]).length,
+    cs: !!LS('csToken'), name: LS('chatName') || LS('flappyName') || LS('holdname') || '',
+  };
+}
+function personality(m) {
+  const P = [
+    [m.bonks / 50, 'the menace', `you bonked ${fmt(m.bonks)} times. the bat needs a break`],
+    [m.cows / 2000, 'the grinder', `${fmt(m.cows)} cows clicked. that is a job`],
+    [m.voided / 25, 'the void feeder', `you fed the void ${fmt(m.voided)} things. it is still hungry`],
+    [m.flappy / 15, 'the gamer', `best flappy score: ${m.flappy}. the pipes fear you`],
+    [m.ach / 10, 'the completionist', `${m.ach} achievements. you read the whole list didnt you`],
+    [m.pages / 15, 'the explorer', `you opened ${m.pages} different pages. you have seen things`],
+    [m.piano / 200, 'the musician', `${fmt(m.piano)} piano notes. beethoven is shaking`],
+    [m.doors / 40, 'the door guy', `${fmt(m.doors)} doors opened. what are you looking for`],
+    [m.corners / 3, 'the patient one', `you watched the screensaver hit the corner ${m.corners} times`],
+    [m.cs ? .9 : 0, 'the socialite', 'you have a cowspace account. top 8 energy'],
+  ].sort((a, b) => b[0] - a[0]);
+  return P[0][0] >= .5 ? P[0] : [0, 'the lurker', 'you look around and leave no trace. respect'];
+}
+
+// ---------- the slides ----------
+// c: chapter, h: html, d: how long it stays (ms), wait: needs you to do something first, on: runs after it shows
+const ERAS = [
+  ['4b4f84a73945599c165659f933921268661980f8', 'dec 9 2025', 'joe'],
+  ['0468c442bde5d6bd378ac06d05cbe53e187dbf4a', 'dec 20 2025', 'snow'],
+  ['9343f5abed0c5bcf5704b7744cf1e39a614915fe', 'feb 18 2026', 'landon is the best'],
+  ['20491677369a90b0961f4123a7b107b6a68a70f8', 'feb 25 2026', 'eaglercraft'],
+  ['ab4d281dbc2ecab98bf4c80223dfb72b576d4c62', 'mar 2 2026', 'countdown'],
+  ['e942cf26266352fd0ed672a29c25387399057783', 'mar 18 2026', 'pacman'],
+  ['2aab385992ab1eeb12a11188048285102a9ebd44', 'mar 31 2026', 'commandforge'],
+  ['7a491d9c371e75f581a741caddfc80544f374374', 'oct 3 2026', 'ms paint sprites'],
+  ['57e6928728c1cb665f0bc1e26b271a1954c30029', 'oct 7 2026', 'cow gui nav 2.0'],
+  ['4c2e9e438f2c812c68671b8422a318d47949cd90', 'oct 8 2026', 'the computer'],
+  ['b565d289c16cdae3efc5db670f5785141be9d3db', 'oct 11 2026', 'moo coins and everything'],
+  ['454e6dc644549f565e2dea4b6e124c531c3413ba', 'oct 31 2026', 'halloween mode'],
+  ['0431102cbb6e9329284cabe37977e02c5e176bfd', 'dec 5 2026', 'plain homepage'],
+  ['28477443080dfa35ec2a176119812fcaf64104c9', 'dec 7 2026', 'slonk look'],
+  ['7732e237c8fd39f057dd8a9d0c9f89285510b89f', 'dec 9 2026', 'works offline'],
+  ['4167499a4fc1f718c339697b49278755873d0f19', 'dec 10 2026', 'the big banner'],
+];
+const OCT3 = 'bonk button certificate clicker countdown cow dial-up doors elevator fake-update flip fridge goose guestbook hold lag minecraft-time moon oracle pet piano rain rate receipt scream screensaver stare sus tv typewriter void weather wiki'.split(' ');
+const DUMB = 'bonk button certificate dial-up doors elevator fake-update flip fridge goose lag moon oracle rain rate receipt scream screensaver stare sus tv typewriter void weather awake moo hold'.split(' ');
+const GAMES = '2048 adarkroom astray backcountry breaklock chess chromedino cookieclicker crossyroad cuttherope doodlejump doom hexgl hextris monkeymart motox3m q1k3 radiusraid retrobowl slope snake stack tetris tinyfishing tunnelrush vex3 webecomewhatwebehold worldshardestgame2'.split(' ');
+const HOURS = [10, 1, 0, 0, 0, 0, 1, 13, 4, 4, 0, 2, 4, 1, 1, 7, 25, 13, 14, 15, 15, 0, 2, 3];
+const MONTHS = [['dec', 4], ['jan', 1], ['feb', 14], ['mar', 18], ['apr', 0], ['may', 0], ['jun', 0], ['jul', 0], ['aug', 0], ['sep', 0], ['oct', 63], ['nov', 0], ['dec', 35]];
+
+const QUIZ = [
+  ['what was the very first commit message?', ['joe', 'initial commit', 'hello world', 'first'], 0],
+  ['what did the browser tab say in february?', ['landon.cool', 'landon is the best', 'cow website', 'joe'], 1],
+  ['how many commits happened on oct 10?', ['3', '8', '21', '50'], 2],
+  ['which of these months had zero commits?', ['october', 'december', 'march', 'november'], 3],
+  ['only one of these is a real commit message', ['final version for real', 'more random crap', 'please work', 'fixed everything'], 1],
+  ['how long did the slonk.ing colors last?', ['3 minutes', '3 days', '3 weeks', 'they are still there'], 0],
+];
+
+const SL = [
+  // ----- start -----
+  { c: 'start', gate: 1, h: () => `
+    <div class="r"><img class="cow bob" src="/assets/cow.png" alt="landon's cow"></div>
+    <p class="k r">landon.cool</p>
+    <h1 class="hh r">wrapped<br><span class="g">2026</span></h1>
+    <p class="p r">everything that happened to the site this year<br>it has music so turn your sound up</p>
+    <div class="r" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="go">press start</button><button class="btn ghost" id="goQuiet">no music</button></div>
+    <p class="s r">tap right to go forward, left to go back, hold to pause</p>`,
+    on(el) { $('#go', el).onclick = () => begin(true); $('#goQuiet', el).onclick = () => begin(false); } },
+  { c: 'start', h: () => `
+    <p class="k r">one year ago</p>
+    <h1 class="h r">landon.cool was one page called <span class="g">joe</span></h1>
+    <p class="p r">now its <b class="g" data-count="100">0</b> pages, <b class="g" data-count="2597">0</b> files and a whole social network for cows</p>
+    <p class="p r">lets see how that happened</p>` },
+  { c: 'start', wait: 1, h: () => `
+    <p class="k r">quick guess</p>
+    <h1 class="h r">how many commits do you think the site got?</h1>
+    <p class="huge r" id="gv">50</p>
+    <input class="r" type="range" id="gr" min="0" max="500" value="50">
+    <button class="btn r" id="gl">lock it in</button>
+    <p class="p r" id="go2"></p>`,
+    on(el, done) {
+      const r = $('#gr', el), v = $('#gv', el);
+      r.oninput = () => v.textContent = r.value;
+      $('#gl', el).onclick = e => {
+        e.target.remove(); r.disabled = true;
+        const g = +r.value, off = Math.abs(g - 135);
+        count(v, 135, 1200);
+        setTimeout(() => {
+          $('#go2', el).innerHTML = off === 0 ? 'exactly right. are you landon' : off <= 15 ? `you said ${g}. off by ${off}, thats close` : `you said ${g}. off by ${off}`;
+          done();
+        }, 1300);
+      };
+    } },
+
+  // ----- the joe era -----
+  { c: 'joe', d: 4500, h: () => `
+    <p class="k r">chapter 1</p>
+    <h1 class="hh r">the joe era</h1>
+    <p class="p r">dec 9 2025 to mar 31 2026</p>
+    <p class="s r">37 commits, all from mrhecker0</p>` },
+  { c: 'joe', d: 7000, h: () => `
+    <p class="k r">dec 9 2025, 4:48pm</p>
+    <p class="p r">the first commit ever. the message was</p>
+    <div class="term r"><span class="t">$</span> git commit -m "<span class="g type" id="joe"></span>"</div>
+    <p class="p r">thats it. joe</p>
+    <div class="r">${old(ERAS[0][0], 'see the joe site')}</div>`,
+    on(el) { typeOut($('#joe', el), 'joe', 900); } },
+  { c: 'joe', wait: 1, h: () => `
+    <canvas class="nt" id="snow" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+    <p class="k r">dec 20 2025</p>
+    <h1 class="h r">added snow</h1>
+    <p class="p r">then on feb 18 a commit called</p>
+    <button class="btn r" id="kill">got rid of snow anim :(</button>`,
+    on(el, done) {
+      const stop = snow($('#snow', el), 70);
+      $('#kill', el).onclick = e => { stop(); e.target.textContent = ':('; e.target.disabled = true; done(); };
+    } },
+  { c: 'joe', d: 6500, h: () => `
+    <p class="k r">feb 18 2026, 4:15pm</p>
+    <p class="p r">the tab title got changed to</p>
+    <div class="term r" style="font-size:18px;color:#fff"><span class="t">&lt;title&gt;</span>landon is the best<span class="t">&lt;/title&gt;</span></div>
+    <p class="p r">it was not up for debate</p>
+    <p class="s r">2 minutes later: "added cool favicon icon :)"</p>
+    <div class="r">${old(ERAS[2][0])}</div>` },
+  { c: 'joe', d: 8000, h: () => `
+    <p class="k r">feb 25 2026</p>
+    <h1 class="h r">eaglercraft goes in</h1>
+    <p class="p r"><b class="g">7 commits in 34 minutes</b> trying to get one iframe to fill the screen</p>
+    <ul class="list r">
+      <li><span class="t">4:40</span>game.html page added joejoe</li>
+      <li><span class="t">4:42</span>change iframe width and height to percentage and auto</li>
+      <li><span class="t">4:43</span>update iframe height to 100%</li>
+      <li><span class="t">4:54</span>eaglercraft added. TEST</li>
+      <li><span class="t">5:00</span>update iframe source url</li>
+      <li><span class="t">5:02</span>update iframe source to bettereagler builds</li>
+      <li><span class="t">5:14</span>add iframe with focus script</li>
+    </ul>` },
+  { c: 'joe', d: 6000, h: () => `
+    <p class="k r">mar 4 2026</p>
+    <h1 class="h r">landon.cool gets its domain</h1>
+    <ul class="list r"><li><span class="t">4:52</span>create CNAME</li><li><span class="t">4:57</span>delete CNAME</li><li><span class="t">4:59</span>create CNAME</li></ul>
+    <p class="p r">7 minutes of dns panic. classic</p>` },
+  { c: 'joe', d: 7000, h: () => `
+    <p class="k r">mar 18 and mar 31</p>
+    <h1 class="h r">pacman, then commandforge</h1>
+    <p class="p r">a minecraft command builder that used an ai api key, then a cloudflare worker to hide the key, then neither</p>
+    <p class="p r">all in one afternoon, 5:40 to 7:19pm</p>
+    <div class="r">${old(ERAS[6][0], 'see commandforge')}</div>` },
+  { c: 'joe', d: 6500, h: () => `
+    <p class="k r">joe era fact</p>
+    <p class="huge r">25<span style="font-size:.4em">/37</span></p>
+    <p class="p r">commits happened on a <b class="g">wednesday between 4 and 6pm</b></p>
+    <p class="p r">like clockwork. every week</p>` },
+
+  // ----- the void -----
+  { c: 'void', d: 5000, h: () => `
+    <p class="k r">chapter 2</p>
+    <h1 class="hh r">the void</h1>
+    <p class="p r">apr 1 to oct 2</p>` },
+  { c: 'void', wait: 1, h: () => `
+    <p class="huge r" data-count="185">0</p>
+    <p class="h r">days. zero commits</p>
+    <p class="p r">the site just sat there saying "landon is the best" to nobody for half a year</p>
+    <p class="p r">what were you even doing. go on, <span class="ac">tap the ground to touch some grass</span></p>
+    <canvas class="nt" id="grass" height="120" style="border-bottom:3px solid #5a3a1e;cursor:pointer"></canvas>
+    <p class="s r" id="gc">grass touched: 0</p>`,
+    on(el, done) { grass($('#grass', el), $('#gc', el), done); } },
+
+  // ----- october -----
+  { c: 'oct', d: 5500, h: () => `
+    <p class="k r">chapter 3</p>
+    <h1 class="hh r">october</h1>
+    <p class="huge r" data-count="63">0</p>
+    <p class="p r">commits. more than the whole rest of the year combined</p>` },
+  { c: 'oct', d: 9000, h: () => `
+    <p class="k r">oct 3, 12:55am</p>
+    <h1 class="h r">you came back</h1>
+    <p class="p r">first commit: "prepare for new 404.html file". by 11am: "more random crap"</p>
+    <p class="p r"><b class="ac">33 pages</b> landed that day</p>
+    <div class="tags">${OCT3.map((p, i) => `<a class="pop" style="--i:${i}" href="/${p}/" target="_blank" rel="noopener">${p}</a>`).join('')}</div>` },
+  { c: 'oct', d: 6500, h: () => `
+    <p class="k r">oct 7</p>
+    <h1 class="h r">plain gets a download page</h1>
+    <p class="p r">your own programming language where you write code in plain english words</p>
+    <p class="p r">by 7:53pm plain was <b class="ac">written in plain</b></p>
+    <div class="r"><a class="old" href="/plain.htm" target="_blank" rel="noopener">landon.cool/plain.htm</a></div>` },
+  { c: 'oct', d: 6500, h: () => `
+    <p class="k r">oct 8</p>
+    <h1 class="h r">the computer homepage</h1>
+    <p class="p r">wallpaper, balloons, a my computer icon, a title screen like troll client. 10 commits before 7:40am</p>
+    <div class="r">${old(ERAS[9][0], 'boot up the computer')}</div>` },
+  { c: 'oct', d: 12000, h: () => `
+    <p class="k r">oct 10</p>
+    <h1 class="h r">the big one. <span class="ac">21 commits</span> in one day</h1>
+    <ul class="list" style="font-size:12px">${[
+      ['12:01a', 'draw together and cow fm radio'], ['12:09a', 'minecraft seed map'], ['1:13p', 'flappy bird ported from pygame'],
+      ['2:55p', 'mirrors page'], ['3:25p', 'webring'], ['5:15p', 'flappy leaderboard, live cursors, cowdle'],
+      ['6:46p', 'cow chat and cowspace phase 1'], ['7:14p', 'cowspace phase 2: friends, top 8, walls'], ['7:23p', 'cowspace phase 3: badges'],
+    ].map((x, i) => `<li class="r" style="--i:${i + 2}"><span class="t">${x[0]}</span>${x[1]}</li>`).join('')}</ul>` },
+  { c: 'oct', d: 8000, h: () => `
+    <p class="k r">oct 11</p>
+    <p class="p r">8am: cowspace phase 4, npcs, poll and shoutbox, cow/place, cow world</p>
+    <p class="p r">then at <b class="ac">11:26pm</b>, in one commit:</p>
+    <div class="tags">${['moo coins', 'shop', 'trading cards', 'games', 'forum', 'typing race', 'buttons', 'status'].map((x, i) => `<span class="pop" style="--i:${i * 3}">${x}</span>`).join('')}</div>
+    <p class="p r">one commit. eight features</p>` },
+  { c: 'oct', d: 7000, h: () => `
+    <p class="k r">so in about 48 hours</p>
+    <h1 class="h r">you built a whole social network for cows</h1>
+    <p class="huge r" id="mem">${LIVE.members ? 0 : '100+'}</p>
+    <p class="p r">cowspace accounts right now. the npcs count, they have feelings</p>`,
+    on(el) { if (LIVE.members) count($('#mem', el), LIVE.members, 1400); } },
+  { c: 'oct', d: 8000, h: () => `
+    <p class="k r">oct 16 to 24</p>
+    <h1 class="h r">the minecraft tools arc</h1>
+    <div class="term r" style="font-size:12px"><span class="t"># 1.20</span><br>/give @p diamond_sword{Enchantments:[{id:sharpness,lvl:5}]}<br><span class="t"># 1.21.11, after command porter</span><br><span class="g">/give @p diamond_sword[enchantments={sharpness:5}]</span></div>
+    <p class="p r"><b class="ac">command porter</b> (1,675 lines), <b class="ac">gradient forge</b>, and an <b class="ac">nbt converter</b> that flips java structures to bedrock</p>` },
+  { c: 'oct', d: 5500, h: () => `
+    <p class="k r">oct 31</p>
+    <h1 class="h r">halloween mode on the homepage</h1>
+    <p class="p r">and then</p>
+    <div class="r">${old(ERAS[11][0], 'see halloween mode')}</div>` },
+
+  // ----- november -----
+  { c: 'nov', d: 6500, h: () => `
+    <p class="k r">november</p>
+    <p class="huge r">0</p>
+    <p class="h r">commits</p>
+    <p class="p r">yeah the elevator music is back. you left again</p>
+    <p class="s r">34 days between halloween mode and the next commit</p>` },
+
+  // ----- december -----
+  { c: 'dec', d: 5500, h: () => `
+    <p class="k r">chapter 4</p>
+    <h1 class="hh r">the glow-up</h1>
+    <p class="huge r" data-count="35">0</p>
+    <p class="p r">commits in 6 days</p>` },
+  { c: 'dec', d: 9000, h: () => `
+    <p class="k r">dec 5</p>
+    <h1 class="h r">the arcade. 28 games</h1>
+    <p class="p r">doom runs in a tab on your site now. tap one</p>
+    <div class="thumbs">${GAMES.slice().sort(() => Math.random() - .5).slice(0, 12).map((g, i) => `<a class="pop" style="--i:${i};background-image:url(/arcade/thumbs/${g}.jpg)" href="/arcade/${g}/" target="_blank" rel="noopener" title="${g}"></a>`).join('')}</div>` },
+  { c: 'dec', wait: 1, h: () => `
+    <p class="k r">dec 5 too</p>
+    <h1 class="h r">/versions: every past site still works</h1>
+    <p class="p r">drag through the year</p>
+    <input class="r" type="range" id="tm" min="0" max="${ERAS.length - 1}" value="0">
+    <p class="r" style="margin:0"><b class="ac" id="tmd"></b> <span class="s" id="tml"></span></p>
+    <div class="frame r" id="tmf"><div class="ph">pick a point in time then hit preview</div></div>
+    <div class="r" style="display:flex;gap:8px"><button class="btn" id="tmp">preview</button><a class="old" id="tmo" target="_blank" rel="noopener" style="align-self:center">open it</a></div>`,
+    on(el, done) {
+      const r = $('#tm', el), f = $('#tmf', el);
+      const show = () => { const e = ERAS[r.value]; $('#tmd', el).textContent = e[1]; $('#tml', el).textContent = e[2]; $('#tmo', el).href = `/v/${e[0]}/`; };
+      r.oninput = () => { show(); done(); };
+      show();
+      $('#tmp', el).onclick = () => {
+        const e = ERAS[r.value];
+        f.innerHTML = `<div class="ph">loading ${esc(e[1])}...</div><iframe loading="lazy" src="/v/${e[0]}/" title="landon.cool on ${esc(e[1])}"></iframe>`;
+        const fr = $('iframe', f); fr.style.transform = `scale(${f.clientWidth / 1280})`;
+        done();
+      };
+    } },
+  { c: 'dec', d: 7500, h: () => `
+    <p class="k r">dec 7, 6:08pm</p>
+    <h1 class="h r">tried the slonk.ing colors</h1>
+    <div class="swatch r" id="sw"><i style="background:#1e1e2e"></i><i style="background:#f5c2e7"></i><i style="background:#89b4fa"></i><i style="background:#cba6f7"></i></div>
+    <p class="p r">6:11pm: "back to the original dark and gold colors"</p>
+    <p class="h r ac">3 minutes</p>`,
+    on(el) { setTimeout(() => { const s = $('#sw', el); if (s) { s.classList.add('shake'); s.innerHTML = '<i style="background:#141211"></i><i style="background:#2a2622"></i><i style="background:#f5c542"></i><i style="background:#ffd97a"></i>'; } }, 3600); } },
+  { c: 'dec', d: 7500, h: () => `
+    <canvas class="nt" id="snow2" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+    <p class="k r">dec 8</p>
+    <h1 class="h r">the snow came back</h1>
+    <p class="huge r" data-count="293">0</p>
+    <p class="p r">days after "got rid of snow anim :("</p>`,
+    on(el) { snow($('#snow2', el), 110); } },
+  { c: 'dec', d: 9000, h: () => `
+    <p class="k r">dec 9</p>
+    <h1 class="h r"><span class="ac">19 commits.</span> the site learned to</h1>
+    <div class="tags">${['work offline', 'live on netlify', 'and vercel', 'and cloudflare pages', 'and render', 'ctrl+k search', 'keyboard shortcuts', '/random', 'gameboy theme', 'cga theme', 'moo stampede', 'reading bar', 'track analytics', 'show a cookie banner', 'install as an app', 'bring back the ascii tree'].map((x, i) => `<span class="pop" style="--i:${i * 2}">${x}</span>`).join('')}</div>` },
+  { c: 'dec', d: 6000, h: () => `
+    <p class="k r">dec 10</p>
+    <h1 class="h r">a 468x60 banner</h1>
+    <img class="r" src="/assets/buttons/landoncool-468x60.gif" alt="landon.cool 468x60 banner" style="width:100%;image-rendering:pixelated;border:1px solid #fff3">
+    <p class="p r">very 2003. perfect</p>` },
+
+  // ----- numbers -----
+  { c: 'num', d: 4500, h: () => `
+    <p class="k r">the year in</p>
+    <h1 class="hh r">numbers</h1>` },
+  { c: 'num', d: 7000, h: () => `
+    <p class="huge r" data-count="135">0</p>
+    <p class="h r">commits</p>
+    <p class="p r"><b class="ac" data-count="683545">0</b> lines added<br><b class="ac" data-count="3366">0</b> lines deleted</p>
+    <p class="p r">you delete less than 0.5% of what you write. nothing ever leaves</p>` },
+  { c: 'num', d: 8000, h: () => `
+    <p class="k r">commits per month</p>
+    <div class="chart" style="height:180px">${MONTHS.map((m, i) => `<div class="${m[1] ? '' : 'z'}" style="--i:${i};height:${Math.max(1.5, m[1] / 63 * 100)}%">${m[1] ? `<span>${m[1]}</span>` : ''}</div>`).join('')}</div>
+    <div class="axis">${MONTHS.map(m => `<span>${m[0][0]}</span>`).join('')}</div>
+    <p class="p r">two bursts and a lot of nothing. very you</p>` },
+  { c: 'num', d: 8000, h: () => `
+    <p class="k r">your top hour</p>
+    <p class="huge r">4pm</p>
+    <div class="chart" style="height:110px">${HOURS.map((n, i) => `<div class="${n ? '' : 'z'}" style="--i:${i};height:${Math.max(1.5, n / 25 * 100)}%"></div>`).join('')}</div>
+    <div class="axis">${HOURS.map((n, i) => `<span>${i % 6 ? '' : (i % 12 || 12) + (i < 12 ? 'a' : 'p')}</span>`).join('')}</div>
+    <p class="p r">25 commits at 4pm. top day was <b class="ac">wednesday</b> (51). and 10 commits at midnight</p>` },
+  { c: 'num', wait: 1, h: () => `
+    <p class="k r">your top 5 collaborators</p>
+    <div class="rank">${[['mrhecker0', 38], ['nodnal', 32], ['claude', 30], ['landon cooley', 20], ['nodnalnodnal', 15]].map((x, i) => `<div class="r" style="--i:${i + 1}"><b>${i + 1}</b>${x[0]}<small>${x[1]} commits</small></div>`).join('')}</div>
+    <button class="btn r" id="rv">wait a second</button>
+    <p class="h r" id="rvt" style="opacity:0"></p>`,
+    on(el, done) { $('#rv', el).onclick = e => { e.target.remove(); const t = $('#rvt', el); t.textContent = '4 of your top 5 collaborators are you'; t.style.opacity = 1; t.classList.add('shake'); done(); }; } },
+  { c: 'num', d: 8500, h: () => `
+    <p class="k r">your top genre</p>
+    <h1 class="h r">pages that do exactly one dumb thing</h1>
+    <p class="huge r">${DUMB.length}</p>
+    <div class="tags">${DUMB.map((p, i) => `<a class="pop" style="--i:${i}" href="/${p}/" target="_blank" rel="noopener">${p}</a>`).join('')}</div>` },
+  { c: 'num', d: 9000, h: () => `
+    <p class="k r">best commit messages of 2026</p>
+    <div class="rank">${['joe', 'game.html page added joejoe', 'got rid of snow anim :(', 'more random crap', 'move random crap to root', 'cool favicon icon code :D'].map((x, i) => `<div class="r" style="--i:${i + 1};font-size:15px"><b>${i + 1}</b>"${esc(x)}"</div>`).join('')}</div>` },
+  { c: 'num', d: 8000, skip: () => !(LIVE.visits || LIVE.chat || LIVE.members), h: () => `
+    <p class="k r">live, right now</p>
+    <div class="grid2">
+      ${LIVE.visits ? `<div class="stat r"><b data-count="${LIVE.visits}">0</b><span>on the visitor counter</span></div>` : ''}
+      ${LIVE.members ? `<div class="stat r"><b data-count="${LIVE.members}">0</b><span>cowspace accounts</span></div>` : ''}
+      ${LIVE.chat ? `<div class="stat r"><b data-count="${LIVE.chat}">0</b><span>cow chat messages (mostly npc cows talking to each other)</span></div>` : ''}
+      ${LIVE.guest >= 3 ? `<div class="stat r"><b data-count="${LIVE.guest}">0</b><span>guestbook signatures</span></div>` : ''}
+      <div class="stat r"><b>100</b><span>past versions you can still load</span></div>
+      <div class="stat r"><b>28</b><span>arcade games</span></div>
+    </div>` },
+  { c: 'num', d: 8500, skip: () => !(LIVE.pages && LIVE.pages.length >= 3), h: () => {
+      const m = LIVE.pages[0].v;
+      return `<p class="k r">most viewed pages this month</p>
+      <div style="display:flex;flex-direction:column;gap:8px">${LIVE.pages.map((p, i) => `<div class="r" style="--i:${i + 1}"><div class="s">${esc(p.p)}</div><div class="bar" style="--i:${i};width:${Math.max(12, p.v / m * 100)}%">${fmt(p.v)}</div></div>`).join('')}</div>
+      <p class="s r">live from the stats server</p>`;
+    } },
+
+  // ----- boss fight -----
+  { c: 'boss', wait: 1, h: () => `
+    <p class="k r">boss fight</p>
+    <h1 class="h r">how well do you know landon.cool</h1>
+    <p class="s r" id="qn"></p>
+    <p class="big-q r" id="qq"></p>
+    <div class="opts r" id="qo"></div>
+    <p class="p" id="qr"></p>`,
+    on(el, done) {
+      let n = 0, score = 0;
+      const ask = () => {
+        if (n >= QUIZ.length) {
+          const rank = score === QUIZ.length ? 'certified landon.cool expert' : score >= 4 ? 'you clearly hang out here' : score >= 2 ? 'casual visitor' : 'did you even watch the slides';
+          $('#qn', el).textContent = ''; $('#qo', el).innerHTML = '';
+          $('#qq', el).innerHTML = `<span class="huge" style="font-size:80px">${score}/${QUIZ.length}</span>`;
+          $('#qr', el).innerHTML = `<b class="ac">${rank}</b>`;
+          try { localStorage.setItem('lcWrapQuiz', score); } catch (e) {}
+          done(); return;
+        }
+        const [q, opts, right] = QUIZ[n];
+        $('#qn', el).textContent = `question ${n + 1} of ${QUIZ.length}`;
+        $('#qq', el).textContent = q;
+        $('#qr', el).textContent = '';
+        const o = $('#qo', el);
+        o.innerHTML = opts.map((x, i) => `<button data-i="${i}">${esc(x)}</button>`).join('');
+        o.querySelectorAll('button').forEach(b => b.onclick = () => {
+          const i = +b.dataset.i;
+          o.querySelectorAll('button').forEach(x => { x.disabled = true; if (+x.dataset.i === right) x.classList.add('yes'); });
+          if (i === right) score++; else { b.classList.add('no'); o.classList.add('shake'); setTimeout(() => o.classList.remove('shake'), 500); }
+          n++; setTimeout(ask, 1100);
+        });
+      };
+      ask();
+    } },
+
+  // ----- your wrapped -----
+  { c: 'you', d: 5500, h: () => `
+    <p class="k r">that was landons year</p>
+    <h1 class="hh r">now yours</h1>
+    <p class="p r">everything below comes from this browser. it never left your computer</p>` },
+  { c: 'you', d: 9000, h: () => {
+      const m = me();
+      const S = [
+        [m.pages, 'pages you opened'], [m.days, 'days you showed up'], [m.bonks, 'bonks'], [m.cows, 'cows clicked'],
+        [m.voided, 'things fed to the void'], [m.doors, 'doors opened'], [m.piano, 'piano notes'], [m.flips, 'coins flipped'],
+        [m.flappy, 'best flappy score'], [m.ach, 'achievements'], [m.corners, 'screensaver corners'], [m.fcoins, 'flappy coins'],
+      ].filter(x => x[0] > 0).slice(0, 8);
+      if (!S.length) return `<p class="k r">your numbers</p><h1 class="h r">you havent done much here yet</h1>
+        <p class="p r">this browser has no landon.cool history. go make some</p>
+        <div class="tags r"><a href="/bonk/" target="_blank">bonk</a><a href="/void/" target="_blank">void</a><a href="/clicker/" target="_blank">clicker</a><a href="/flappy/" target="_blank">flappy</a><a href="/doors/" target="_blank">doors</a><a href="/piano/" target="_blank">piano</a></div>
+        <p class="s r">then come back and this slide fills up</p>`;
+      return `<p class="k r">your numbers${m.name ? ', ' + esc(m.name) : ''}</p><div class="grid2">${S.map((x, i) => `<div class="stat r" style="--i:${i + 1}"><b data-count="${x[0]}">0</b><span>${x[1]}</span></div>`).join('')}</div>
+        ${m.first ? `<p class="s r">first seen ${new Date(m.first).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }).toLowerCase()}</p>` : ''}`;
+    } },
+  { c: 'you', d: 7000, skip: () => me().top.length < 2, h: () => `
+    <p class="k r">your top pages</p>
+    <div class="rank">${me().top.map(([p, n], i) => `<div class="r" style="--i:${i + 1}"><b>${i + 1}</b><a href="${esc(p)}" target="_blank" rel="noopener">${esc(p)}</a><small>${n} visits</small></div>`).join('')}</div>` },
+  { c: 'you', d: 8000, h: () => {
+      const p = personality(me());
+      return `<p class="k r">your cow personality</p>
+      <div class="r"><img class="cow bob" src="/assets/cow.png" alt=""></div>
+      <h1 class="hh r ac">${p[1]}</h1>
+      <p class="p r">${esc(p[2])}</p>`;
+    } },
+  { c: 'you', wait: 1, h: () => `
+    <p class="k r">share it</p>
+    <canvas id="share" width="1080" height="1350" style="width:100%;border:1px solid #fff3"></canvas>
+    <div class="r" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="dl">save image</button><button class="btn ghost" id="cp">copy text</button></div>`,
+    on(el, done) {
+      const c = $('#share', el); drawShare(c); done();
+      $('#dl', el).onclick = () => c.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'landon-cool-wrapped-2026.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); });
+      $('#cp', el).onclick = e => {
+        const m = me(), p = personality(m), q = LS('lcWrapQuiz');
+        const t = `my landon.cool wrapped 2026: ${p[1]}${q != null ? `, ${q}/${QUIZ.length} on the boss fight` : ''}, ${m.pages} pages opened. https://landon.cool/wrapped/`;
+        (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => e.target.textContent = 'copied').catch(() => e.target.textContent = 'cant copy here');
+      };
+    } },
+
+  // ----- outro -----
+  { c: 'end', d: 7000, h: () => `
+    <p class="k r">so thats 2026</p>
+    <h1 class="h r">from <span class="g">joe</span> to 100 pages, a social network, an arcade, a programming language and a minecraft command porter</h1>
+    <p class="p r">built mostly at 4pm on wednesdays and at midnight in october</p>` },
+  { c: 'end', wait: 1, h: () => `
+    <div class="r"><img class="cow bob" src="/assets/cow.png" alt="landon's cow"></div>
+    <h1 class="hh r">see you<br>in <span class="g">2027</span></h1>
+    <div class="r" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="again">watch again</button><a class="btn ghost" href="/">back to the site</a></div>
+    <div class="credits r">
+      <b>music</b> by kevin macleod (incompetech.com), licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">creative commons by 4.0</a>:
+      ${Object.values(TRACKS).map(t => `"${t}"`).join(', ')}. trimmed for length<br>
+      <b>made by</b> landon, with the git log as the script
+    </div>`,
+    on(el, done) { done(); $('#again', el).onclick = () => go(1); } },
+];
+
+// ---------- the player ----------
+const card = $('#card'), stage = $('#stage');
+stage.addEventListener('scroll', () => { stage.scrollTop = 0; stage.scrollLeft = 0; });
+let i = 0, elapsed = 0, last = 0, paused = false, ready = true, started = false, rid = 0;
+const DEF = 6000;
+
+function chapterSlides(c) { return SL.map((s, n) => [s, n]).filter(([s]) => s.c === c); }
+function bars() {
+  const s = SL[i], list = chapterSlides(s.c);
+  $('#bars').innerHTML = list.map(([, n]) => `<b><i style="width:${n < i ? 100 : 0}%"${n === i ? ' id="cur"' : ''}></i></b>`).join('');
+  $('#chap').textContent = CH[s.c].n;
+}
+function render() {
+  const s = SL[i];
+  rid++;
+  document.documentElement.style.setProperty('--a', CH[s.c].a);
+  card.className = '';
+  card.innerHTML = s.h();
+  if (card.scrollHeight > card.clientHeight + 4) card.className = 'top';
+  card.querySelectorAll('.r').forEach((e, n) => { if (!e.style.getPropertyValue('--i')) e.style.setProperty('--i', n); });
+  card.querySelectorAll('[data-count]').forEach(e => setTimeout(() => count(e, +e.dataset.count, 1300), 500));
+  ready = !(s.wait || s.gate);
+  elapsed = 0;
+  bars();
+  const my = rid;
+  if (s.on) s.on(card, () => { if (my === rid) { ready = true; hint(); } });
+  hint();
+  if (started) music(CH[s.c].m);
+  // load the next chapters song early so it doesnt start late
+  const nx = SL.slice(i + 1).find(x => CH[x.c].m !== CH[s.c].m);
+  if (nx && started) track(CH[nx.c].m);
+  if (/numbers/.test(CH[s.c].m) || s.c === 'boss') loadPages();
+}
+function hint() {
+  const s = SL[i], h = $('#hint');
+  if (s.gate || i === SL.length - 1) { h.className = ''; return; }
+  h.textContent = ready ? (s.wait ? 'tap to keep going' : '') : 'do the thing';
+  h.className = h.textContent && (s.wait ? 'on' : '') ? 'on' : '';
+}
+function go(n) {
+  if (n < 0 || n >= SL.length) return;
+  const dir = n >= i ? 1 : -1;
+  while (n > 0 && n < SL.length - 1 && SL[n].skip && SL[n].skip()) n += dir;
+  i = n; render();
+}
+function next() { if (SL[i].gate && !started) return; if (i < SL.length - 1) go(i + 1); }
+function prev() { if (i > 1) go(i - 1); }
+
+function tick(t) {
+  const dt = last ? t - last : 0; last = t;
+  const s = SL[i], cur = $('#cur');
+  if (started && !paused && ready && !s.wait && !s.gate && i < SL.length - 1) {
+    elapsed += dt;
+    const d = s.d || DEF;
+    if (cur) cur.style.width = Math.min(100, elapsed / d * 100) + '%';
+    if (elapsed >= d) next();
+  } else if (cur && (s.wait || s.gate)) cur.style.width = ready ? '100%' : '30%';
+  requestAnimationFrame(tick);
+}
+
+// tap left / right, hold to pause
+let downAt = null, downX = 0, holdT;
+stage.addEventListener('pointerdown', e => {
+  if (e.button > 0 || e.target.closest('button, a, input, label, canvas.nt, iframe, .frame')) return;
+  downAt = performance.now(); downX = e.clientX;
+  holdT = setTimeout(() => { paused = true; stage.classList.add('held'); }, 260);
+});
+addEventListener('pointerup', e => {
+  if (downAt == null) return;
+  clearTimeout(holdT);
+  const held = performance.now() - downAt; downAt = null;
+  if (held >= 260) { if (!manualPause) { paused = false; } stage.classList.remove('held'); return; }
+  const r = stage.getBoundingClientRect();
+  if (downX - r.left < r.width * .3) prev(); else next();
+});
+addEventListener('pointercancel', () => { clearTimeout(holdT); downAt = null; if (!manualPause) paused = false; stage.classList.remove('held'); });
+let manualPause = false;
+function togglePause() { manualPause = paused = !paused; $('#pauseBtn').textContent = paused ? 'play' : 'pause'; stage.classList.toggle('held', paused); if (ctx) paused ? ctx.suspend() : ctx.resume(); }
+$('#pauseBtn').onclick = togglePause;
+$('#muteBtn').onclick = toggleMute;
+addEventListener('keydown', e => {
+  if (e.target.matches('input, textarea')) return;
+  if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft') prev();
+  else if (e.key === 'm') toggleMute();
+  else if (e.key === 'p') togglePause();
+  else if (e.key === 'Enter' && !started) begin(true);
+});
+document.addEventListener('visibilitychange', () => { if (!ctx) return; if (document.hidden) ctx.suspend(); else if (!manualPause) ctx.resume(); });
+
+// ---------- music: one audio element per song, crossfaded through web audio ----------
+let ctx = null, master = null, cur = null, muted = false;
+const A = {};
+function track(k) {
+  if (A[k] || !ctx) return A[k];
+  const el = new Audio('music/' + k + '.mp3');
+  el.loop = true; el.preload = 'auto';
+  const g = ctx.createGain(); g.gain.value = 0;
+  ctx.createMediaElementSource(el).connect(g).connect(master);
+  return A[k] = { el, g };
+}
+function music(k) {
+  if (!ctx || cur === k) return;
+  const now = ctx.currentTime;
+  if (cur && A[cur]) {
+    const o = A[cur], was = cur;
+    o.g.gain.cancelScheduledValues(now); o.g.gain.setValueAtTime(o.g.gain.value, now); o.g.gain.linearRampToValueAtTime(0, now + 1.2);
+    setTimeout(() => { if (cur !== was) o.el.pause(); }, 1300);
+  }
+  const t = track(k);
+  t.el.play().catch(() => {});
+  t.g.gain.cancelScheduledValues(now); t.g.gain.setValueAtTime(t.g.gain.value, now); t.g.gain.linearRampToValueAtTime(1, now + 1.4);
+  cur = k;
+  const n = $('#now');
+  n.style.opacity = 0;
+  setTimeout(() => { n.innerHTML = `now playing <b>${TRACKS[k]}</b> by kevin macleod`; n.style.opacity = 1; }, 400);
+}
+function toggleMute() {
+  muted = !muted;
+  $('#muteBtn').textContent = muted ? 'unmute' : 'mute';
+  if (master) master.gain.setTargetAtTime(muted ? 0 : .85, ctx.currentTime, .05);
+}
+function begin(withMusic) {
+  if (started) return;
+  started = true;
+  try { localStorage.setItem('lcWrapSeen', Date.now()); } catch (e) {}
+  if (withMusic) {
+    try {
+      ctx = new (window.AudioContext || window.webkitAudioContext)();
+      master = ctx.createGain(); master.gain.value = .85; master.connect(ctx.destination);
+    } catch (e) { ctx = null; }
+  } else { muted = true; $('#muteBtn').textContent = 'music off'; $('#muteBtn').disabled = true; $('#now').textContent = ''; }
+  ready = true;
+  next();
+}
+
+// ---------- little effects ----------
+function count(el, to, ms) {
+  const my = rid, t0 = performance.now(), from = 0;
+  const f = t => {
+    if (my !== rid || !el.isConnected) return;
+    const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3);
+    el.textContent = fmt(Math.round(from + (to - from) * e));
+    if (k < 1) requestAnimationFrame(f);
+  };
+  requestAnimationFrame(f);
+}
+function typeOut(el, s, delay) {
+  const my = rid;
+  setTimeout(() => { let n = 0; const iv = setInterval(() => { if (my !== rid || n >= s.length) return clearInterval(iv); el.textContent += s[n++]; }, 260); }, delay);
+}
+function fit(c) { const r = c.getBoundingClientRect(), d = devicePixelRatio || 1; c.width = Math.max(1, r.width * d); c.height = Math.max(1, r.height * d); return d; }
+function snow(c, n) {
+  const my = rid, d = fit(c), x = c.getContext('2d');
+  const F = Array.from({ length: n }, () => ({ x: Math.random() * c.width, y: Math.random() * c.height, r: (Math.random() * 2.2 + .8) * d, s: (Math.random() * .6 + .3) * d, w: Math.random() * 6 }));
+  let on = true, fade = 1;
+  const f = () => {
+    if (my !== rid) return;
+    if (!on) fade -= .03;
+    if (fade <= 0) { x.clearRect(0, 0, c.width, c.height); return; }
+    x.clearRect(0, 0, c.width, c.height);
+    x.fillStyle = `rgba(255,255,255,${.85 * fade})`;
+    for (const p of F) {
+      p.y += p.s; p.w += .02; p.x += Math.sin(p.w) * .4 * d;
+      if (p.y > c.height) { p.y = -5; p.x = Math.random() * c.width; }
+      x.fillRect(Math.round(p.x), Math.round(p.y), Math.ceil(p.r), Math.ceil(p.r));
+    }
+    requestAnimationFrame(f);
+  };
+  f();
+  return () => { on = false; };
+}
+function grass(c, label, done) {
+  const my = rid, d = fit(c), x = c.getContext('2d');
+  const blades = []; let n = 0;
+  const f = () => {
+    if (my !== rid) return;
+    x.clearRect(0, 0, c.width, c.height);
+    const t = performance.now() / 600;
+    for (const b of blades) {
+      b.h = Math.min(b.max, b.h + b.max * .06);
+      const sway = Math.sin(t + b.x / 30) * 3 * d;
+      x.fillStyle = b.c;
+      for (let y = 0; y < b.h; y += 3 * d) x.fillRect(Math.round(b.x + sway * (y / b.max)), c.height - y - 3 * d, 3 * d, 3 * d);
+    }
+    requestAnimationFrame(f);
+  };
+  f();
+  c.addEventListener('pointerdown', e => {
+    const r = c.getBoundingClientRect(), cx = (e.clientX - r.left) * d;
+    for (let k = 0; k < 7; k++) blades.push({ x: cx + (Math.random() - .5) * 40 * d, h: 0, max: (30 + Math.random() * 70) * d, c: ['#43b581', '#2f8f5b', '#5fd39a', '#3a9a5f'][k % 4] });
+    n++; label.textContent = 'grass touched: ' + n + (n >= 5 ? '. ok youre healed' : '');
+    if (n === 3) done();
+  });
+}
+function drawShare(c) {
+  const x = c.getContext('2d'), m = me(), p = personality(m), q = LS('lcWrapQuiz');
+  const F = '"Hack","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace';
+  x.fillStyle = '#141211'; x.fillRect(0, 0, 1080, 1350);
+  const g = x.createRadialGradient(850, 250, 50, 850, 250, 700); g.addColorStop(0, 'rgba(232,93,158,.55)'); g.addColorStop(1, 'rgba(232,93,158,0)');
+  x.fillStyle = g; x.fillRect(0, 0, 1080, 1350);
+  const g2 = x.createRadialGradient(150, 1150, 50, 150, 1150, 650); g2.addColorStop(0, 'rgba(245,197,66,.45)'); g2.addColorStop(1, 'rgba(245,197,66,0)');
+  x.fillStyle = g2; x.fillRect(0, 0, 1080, 1350);
+  x.fillStyle = 'rgba(0,0,0,.18)'; for (let y = 0; y < 1350; y += 6) x.fillRect(0, y, 1080, 2);
+  x.fillStyle = '#f5c542'; x.font = `700 40px ${F}`; x.fillText('landon.cool wrapped 2026', 80, 130);
+  x.fillStyle = '#cfc9bf'; x.font = `32px ${F}`; x.fillText('my cow personality', 80, 260);
+  x.fillStyle = '#e85d9e'; x.font = `800 108px ${F}`;
+  wrapText(x, p[1], 80, 380, 920, 110);
+  const rows = [[m.pages, 'pages opened'], [m.bonks, 'bonks'], [m.cows, 'cows clicked'], [m.voided, 'fed to the void'], [m.flappy, 'best flappy'], [m.ach, 'achievements']].filter(r => r[0] > 0).slice(0, 4);
+  if (q != null) rows.unshift([`${q}/${QUIZ.length}`, 'on the boss fight']);
+  rows.slice(0, 4).forEach((r, k) => {
+    const cx = 80 + (k % 2) * 470, cy = 640 + Math.floor(k / 2) * 230;
+    x.fillStyle = 'rgba(0,0,0,.4)'; x.fillRect(cx, cy, 440, 200);
+    x.strokeStyle = 'rgba(255,255,255,.15)'; x.lineWidth = 2; x.strokeRect(cx, cy, 440, 200);
+    x.fillStyle = '#f5c542'; x.font = `800 80px ${F}`; x.fillText(typeof r[0] === 'number' ? fmt(r[0]) : r[0], cx + 28, cy + 105);
+    x.fillStyle = '#9b958c'; x.font = `30px ${F}`; x.fillText(r[1], cx + 28, cy + 160);
+  });
+  x.fillStyle = '#9b958c'; x.font = `30px ${F}`; x.fillText('landon.cool/wrapped', 80, 1270);
+  const img = new Image(); img.onload = () => { x.imageSmoothingEnabled = false; x.drawImage(img, 860, 1150, 144, 144); }; img.src = '/assets/cow.png';
+}
+function wrapText(x, s, X, Y, W, L) {
+  const w = s.split(' '); let line = '', y = Y;
+  for (const word of w) { const t = line ? line + ' ' + word : word; if (x.measureText(t).width > W && line) { x.fillText(line, X, y); line = word; y += L; } else line = t; }
+  x.fillText(line, X, y);
+}
+
+loadLive();
+render();
+requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

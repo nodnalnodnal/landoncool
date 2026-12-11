@@ -9,7 +9,7 @@ const CACHE = 'lc-offline-1';
 const META = 'lc-offline-meta';
 const CHECK_EVERY = 6 * 3600e3; // look for site updates at most every 6 hours
 const MAX = 2e6; // dont precache single files bigger than 2mb
-const SKIP = [/^v\//, /^\.github\//, /^arcade\/[^/]+\//, /^pygame/, /^404-old\.html$/, /^README\.md$/, /^CNAME$/, /^JOE\.gif$/, /\.(flac|unityweb|po|coffee|md)$/i];
+const SKIP = [/^v\//, /^\.github\//, /^arcade\/[^/]+\//, /^pygame/, /^wrapped\/music\//,/^404-old\.html$/, /^README\.md$/, /^CNAME$/, /^JOE\.gif$/, /\.(flac|unityweb|po|coffee|md)$/i];
 const TIMEOUT = 3500;
 
 self.addEventListener('install', e => {

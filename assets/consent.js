@@ -7,6 +7,16 @@
   const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
   const set = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
 
+  // which pages you opened and on how many days, for your part of /wrapped.
+  // stays in your browser, nothing gets sent anywhere
+  try {
+    const w = JSON.parse(get('lcWrap') || '{}'), p = location.pathname.replace(/index\.html$/, ''), d = new Date().toISOString().slice(0, 10);
+    w.first = w.first || Date.now(); w.p = w.p || {}; w.d = w.d || [];
+    if (Object.keys(w.p).length < 400 || w.p[p]) w.p[p] = (w.p[p] || 0) + 1;
+    if (!w.d.includes(d)) w.d = w.d.concat(d).slice(-400);
+    set('lcWrap', JSON.stringify(w));
+  } catch (e) {}
+
   const CSS = `
 #lcCookie,#lcInstall{position:fixed;left:14px;bottom:14px;z-index:2147483000;width:min(360px,calc(100vw - 28px));background:#141211;color:#fff;border:2px solid #f5c542;
   font:13px/1.5 "Hack","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.5);margin:0;text-align:left}
