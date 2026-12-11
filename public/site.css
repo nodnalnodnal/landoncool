@@ -1,0 +1,73 @@
+@font-face { font-family: silk; src: url(/silk.woff2) format('woff2'); font-display: swap; }
+* { box-sizing: border-box; }
+html { background: #1c140d; }
+body { margin: 0; color: #ddd; font: 14px/1.55 ui-monospace, Consolas, Menlo, monospace; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.dim { color: #888; }
+
+/* the dead server page */
+#dead {
+  min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px;
+  background:
+    linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .55)),
+    repeating-linear-gradient(90deg, #6b4a2f 0 8px, #5d3f27 8px 16px, #74512f 16px 20px, #5a3c25 20px 32px),
+    #5d3f27;
+}
+#dead .panel { background: rgba(0, 0, 0, .7); border: 2px solid #000; box-shadow: inset 0 0 0 2px #3a3a3a; padding: 28px; max-width: 460px; width: 100%; text-align: center; }
+#dead img { image-rendering: pixelated; cursor: default; user-select: none; -webkit-user-drag: none; }
+#dead h1 { font: 34px silk, monospace; color: #fff; margin: 10px 0 4px; text-shadow: 3px 3px 0 #3f3f3f; }
+#dead .big { color: #ff5555; font: 14px silk, monospace; margin: 0 0 16px; }
+#dead p { color: #bbb; }
+#dead table { margin: 18px auto; border-collapse: collapse; font-size: 13px; }
+#dead td { padding: 3px 14px; border-bottom: 1px solid #333; text-align: left; color: #aaa; }
+#dead td:first-child { color: #777; }
+#dead .off { color: #ff5555; }
+#dead .small { font-size: 11px; color: #666; margin-top: 20px; }
+
+/* the launcher */
+#app { background: #111; min-height: 100vh; }
+header { position: sticky; top: 0; z-index: 2; background: #111; border-bottom: 1px solid #262626; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 10px 16px; }
+.brand { font: 16px silk, monospace; color: #fff; }
+#q { flex: 1; min-width: 200px; font: inherit; background: #0a0a0a; color: #fff; border: 1px solid #333; padding: 7px 10px; outline: none; }
+#q:focus { border-color: #3ddc97; }
+.mode { display: flex; }
+.mode button, .btn { font: inherit; font-size: 12px; background: #1b1b1b; color: #999; border: 1px solid #333; padding: 6px 10px; cursor: pointer; }
+.mode button + button { border-left: 0; }
+.mode button.on, .btn.on { color: #111; background: #3ddc97; border-color: #3ddc97; }
+.via { padding: 6px 16px; font-size: 12px; color: #888; border-bottom: 1px solid #1d1d1d; }
+.via b { color: #ddd; font-weight: 400; }
+.via .ok { color: #3ddc97; }
+.via .bad { color: #ff5555; }
+main { max-width: 1100px; margin: 0 auto; padding: 8px 16px 30px; }
+h2 { font: 14px silk, monospace; color: #fff; margin: 22px 0 10px; }
+.cats { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.games { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.game { display: block; text-decoration: none; background: #181818; border: 1px solid #262626; }
+.game:hover { border-color: #3ddc97; }
+.game img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: #222; }
+.game span { display: block; padding: 5px 7px; font-size: 12px; color: #ddd; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.list { list-style: none; margin: 0; padding: 0; columns: 2; column-gap: 16px; font-size: 13px; }
+.list li { break-inside: avoid; padding: 2px 0; }
+.list a { text-decoration: none; color: #ccc; }
+.list a:hover { color: #f5c542; }
+#cool a:hover { color: #f5c542; }
+#tools a:hover { color: #3ddc97; }
+#res a.hit { display: flex; gap: 10px; padding: 6px 8px; text-decoration: none; border-bottom: 1px solid #1f1f1f; }
+#res a.hit:hover, #res a.hit.sel { background: #1b1b1b; }
+#res .tag { font-size: 11px; color: #111; padding: 0 5px; align-self: center; }
+#res .tag.bob { background: #3ddc97; }
+#res .tag.cool { background: #f5c542; }
+table.mir { border-collapse: collapse; width: 100%; font-size: 12px; margin-bottom: 14px; }
+table.mir td, table.mir th { padding: 5px 8px; border-bottom: 1px solid #222; text-align: left; }
+table.mir th { color: #777; font-weight: 400; }
+.ok { color: #3ddc97; }
+.bad { color: #ff5555; }
+.wait { color: #777; }
+footer { max-width: 1100px; margin: 0 auto; padding: 14px 16px 30px; font-size: 12px; }
+
+@media (max-width: 700px) {
+  .two { grid-template-columns: 1fr; }
+  .games { grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); }
+}

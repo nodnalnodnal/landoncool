@@ -1,0 +1,14 @@
+# ridgesmp.net. caddy proxies ridgesmp.net to ridgesmp-site:8080
+services:
+  ridgesmp-site:
+    build: .
+    container_name: ridgesmp-site
+    restart: unless-stopped
+    environment:
+      - TZ=America/New_York
+    volumes:
+      - ./data:/data
+    networks: [server_default]
+networks:
+  server_default:
+    external: true

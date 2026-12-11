@@ -1,0 +1,30 @@
+[
+  {
+    "id": "bob",
+    "name": "bob unblocking",
+    "probe": "/assets/bob.png",
+    "mirrors": [
+      { "url": "https://bob.ridgesmp.net", "note": "through this site" },
+      { "url": "https://bobunblocking.online", "note": "main" }
+    ]
+  },
+  {
+    "id": "cool",
+    "name": "landon.cool",
+    "probe": "/assets/buttons/landoncool.gif",
+    "mirrors": [
+      { "url": "https://cool.ridgesmp.net", "note": "through this site" },
+      { "url": "https://landon.cool", "note": "main" },
+      { "url": "https://landoncool.pages.dev", "note": "cloudflare" },
+      { "url": "https://landoncool.netlify.app", "note": "netlify" },
+      { "url": "https://mrcowlord.netlify.app", "note": "netlify" },
+      { "url": "https://moocow-site.netlify.app", "note": "netlify" },
+      { "url": "https://landoncool.vercel.app", "note": "vercel" },
+      { "url": "https://mrcowlord.vercel.app", "note": "vercel" },
+      { "url": "https://moocow-mu.vercel.app", "note": "vercel" },
+      { "url": "https://landoncool.onrender.com", "note": "render" },
+      { "url": "https://mrcowlord.onrender.com", "note": "render" },
+      { "url": "https://moocow.onrender.com", "note": "render" }
+    ]
+  }
+]
