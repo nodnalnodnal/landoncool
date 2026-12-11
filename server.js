@@ -130,12 +130,66 @@ const cloudSize = () => fs.readdirSync(CLOUD).reduce((a, f) => { try { return a 
 const REQS = path.join(DATA, 'requests.json');
 const requests = readJson(REQS, []);
 
+// ---------------- parties ----------------
+// a room code friends share. everyone in it sees what the others are playing
+const parties = new Map(); // code -> { made, members: Map(cid -> {name, game, t, since}) }
+const cleanName = s => String(s || '').replace(/[^a-zA-Z0-9_ -]/g, '').trim().slice(0, 16);
+function partyCode() {
+  const A = 'BCDFGHJKLMNPQRSTVWXZ';
+  for (;;) {
+    const b = crypto.randomBytes(4);
+    const c = Array.from(b, x => A[x % A.length]).join('');
+    if (!parties.has(c)) return c;
+  }
+}
+function partyView(code) {
+  const p = parties.get(code);
+  if (!p) return null;
+  const now = Date.now();
+  for (const [cid, m] of p.members) if (now - m.t > 90e3) p.members.delete(cid);
+  return { code, members: [...p.members.entries()].map(([cid, m]) => ({ id: hashId(cid).slice(0, 8), name: m.name, game: m.game, since: m.since })) };
+}
+setInterval(() => {
+  for (const [code, p] of parties) { partyView(code); if (!p.members.size && Date.now() - p.made > 10 * 60e3) parties.delete(code); }
+}, 60e3);
+
+// ---------------- speedrun times (honor system) ----------------
+const RUNS = path.join(DATA, 'runs.json');
+const runs = readJson(RUNS, {}); // game -> [{name, ms, at, by}]
+
+// ---------------- admin ----------------
+const KEYF = path.join(DATA, 'admin-key.txt');
+if (!fs.existsSync(KEYF)) fs.writeFileSync(KEYF, crypto.randomBytes(16).toString('hex') + '\n', { mode: 0o600 });
+const ADMIN = fs.readFileSync(KEYF, 'utf8').trim();
+const isAdmin = req => {
+  const k = String(req.headers['x-admin-key'] || '');
+  return k.length === ADMIN.length && crypto.timingSafeEqual(Buffer.from(k), Buffer.from(ADMIN));
+};
+// peak online per day for the admin page
+const PEAKS = path.join(DATA, 'peaks.json');
+const peaks = readJson(PEAKS, {});
+setInterval(() => {
+  const n = presence().online, d = today();
+  if (n > (peaks[d] || 0)) { peaks[d] = n; writeJson(PEAKS, peaks); }
+}, 60e3);
+
+// ---------------- ridgle: daily minecraft word ----------------
+const WORDLE = 'block,stone,glass,torch,sword,arrow,blaze,ghast,golem,witch,slime,steve,anvil,chest,armor,boots,crops,flint,grass,lever,magma,ocean,sheep,skull,snowy,spawn,trade,vines,wheat,beach,birch,bread,brick,coral,craft,frost,horse,lapis,llama,melon,mossy,paper,shard,smelt,spore,squid,stick,sugar,swamp,water,plank,rails,boats,cocoa,haste,raids,ender,allay,camel,trial,vault,skulk,biome,cliff,apple,honey,tulip,daisy,ingot,blast,smoke,fence,gates,stair,slabs,walls,doors,plate,spear,totem,roots'
+  .split(',');
+const WORDLE_ALL = new Set(WORDLE.concat('about,above,actor,after,again,agree,alarm,alive,allow,among,angle,angry,apple,award,awful,bacon,badge,baker,basic,beast,begin,being,below,bench,black,blade,blame,blank,blind,bloom,board,bonus,brain,brave,break,brown,build,bunch,burst,cabin,cable,candy,carry,catch,cause,chain,chair,chalk,charm,chase,cheap,check,chief,child,chill,claim,class,clean,clear,climb,clock,close,cloud,coach,coast,count,cover,crash,crazy,cream,crowd,crown,curve,cycle,daily,dance,death,delay,depth,doubt,dough,draft,drain,drama,dream,dress,drink,drive,eagle,early,earth,eight,empty,enemy,enjoy,enter,equal,error,event,every,exact,exist,extra,faith,false,fancy,fault,feast,fence,field,fight,final,first,flame,flash,fleet,float,floor,fluid,focus,force,forge,frame,fresh,front,fruit,funny,ghost,giant,given,glove,grade,grain,grand,grape,graph,great,green,greet,group,guard,guess,guest,guide,happy,heart,heavy,hello,honey,house,human,humor,hurry,ideal,image,index,inner,input,issue,jelly,jewel,joint,judge,juice,knife,knock,label,large,laser,later,laugh,layer,learn,least,leave,level,light,limit,local,logic,loose,lucky,lunch,major,maker,march,match,maybe,metal,might,minor,model,money,month,moral,motor,mount,mouse,mouth,movie,music,never,night,noise,north,novel,nurse,offer,often,order,other,outer,owner,paint,panel,party,peace,pearl,phase,phone,photo,piano,piece,pilot,pitch,place,plain,plane,plant,plate,point,pound,power,press,price,pride,prime,print,prize,proof,proud,queen,quick,quiet,radio,raise,range,rapid,ratio,reach,ready,realm,rider,ridge,right,river,roast,robot,rough,round,route,royal,rural,salad,scale,scare,scene,scope,score,scout,sense,serve,seven,shade,shake,shape,share,sharp,sheet,shelf,shell,shift,shine,shirt,shock,shoot,short,shout,sight,skill,sleep,slice,slide,small,smart,smile,smoke,snake,solid,solve,sound,south,space,spare,speak,speed,spend,spice,spike,split,sport,staff,stage,stair,stake,stand,start,state,steam,steel,steep,still,store,storm,story,strip,study,stuff,style,sunny,super,sweet,swift,table,taste,teach,thank,theme,thick,thing,think,third,three,throw,tiger,tight,timer,title,toast,today,tooth,topic,total,touch,tough,tower,track,trail,train,treat,trend,trial,tribe,trick,truck,truly,trust,truth,twice,uncle,under,union,unity,until,upper,upset,urban,usual,valid,value,video,visit,vital,voice,waste,watch,wheel,where,which,while,white,whole,woman,world,worry,worth,would,wound,write,wrong,yield,young,youth'.split(',')));
+function wordOfDay(d = today()) {
+  const h = crypto.createHash('md5').update('ridgle:' + d).digest().readUInt32BE(0);
+  return WORDLE[h % WORDLE.length];
+}
+const WRES = path.join(DATA, 'ridgle.json');
+const wres = readJson(WRES, {}); // day -> {dist: [1..6, fail], by: {hash: 1}}
+
 // ---------------- live updates (server sent events) ----------------
-const streams = new Set();
+const streams = new Map(); // res -> party code or null
 setInterval(() => {
   if (!streams.size) return;
-  const msg = `data: ${JSON.stringify(presence())}\n\n`;
-  for (const res of streams) res.write(msg);
+  const base = presence();
+  for (const [res, code] of streams) res.write(`data: ${JSON.stringify(code ? { ...base, party: partyView(code) } : base)}\n\n`);
 }, 5000);
 
 // ---------------- http helpers ----------------
@@ -203,8 +257,10 @@ http.createServer(async (req, res) => {
     }
     if (p === '/api/live') {
       res.writeHead(200, { 'content-type': 'text/event-stream', 'cache-control': 'no-cache', connection: 'keep-alive', 'x-accel-buffering': 'no' });
-      res.write(`retry: 5000\ndata: ${JSON.stringify(presence())}\n\n`);
-      streams.add(res);
+      const pc = String(u.searchParams.get('party') || '').toUpperCase();
+      const code = parties.has(pc) ? pc : null;
+      res.write(`retry: 5000\ndata: ${JSON.stringify(code ? { ...presence(), party: partyView(code) } : presence())}\n\n`);
+      streams.set(res, code);
       req.on('close', () => streams.delete(res));
       return;
     }
@@ -224,7 +280,14 @@ http.createServer(async (req, res) => {
         dirty = true;
       }
       live.set(cid, { t: Date.now(), game });
-      return send(res, 200, presence());
+      const pc = String(b.party || '').toUpperCase(), party = parties.get(pc);
+      if (party) {
+        const mem = party.members.get(cid);
+        const name = cleanName(b.name) || (mem && mem.name) || 'someone';
+        party.members.set(cid, { name, game, t: Date.now(), since: mem && mem.game === game ? mem.since : Date.now() });
+        return send(res, 200, { ...presence(), party: partyView(pc) });
+      }
+      return send(res, 200, { ...presence(), party: pc ? null : undefined });
     }
     if ((m = p.match(/^\/api\/play\/([a-z0-9_-]+)$/)) && req.method === 'POST') {
       if (!GAMES.some(x => x.id === m[1]) || limited(req, 'play', 30, 60e3)) return send(res, 429, { error: 'nope' });
@@ -293,6 +356,102 @@ http.createServer(async (req, res) => {
       if (!r.voters.includes(h)) { r.voters.push(h); r.votes++; writeJson(REQS, requests); }
       return send(res, 200, { votes: r.votes });
     }
+
+    // parties
+    if (p === '/api/party' && req.method === 'POST') {
+      const b = await body(req, 2000);
+      const cid = clientId(b.cid), name = cleanName(b.name);
+      if (!cid || name.length < 2) return send(res, 400, { error: 'pick a name first, 2 to 16 letters' });
+      if (limited(req, 'party', 10, 36e5)) return send(res, 429, { error: 'slow down' });
+      const code = partyCode();
+      parties.set(code, { made: Date.now(), members: new Map([[cid, { name, game: null, t: Date.now(), since: Date.now() }]]) });
+      return send(res, 200, partyView(code));
+    }
+    if ((m = p.match(/^\/api\/party\/([A-Za-z]{4})\/join$/)) && req.method === 'POST') {
+      const b = await body(req, 2000);
+      const cid = clientId(b.cid), name = cleanName(b.name), code = m[1].toUpperCase();
+      const party = parties.get(code);
+      if (!cid || name.length < 2) return send(res, 400, { error: 'pick a name first, 2 to 16 letters' });
+      if (!party) return send(res, 404, { error: 'no party with that code' });
+      if (party.members.size >= 20 && !party.members.has(cid)) return send(res, 409, { error: 'that party is full' });
+      party.members.set(cid, { name, game: null, t: Date.now(), since: Date.now() });
+      return send(res, 200, partyView(code));
+    }
+    if ((m = p.match(/^\/api\/party\/([A-Za-z]{4})\/leave$/)) && req.method === 'POST') {
+      const b = await body(req, 2000);
+      const party = parties.get(m[1].toUpperCase());
+      if (party) party.members.delete(clientId(b.cid));
+      return send(res, 200, { ok: true });
+    }
+
+    // speedrun times
+    if ((m = p.match(/^\/api\/runs\/([a-z0-9_-]+)$/))) {
+      if (!GAMES.some(x => x.id === m[1])) return send(res, 404, { error: 'no game' });
+      if (req.method === 'POST') {
+        const b = await body(req, 2000);
+        const cid = clientId(b.cid), name = cleanName(b.name), ms = Math.round(+b.ms);
+        if (!cid || name.length < 2) return send(res, 400, { error: 'pick a name, 2 to 16 letters' });
+        if (!(ms >= 1000 && ms < 864e5)) return send(res, 400, { error: 'that time doesnt look right' });
+        if (limited(req, 'run', 10, 36e5)) return send(res, 429, { error: 'slow down' });
+        const list = (runs[m[1]] = runs[m[1]] || []), by = hashId(cid);
+        const old = list.find(r => r.by === by);
+        if (old) { if (ms < old.ms) Object.assign(old, { name, ms, at: Date.now() }); }
+        else list.push({ name, ms, at: Date.now(), by });
+        list.sort((a, b) => a.ms - b.ms);
+        list.splice(100);
+        writeJson(RUNS, runs);
+      }
+      return send(res, 200, (runs[m[1]] || []).slice(0, 15).map(r => ({ name: r.name, ms: r.ms, at: r.at })));
+    }
+
+    // ridgle
+    if (p === '/api/ridgle' && req.method === 'GET') {
+      const d = today(), r = wres[d] || { dist: [0, 0, 0, 0, 0, 0, 0] };
+      return send(res, 200, { day: d, n: Object.keys(wres).sort().indexOf(d) + 1 || Object.keys(wres).length + 1, dist: r.dist, words: [...WORDLE_ALL] });
+    }
+    if (p === '/api/ridgle/guess' && req.method === 'POST') {
+      // the answer never leaves the server, you only get colors back
+      const b = await body(req, 2000);
+      const guess = String(b.guess || '').toLowerCase();
+      if (limited(req, 'guess', 60, 60e3)) return send(res, 429, { error: 'slow down' });
+      if (!/^[a-z]{5}$/.test(guess) || !WORDLE_ALL.has(guess)) return send(res, 400, { error: 'not in the word list' });
+      const ans = wordOfDay().split(''), out = Array(5).fill('x'), left = {};
+      guess.split('').forEach((c, i) => { if (c === ans[i]) out[i] = 'g'; else left[ans[i]] = (left[ans[i]] || 0) + 1; });
+      guess.split('').forEach((c, i) => { if (out[i] !== 'g' && left[c]) { out[i] = 'y'; left[c]--; } });
+      return send(res, 200, { colors: out.join(''), win: out.every(c => c === 'g') });
+    }
+    if (p === '/api/ridgle/done' && req.method === 'POST') {
+      const b = await body(req, 2000);
+      const cid = clientId(b.cid), tries = +b.tries;
+      const d = today(), r = (wres[d] = wres[d] || { dist: [0, 0, 0, 0, 0, 0, 0], by: {} });
+      if (cid && !r.by[hashId(cid)] && tries >= 1 && tries <= 7) { r.by[hashId(cid)] = 1; r.dist[tries - 1]++; writeJson(WRES, wres); }
+      return send(res, 200, { dist: r.dist, answer: tries === 7 ? wordOfDay() : undefined });
+    }
+
+    // admin
+    if (p.startsWith('/api/admin/')) {
+      if (!isAdmin(req)) return send(res, 401, { error: 'wrong key' });
+      if (p === '/api/admin/stats') {
+        const days = Object.keys(stats.days).sort().slice(-14).map(d => ({ day: d, mins: Math.round(Object.values(stats.days[d]).reduce((a, x) => a + x, 0) / 60), games: Object.keys(stats.days[d]).length, peak: peaks[d] || 0 }));
+        return send(res, 200, { days, total: stats.total, online: presence().online, parties: parties.size, cloud: { saves: fs.readdirSync(CLOUD).length, mb: Math.round(cloudSize() / 1e6) }, requests, runs: Object.fromEntries(Object.entries(runs).map(([k, v]) => [k, v.length])) });
+      }
+      if ((m = p.match(/^\/api\/admin\/requests\/([a-f0-9]{8})$/)) && req.method === 'POST') {
+        const b = await body(req, 2000);
+        const r = requests.find(x => x.id === m[1]);
+        if (!r) return send(res, 404, { error: 'no request' });
+        if ('done' in b) r.done = !!b.done;
+        if ('hidden' in b) r.hidden = !!b.hidden;
+        writeJson(REQS, requests);
+        return send(res, 200, { ok: true });
+      }
+      if ((m = p.match(/^\/api\/admin\/runs\/([a-z0-9_-]+)$/)) && req.method === 'POST') {
+        const b = await body(req, 2000);
+        runs[m[1]] = (runs[m[1]] || []).filter(r => !(r.name === b.name && r.ms === b.ms));
+        writeJson(RUNS, runs);
+        return send(res, 200, { ok: true });
+      }
+      return send(res, 404, { error: 'no' });
+    }
     if (p === '/health') return send(res, 200, 'ok', 'text/plain');
     if (p === '/robots.txt') return send(res, 200, 'User-agent: *\nDisallow: /\n', 'text/plain');
 
@@ -316,10 +475,11 @@ http.createServer(async (req, res) => {
       const f = inside(PUB, p);
       return f ? file(req, res, f, /\.(png|woff2)$/.test(f) ? 'public, max-age=86400' : 'no-cache') : send(res, 403, 'no', 'text/plain');
     }
+    if (p === '/sw.js') { res.setHeader('service-worker-allowed', '/'); return file(req, res, path.join(PUB, 'r', 'sw.js'), 'no-cache'); }
     if (p === '/favicon.ico') return file(req, res, path.join(PUB, 'r', 'icon.png'), 'public, max-age=86400');
 
     // everything else is the app (or the dead server page, until you know the code)
-    const known = p === '/' || /^\/(play\/[a-z0-9_-]+|use\/[a-z]+|stuff|me|cloud|requests|top)\/?$/.test(p);
+    const known = p === '/' || /^\/(play\/[a-z0-9_-]+|use\/[a-z]+|stuff|me|cloud|requests|top|party|ridgle|oracle|admin)\/?$/.test(p);
     return send(res, known ? 200 : 404, fs.readFileSync(path.join(PUB, 'index.html'), 'utf8'), TYPES['.html']);
   } catch (e) {
     console.error(e);

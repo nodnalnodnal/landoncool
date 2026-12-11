@@ -18,12 +18,19 @@ and pulls it every hour), with stuff neither bob nor landon.cool has.
 - [x] panic: ` or esc twice turns it back into the dead minecraft page and kills the game
 - [x] stuff: bob tools open inside ridge, plus links to landon.cool's best pages
 
-## next (~3-4h)
+## round 2
 
-- [ ] party mode: make a room, friends join with a code, see what each other are playing live
-- [ ] weekly challenges (play 3 puzzle games, 30 min of shooters) with badges
-- [ ] speedrun timer overlay and a per game leaderboard
-- [ ] rebuild some landon.cool toys inside ridge (cowdle, cowgotchi, the oracle) so they share your stats
-- [ ] offline pinning with bobs downloader
-- [ ] admin page: mark requests done, hide junk, see daily numbers
-- [ ] cool.ridgesmp.net and bob.ridgesmp.net are still plain mirrors, decide to keep or drop them
+- [x] party: make one, friends join with a 4 letter code, see what everyone is playing live, join them in one click, popups when someone switches games
+- [x] weekly challenges: 3 a week, same for everyone, progress bars, finishing all 3 gets a badge
+- [x] speedrun timer over the game and a fastest times board per game (honor system, best time per person)
+- [x] ridge originals: ridgle (daily minecraft word game, answer never leaves the server, shows how everyone did) and the cow oracle
+- [x] save offline: pins a game into the browser cache with a service worker so it runs with no internet
+- [x] admin at /admin: online now, plays, hours, parties, cloud usage, last 14 days, mark requests added or hide them. key is in /srv/server/ridgesmp-site/data/admin-key.txt
+- [x] 5 more achievements (18 total)
+
+## still to do
+
+- [ ] cool.ridgesmp.net and bob.ridgesmp.net are still plain mirrors, keep or drop
+- [ ] party chat (needs some kind of filter first)
+- [ ] cowgotchi rebuilt inside ridge
+- [ ] ridgle streaks and a monthly leaderboard

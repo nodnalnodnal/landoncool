@@ -19,7 +19,7 @@
   if (!cid) { cid = Array.from(crypto.getRandomValues(new Uint8Array(12)), b => b.toString(36).padStart(2, '0')).join('').slice(0, 20); store.set('cid', cid); }
 
   // ---------------- your stuff, kept in this browser ----------------
-  const me = Object.assign({ games: {}, likes: {}, gotd: [], randoms: 0, ach: {}, panics: 0 }, store.get('me', {}));
+  const me = Object.assign({ games: {}, likes: {}, gotd: [], randoms: 0, ach: {}, panics: 0, badges: {}, offline: {} }, store.get('me', {}));
   const saveMe = () => store.set('me', me);
   const mine = id => (me.games[id] = me.games[id] || { secs: 0, plays: 0, last: 0 });
 
@@ -37,6 +37,11 @@
     ['asked', 'suggestion box', 'request a game', () => !!me.requested],
     ['night', '3am gamer', 'play something between 2 and 5am', () => !!me.night],
     ['panic', 'nothing to see here', 'hit the panic key', () => me.panics >= 1],
+    ['party', 'squad up', 'join a party', () => !!me.partied],
+    ['speed', 'speedrunner', 'submit a time to a leaderboard', () => !!me.ran],
+    ['ridgle', 'wordsmith', 'solve a ridgle', () => !!me.ridgled],
+    ['weekly', 'grinder', 'finish all 3 weekly challenges', () => Object.keys(me.badges || {}).length >= 1],
+    ['offline', 'no wifi no problem', 'save a game for offline', () => Object.keys(me.offline || {}).length >= 1],
   ];
   const total = () => Object.values(me.games).reduce((a, g) => a + g.secs, 0);
   function checkAch() {
@@ -98,22 +103,52 @@
   // ---------------- data ----------------
   let DATA = null, live = { online: 0, playing: {} };
   async function data(force) {
-    if (!DATA || force) DATA = await get('/api/games');
+    if (!DATA || force) {
+      try { DATA = await get('/api/games'); store.set('games_cache', DATA); }
+      catch (e) { DATA = DATA || store.get('games_cache'); if (!DATA) throw e; }
+    }
     return DATA;
   }
   const byId = id => DATA.games.find(g => g.id === id);
   function startLive() {
     if (startLive.on) return;
     startLive.on = true;
-    try {
-      const es = new EventSource('/api/live');
-      es.onmessage = e => { live = JSON.parse(e.data); drawLive(); };
-    } catch (e) {}
+    connectLive();
     beat();
     setInterval(beat, 20e3);
   }
+  let es = null;
+  function connectLive() {
+    try {
+      if (es) es.close();
+      const pt = store.get('party');
+      es = new EventSource('/api/live' + (pt ? '?party=' + pt.code : ''));
+      es.onmessage = e => onLive(JSON.parse(e.data));
+    } catch (e) {}
+  }
+  // party: remember what everyone was playing so we can say when they switch
+  let lastParty = {};
+  function onLive(p) {
+    live = p;
+    const pt = store.get('party');
+    if (pt && p.party === null) { store.set('party', null); toast('that party ended'); connectLive(); }
+    if (pt && p.party) {
+      for (const m of p.party.members) {
+        const was = lastParty[m.id];
+        if (was !== undefined && was !== m.game && m.game && m.name !== pt.name && DATA) {
+          const g = byId(m.game);
+          if (g) toast(`<b>party</b>${esc(m.name)} started ${esc(g.name)}`);
+        }
+        lastParty[m.id] = m.game;
+      }
+      live.partyView = p.party;
+    }
+    drawLive();
+    if (location.pathname === '/party' && open) drawParty();
+  }
   function drawLive() {
-    $('#here').innerHTML = `<span class="pulse"></span>${fmt(live.online)} here now`;
+    const pt = store.get('party');
+    $('#here').innerHTML = (pt ? `<a href="/party" class="btn sky" style="padding:2px 8px">party ${esc(pt.code)}${live.partyView ? ' · ' + live.partyView.members.length : ''}</a>` : '') + `<span class="pulse"></span>${fmt(live.online)} here now`;
     for (const el of document.querySelectorAll('[data-live]')) {
       const n = live.playing[el.dataset.live] || 0;
       el.hidden = !n;
@@ -134,15 +169,78 @@
       g.last = now;
       const h = new Date().getHours();
       if (h >= 2 && h < 5) me.night = 1;
+      const w = week(), gm = DATA && byId(playing), add = Math.min((now - lastBeat) / 1000, 30);
+      w.secs += add;
+      if (gm) w.catSecs[gm.cat] = (w.catSecs[gm.cat] || 0) + add;
+      checkWeek();
       saveMe();
       checkAch();
       const el = $('#ptime');
       if (el) el.textContent = 'you: ' + dur(g.secs) + ' on this';
     }
     lastBeat = now;
-    post('/api/hb', { cid, game: document.hidden ? null : playing }).then(p => { live = p; drawLive(); }).catch(() => {});
+    const pt = store.get('party');
+    post('/api/hb', { cid, game: document.hidden ? null : playing, party: pt && pt.code, name: pt && pt.name }).then(onLive).catch(() => {});
   }
   document.addEventListener('visibilitychange', () => { if (!document.hidden) lastBeat = Date.now(); });
+
+
+  // ---------------- weekly challenges ----------------
+  // same 3 for everyone, they change every monday
+  function weekKey(d = new Date()) {
+    const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    const day = t.getUTCDay() || 7;
+    t.setUTCDate(t.getUTCDate() + 4 - day);
+    const y = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    return t.getUTCFullYear() + '-w' + Math.ceil(((t - y) / 864e5 + 1) / 7);
+  }
+  function week() {
+    const k = weekKey();
+    if (!me.week || me.week.key !== k) me.week = { key: k, catGames: {}, catSecs: {}, fresh: {}, gotd: [], likes: {}, secs: 0 };
+    return me.week;
+  }
+  function challenges() {
+    if (!DATA) return [];
+    const k = weekKey();
+    let h = 0;
+    for (const c of k) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const rnd = () => ((h = (h * 1103515245 + 12345) >>> 0) / 4294967296);
+    const counts = {};
+    for (const g of DATA.games) counts[g.cat] = (counts[g.cat] || 0) + 1;
+    const cats = Object.keys(counts).filter(c => counts[c] >= 4).sort();
+    const c1 = cats[Math.floor(rnd() * cats.length)], c2 = cats[Math.floor(rnd() * cats.length)];
+    const w = week();
+    const all = [
+      { id: 'cg', text: `play 3 different ${c1} games`, need: 3, have: Object.keys(w.catGames[c1] || {}).length },
+      { id: 'cm', text: `spend 20 minutes on ${c2} games`, need: 20, have: Math.floor((w.catSecs[c2] || 0) / 60) },
+      { id: 'nw', text: 'try 4 games you never played', need: 4, have: Object.keys(w.fresh).length },
+      { id: 'gd', text: 'play the game of the day on 2 days', need: 2, have: w.gotd.length },
+      { id: 'lk', text: 'like 3 games', need: 3, have: Object.keys(w.likes).length },
+      { id: 'tm', text: 'play for an hour total', need: 60, have: Math.floor(w.secs / 60) },
+    ];
+    const out = [];
+    while (out.length < 3) { const c = all[Math.floor(rnd() * all.length)]; if (!out.includes(c)) out.push(c); }
+    return out;
+  }
+  function checkWeek() {
+    const list = challenges();
+    if (!list.length) return;
+    const k = weekKey();
+    if (!me.badges[k] && list.every(c => c.have >= c.need)) {
+      me.badges[k] = Date.now();
+      saveMe();
+      toast('<b>weekly</b>you finished all 3 challenges this week');
+      checkAch();
+    }
+  }
+  function weeklyBox() {
+    const list = challenges();
+    if (!list.length) return '';
+    const done = me.badges[weekKey()];
+    const left = Math.ceil((7 - ((new Date().getDay() + 6) % 7)));
+    return `<div class="box weekly"><div class="row" style="justify-content:space-between"><b class="px">this weeks challenges</b><span class="dim" style="font-size:12px">${done ? 'all done, nice' : left + ' days left'}</span></div>
+${list.map(c => `<div class="ch${c.have >= c.need ? ' ok' : ''}"><span>${esc(c.text)}</span><span class="bar"><i style="width:${Math.min(100, (c.have / c.need) * 100)}%"></i></span><span class="dim">${Math.min(c.have, c.need)}/${c.need}</span></div>`).join('')}</div>`;
+  }
 
   // ---------------- pieces ----------------
   function card(g, opts = {}) {
@@ -168,6 +266,7 @@ ${gotd ? `<a class="gotd" href="/play/${esc(gotd.id)}?gotd=1"><img src="${thumb(
 <div class="stats"><span><b>${fmt(gotd.plays)}</b> plays</span><span><b>${fmt(gotd.likes)}</b> likes</span><span>${esc(gotd.cat)}</span></div>
 <span><span class="btn hot">play it</span></span></div></a>
 <p class="dim" style="font-size:12px;margin:0 0 6px">new one every day at midnight. play it 3 days for an achievement</p>` : ''}
+${weeklyBox()}
 ${recent.length ? `<h2>keep playing</h2><div class="strip">${recent.map(g => card(g, { meta: `<span>you: ${dur(me.games[g.id].secs)}</span>` })).join('')}</div>` : ''}
 ${trend.length ? `<h2>trending this week <span class="dim">by time people actually spent playing</span></h2><div class="strip">${trend.map((g, i) => card(g, { rank: '#' + (i + 1), meta: `<span>${fmt(g.week)} min this week</span>` })).join('')}</div>` : ''}
 <h2>everything <span class="dim">${d.games.length} games, ${fmt(d.total.hours)} hours played here so far</span></h2>
@@ -213,11 +312,16 @@ ${trend.length ? `<h2>trending this week <span class="dim">by time people actual
     playing = id;
     lastBeat = Date.now();
     const m = mine(id);
+    const w = week();
+    if (!m.plays) w.fresh[id] = 1;
+    (w.catGames[g.cat] = w.catGames[g.cat] || {})[id] = 1;
+    if (d.gotd === id && !w.gotd.includes(today())) w.gotd.push(today());
     m.plays++;
     m.last = Date.now();
     if (new URLSearchParams(location.search).get('gotd') || d.gotd === id) { if (!me.gotd.includes(today()) && d.gotd === id) me.gotd.push(today()); }
     saveMe();
     checkAch();
+    checkWeek();
     post('/api/play/' + id).catch(() => {});
     const liked = !!me.likes[id];
     const related = d.games.filter(x => x.cat === g.cat && x.id !== id).sort((a, b) => b.plays - a.plays).slice(0, 8);
@@ -228,18 +332,26 @@ ${trend.length ? `<h2>trending this week <span class="dim">by time people actual
     <button class="btn" id="fs">fullscreen</button>
     <button class="btn" id="blank">about:blank</button>
     <button class="btn" id="reload">restart</button>
+    <button class="btn" id="tbtn">timer</button>
+    <button class="btn${me.offline[id] ? ' on' : ''}" id="off">${me.offline[id] ? 'saved offline' : 'save offline'}</button>
     <a class="btn" href="/">back</a>
   </div>
 </div>
-<div class="frame"><iframe id="game" src="/g/${encodeURIComponent(id)}/" allow="fullscreen; autoplay; gamepad; pointer-lock" allowfullscreen></iframe></div>
+<div class="frame"><iframe id="game" src="/g/${encodeURIComponent(id)}/" allow="fullscreen; autoplay; gamepad; pointer-lock" allowfullscreen></iframe>
+<div class="timer" id="timer" hidden><div class="tt" id="tt">0:00.00</div><div class="row"><button class="btn hot" id="tgo">start</button><button class="btn" id="treset">reset</button><button class="btn" id="tx">x</button></div><div id="tsub"></div></div></div>
 <div class="pinfo"><span>${esc(g.desc)}</span><span><span id="pnow"></span> · <span id="ptime">you: ${dur(m.secs)} on this</span> · ${pl(g.plays + 1, 'play')} here</span></div>
-${related.length ? `<h2>more ${esc(g.cat)}</h2><div class="strip">${related.map(x => card(x)).join('')}</div>` : ''}`;
+<div class="cols" style="margin-top:6px"><div><h2>fastest times <span class="dim">honor system, use the timer button</span></h2><div id="runs"><p class="dim">loading</p></div></div>
+${related.length ? `<div><h2>more ${esc(g.cat)}</h2><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">${related.slice(0, 6).map(x => card(x)).join('')}</div></div>` : ''}</div>`;
     drawLive();
+    drawRuns(id);
+    setupTimer(id);
+    $('#off').onclick = () => pin(id);
     $('#like').onclick = async () => {
       const on = !me.likes[id];
       try {
         const r = await post('/api/like/' + id, { cid, on });
-        if (on) me.likes[id] = 1; else delete me.likes[id];
+        if (on) { me.likes[id] = 1; week().likes[id] = 1; } else delete me.likes[id];
+        checkWeek();
         saveMe();
         checkAch();
         $('#like').classList.toggle('liked', on);
@@ -281,7 +393,9 @@ ${related.length ? `<h2>more ${esc(g.cat)}</h2><div class="strip">${related.map(
   async function stuff() {
     const d = await data();
     document.title = 'stuff - ridge';
-    view.innerHTML = `<h1>stuff</h1><p class="dim">tools that open right here, from bob unblocking</p>
+    view.innerHTML = `<h1>stuff</h1>
+<h2 style="margin-top:12px">ridge originals</h2><div class="tiles"><a class="tile" href="/ridgle">ridgle<span>daily minecraft word</span></a><a class="tile" href="/oracle">the cow oracle<span>yes or no, the cow knows</span></a><a class="tile" href="/party">party<span>play with friends</span></a></div>
+<h2>tools</h2><p class="dim">these open right here, from bob unblocking</p>
 <div class="tiles">${d.tools.map(t => `<a class="tile" href="/use/${esc(t.id)}">${esc(t.name)}<span>bob tool</span></a>`).join('')}</div>
 <h2>over on landon.cool</h2><p class="dim">these live on landons main site and open there</p>
 <div class="tiles">${COOL.map(([p, n]) => `<a class="tile" href="https://landon.cool${p}" target="_blank" rel="noopener">${esc(n)}<span>landon.cool</span></a>`).join('')}</div>`;
@@ -307,6 +421,8 @@ ${related.length ? `<h2>more ${esc(g.cat)}</h2><div class="strip">${related.map(
 <div class="tile"><span>likes</span><div class="big">${Object.keys(me.likes).length}</div></div>
 <div class="tile"><span>achievements</span><div class="big">${got}/${ACH.length}</div></div>
 </div>
+<h2>this week</h2>${weeklyBox()}
+${Object.keys(me.badges).length ? `<p class="dim">weeks finished: ${Object.keys(me.badges).sort().map(esc).join(', ')}</p>` : ''}
 <h2>achievements</h2>
 <div class="ach">${ACH.map(([id, name, desc]) => `<div class="${me.ach[id] ? 'got' : ''}"><b>${esc(name)}</b><span>${esc(desc)}${me.ach[id] ? ' · ' + new Date(me.ach[id]).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) : ''}</span></div>`).join('')}</div>
 <h2>your games</h2>
@@ -400,6 +516,239 @@ ${list.length ? list.map(r => `<div class="req${r.done ? ' done' : ''}"><button 
     };
   }
 
+
+  // ---------------- speedrun timer ----------------
+  const ftime = ms => { const m = Math.floor(ms / 60000), s = Math.floor(ms / 1000) % 60, c = Math.floor(ms / 10) % 100, h = Math.floor(m / 60); return (h ? h + ':' + String(m % 60).padStart(2, '0') : m) + ':' + String(s).padStart(2, '0') + '.' + String(c).padStart(2, '0'); };
+  async function drawRuns(id) {
+    const el = $('#runs');
+    if (!el) return;
+    const list = await get('/api/runs/' + id).catch(() => []);
+    el.innerHTML = list.length ? `<table class="t">${list.map((r, i) => `<tr><td class="dim">${i + 1}</td><td>${esc(r.name)}</td><td class="n">${ftime(r.ms)}</td><td class="n dim">${new Date(r.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</td></tr>`).join('')}</table>` : '<p class="dim">no times yet. start the timer, beat the game, submit</p>';
+  }
+  function setupTimer(id) {
+    let t0 = 0, acc = 0, run = false, raf = 0;
+    const show = () => { $('#tt').textContent = ftime(acc + (run ? performance.now() - t0 : 0)); if (run) raf = requestAnimationFrame(show); };
+    $('#tbtn').onclick = () => { $('#timer').hidden = !$('#timer').hidden; };
+    $('#tx').onclick = () => { $('#timer').hidden = true; };
+    $('#treset').onclick = () => { run = false; acc = 0; cancelAnimationFrame(raf); $('#tgo').textContent = 'start'; $('#tsub').innerHTML = ''; show(); };
+    $('#tgo').onclick = () => {
+      if (!run) { run = true; t0 = performance.now(); $('#tgo').textContent = 'stop'; $('#tsub').innerHTML = ''; show(); return; }
+      run = false;
+      acc += performance.now() - t0;
+      cancelAnimationFrame(raf);
+      show();
+      $('#tgo').textContent = 'resume';
+      if (acc < 1000) return;
+      $('#tsub').innerHTML = `<div class="row" style="margin-top:6px"><input type="text" id="tname" maxlength="16" placeholder="your name" value="${esc(store.get('name', ''))}" style="width:120px;padding:4px 8px"><button class="btn sky" id="tsend">submit</button></div>`;
+      $('#tsend').onclick = async () => {
+        const name = $('#tname').value.trim();
+        try {
+          await post('/api/runs/' + id, { cid, name, ms: Math.round(acc) });
+          store.set('name', name);
+          me.ran = 1;
+          saveMe();
+          checkAch();
+          $('#tsub').innerHTML = '<span class="dim">submitted</span>';
+          drawRuns(id);
+        } catch (e) { toast(esc(e.message)); }
+      };
+    };
+  }
+
+  // ---------------- offline ----------------
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  let filesP = null;
+  async function pin(id) {
+    const b = $('#off');
+    if (!('caches' in window)) return toast('this browser cant save games offline');
+    if (me.offline[id]) {
+      await caches.delete('ridge-g-' + id);
+      delete me.offline[id];
+      saveMe();
+      b.classList.remove('on');
+      b.textContent = 'save offline';
+      return toast('removed the offline copy');
+    }
+    try {
+      filesP = filesP || get('/g/files.json');
+      const f = (await filesP)[id];
+      if (!f) return toast('this one cant be saved offline');
+      const c = await caches.open('ridge-g-' + id);
+      const list = f.files.concat(['/g/' + id + '/', '/assets/thumbs/' + id + '.jpg']);
+      let done = 0;
+      for (let i = 0; i < list.length; i += 6) {
+        await Promise.all(list.slice(i, i + 6).map(u => c.add(u).catch(() => {})));
+        done = Math.min(list.length, i + 6);
+        b.textContent = `saving ${Math.round((done / list.length) * 100)}%`;
+      }
+      me.offline[id] = Date.now();
+      saveMe();
+      checkAch();
+      b.classList.add('on');
+      b.textContent = 'saved offline';
+      toast(`<b>offline</b>this game now works with no internet (${Math.round(f.size / 1e6)}mb)`);
+    } catch (e) { b.textContent = 'save offline'; toast('couldnt save it, try again'); }
+  }
+
+  // ---------------- party ----------------
+  async function party() {
+    document.title = 'party - ridge';
+    await data();
+    drawParty(true);
+  }
+  function drawParty(first) {
+    const pt = store.get('party');
+    if (!pt) {
+      view.innerHTML = `<h1>party</h1><p class="dim">make a party, send the code to your friends, and see what everyone is playing live. jump into whatever theyre on with one click</p>
+<div class="cols" style="margin-top:16px">
+<div class="box"><h2 style="margin-top:0">your name</h2><input type="text" id="pname" maxlength="16" placeholder="what friends see" value="${esc(store.get('name', ''))}"></div>
+<div class="box"><h2 style="margin-top:0">start one</h2><button class="btn hot" id="pmake">make a party</button></div>
+<div class="box"><h2 style="margin-top:0">join one</h2><div class="row"><input type="text" id="pcode" maxlength="4" placeholder="CODE" style="width:110px;text-transform:uppercase"><button class="btn sky" id="pjoin">join</button></div></div>
+</div><p class="dim" id="pmsg"></p>`;
+      const go = async u => {
+        const name = $('#pname').value.trim();
+        try {
+          const r = await post(u, { cid, name });
+          store.set('name', name);
+          store.set('party', { code: r.code, name });
+          me.partied = 1;
+          saveMe();
+          checkAch();
+          lastParty = {};
+          connectLive();
+          live.partyView = r;
+          drawParty(true);
+          beat();
+        } catch (e) { $('#pmsg').textContent = e.message; }
+      };
+      $('#pmake').onclick = () => go('/api/party');
+      $('#pjoin').onclick = () => go('/api/party/' + $('#pcode').value.trim().toUpperCase() + '/join');
+      $('#pcode').onkeydown = e => { if (e.key === 'Enter') $('#pjoin').click(); };
+      return;
+    }
+    const v = live.partyView;
+    if (!first && !$('#plist')) return;
+    const html = `<div class="row" style="justify-content:space-between"><div><h1>party</h1><p class="dim" style="margin:0">send this code to your friends</p></div><button class="btn" id="pleave">leave</button></div>
+<div class="code" style="margin:14px 0;font-size:34px">${esc(pt.code)}</div>
+<div id="plist">${v ? v.members.map(m => { const g = m.game && byId(m.game); return `<div class="pm">${g ? `<img src="${thumb(g.id)}" alt="">` : '<span class="noimg"></span>'}<div><b>${esc(m.name)}${m.name === pt.name ? ' <span class="dim">(you)</span>' : ''}</b><span class="dim">${g ? 'playing ' + esc(g.name) + ' for ' + dur((Date.now() - m.since) / 1000) : 'just looking around'}</span></div>${g && m.name !== pt.name ? `<a class="btn hot" href="/play/${esc(g.id)}">join them</a>` : ''}</div>`; }).join('') : '<p class="dim">loading</p>'}</div>`;
+    if (first || !$('#plist')) view.innerHTML = html; else $('#plist').outerHTML = html.slice(html.indexOf('<div id="plist">'));
+    $('#pleave').onclick = async () => {
+      await post('/api/party/' + pt.code + '/leave', { cid }).catch(() => {});
+      store.set('party', null);
+      live.partyView = null;
+      connectLive();
+      drawParty(true);
+      drawLive();
+    };
+  }
+
+  // ---------------- ridgle ----------------
+  async function ridgle() {
+    document.title = 'ridgle - ridge';
+    const info = await get('/api/ridgle');
+    const key = 'ridgle_' + info.day;
+    const st = store.get(key, { rows: [], done: false });
+    const words = new Set(info.words);
+    let cur = '';
+    const draw = () => {
+      const rows = [];
+      for (let i = 0; i < 6; i++) {
+        const r = st.rows[i];
+        const letters = r ? r.w : i === st.rows.length && !st.done ? cur.padEnd(5) : '     ';
+        rows.push(`<div class="wr">${[...letters].map((c, j) => `<span class="${r ? r.c[j] : c.trim() ? 'f' : ''}">${esc(c.trim())}</span>`).join('')}</div>`);
+      }
+      const used = {};
+      for (const r of st.rows) [...r.w].forEach((c, j) => { const v = r.c[j], o = used[c]; if (v === 'g' || (v === 'y' && o !== 'g') || !o) used[c] = v; });
+      const kb = ['qwertyuiop', 'asdfghjkl', '>zxcvbnm<'].map(row => `<div class="kr">${[...row].map(k => `<button data-k="${k}" class="${used[k] || ''}${k === '>' || k === '<' ? ' wide' : ''}">${k === '>' ? 'enter' : k === '<' ? 'del' : k}</button>`).join('')}</div>`).join('');
+      const total = info.dist.reduce((a, b) => a + b, 0);
+      view.innerHTML = `<h1>ridgle</h1><p class="dim">a minecraft word every day. 6 tries. green is right spot, yellow is in the word somewhere</p>
+<div class="wgrid">${rows.join('')}</div>
+${st.done ? `<div class="box" style="max-width:420px;margin:14px auto"><b class="px">${st.win ? `got it in ${st.rows.length}` : 'out of tries'}</b>${st.answer ? `<p>the word was <b>${esc(st.answer)}</b></p>` : ''}
+<p class="dim" style="margin:6px 0">how everyone did today (${total})</p>${info.dist.map((n, i) => `<div class="dist"><span>${i < 6 ? i + 1 : 'x'}</span><i style="width:${total ? Math.max(4, (n / Math.max(...info.dist)) * 100) : 4}%">${n}</i></div>`).join('')}
+<p><button class="btn sky" id="share">copy result</button></p></div>` : `<div class="kb">${kb}</div>`}
+<p class="dim" id="wmsg" style="text-align:center"></p>`;
+      if ($('#share')) $('#share').onclick = () => {
+        const txt = `ridgle ${info.day} ${st.win ? st.rows.length : 'x'}/6\n` + st.rows.map(r => r.c.replace(/g/g, 'G').replace(/y/g, 'Y').replace(/x/g, '-')).join('\n') + '\nridgesmp.net';
+        navigator.clipboard.writeText(txt).then(() => toast('copied'));
+      };
+    };
+    const submit = async () => {
+      if (cur.length < 5) return;
+      if (!words.has(cur)) { $('#wmsg').textContent = 'not in the word list'; return; }
+      try {
+        const r = await post('/api/ridgle/guess', { guess: cur });
+        st.rows.push({ w: cur, c: r.colors });
+        cur = '';
+        if (r.win || st.rows.length >= 6) {
+          st.done = true;
+          st.win = r.win;
+          const fin = await post('/api/ridgle/done', { cid, tries: r.win ? st.rows.length : 7 }).catch(() => null);
+          if (fin) { info.dist = fin.dist; if (fin.answer) st.answer = fin.answer; }
+          if (r.win) { me.ridgled = 1; saveMe(); checkAch(); }
+        }
+        store.set(key, st);
+        draw();
+      } catch (e) { $('#wmsg').textContent = e.message; }
+    };
+    const press = k => {
+      if (st.done) return;
+      if (k === '>' || k === 'Enter') return submit();
+      if (k === '<' || k === 'Backspace') cur = cur.slice(0, -1);
+      else if (/^[a-z]$/i.test(k) && cur.length < 5) cur += k.toLowerCase();
+      draw();
+    };
+    view.onclick = e => { const b = e.target.closest('[data-k]'); if (b) press(b.dataset.k); };
+    ridgle.keys = e => { if (location.pathname === '/ridgle' && open && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA/.test(e.target.tagName)) press(e.key); };
+    draw();
+  }
+  addEventListener('keydown', e => ridgle.keys && ridgle.keys(e));
+
+  // ---------------- the cow oracle ----------------
+  const ANSWERS = ['moo means yes', 'the cow says no', 'ask again after you touch grass', 'absolutely, go for it', 'not a chance', 'the cow is busy eating', 'signs point to moo', 'only if you beat doom first', 'yes but you wont like it', 'its not looking good', 'the herd has decided: yes', 'the herd has decided: no', 'probably, dont quote me', 'that is a question for tomorrow', 'definitely not today', 'the cow nods slowly', 'the cow walked away', 'yes, and it will be funny', 'no, and its your fault', 'flip a coin, the cow is tired'];
+  function oracle() {
+    document.title = 'the cow oracle - ridge';
+    view.innerHTML = `<div style="max-width:560px;margin:0 auto;text-align:center"><h1>the cow oracle</h1><p class="dim">ask a yes or no question. the cow gives the same answer to the same question all day</p>
+<pre class="cowart">       (__)
+       (oo)
+  /-----\\/
+ / |    ||
+*  ||---||
+   ~~   ~~</pre>
+<div class="row" style="justify-content:center"><input type="text" id="oq" maxlength="120" placeholder="will i pass my test" style="flex:1;min-width:220px"><button class="btn hot" id="oask">ask</button></div>
+<p class="oans" id="oans"></p></div>`;
+    const ask = () => {
+      const qv = $('#oq').value.trim().toLowerCase().replace(/[^a-z0-9 ]/g, '');
+      if (!qv) return;
+      let h = 7;
+      for (const c of qv + today()) h = (h * 33 + c.charCodeAt(0)) >>> 0;
+      $('#oans').textContent = 'the cow is thinking';
+      setTimeout(() => { $('#oans').textContent = ANSWERS[h % ANSWERS.length]; }, 900);
+    };
+    $('#oask').onclick = ask;
+    $('#oq').onkeydown = e => { if (e.key === 'Enter') ask(); };
+  }
+
+  // ---------------- admin ----------------
+  async function admin() {
+    document.title = 'admin - ridge';
+    const key = store.get('admin');
+    const ask = msg => {
+      view.innerHTML = `<h1>admin</h1><p class="dim">${msg || 'the key is in data/admin-key.txt on the server'}</p><div class="row"><input type="text" id="akey" placeholder="admin key" style="width:320px"><button class="btn hot" id="ago">go</button></div>`;
+      $('#ago').onclick = () => { store.set('admin', $('#akey').value.trim()); admin(); };
+    };
+    if (!key) return ask();
+    const r = await fetch('/api/admin/stats', { headers: { 'x-admin-key': key } });
+    if (!r.ok) { store.set('admin', null); return ask('wrong key'); }
+    const d = await r.json();
+    const act = (u, b) => fetch(u, { method: 'POST', headers: { 'content-type': 'application/json', 'x-admin-key': key }, body: JSON.stringify(b) }).then(() => admin());
+    view.innerHTML = `<div class="row" style="justify-content:space-between"><h1>admin</h1><button class="btn" id="aout">log out</button></div>
+<div class="tiles" style="margin:14px 0"><div class="tile"><span>online now</span><div class="big">${d.online}</div></div><div class="tile"><span>total plays</span><div class="big">${fmt(d.total.plays)}</div></div><div class="tile"><span>hours played</span><div class="big">${fmt(Math.round(d.total.secs / 3600))}</div></div><div class="tile"><span>parties open</span><div class="big">${d.parties}</div></div><div class="tile"><span>cloud saves</span><div class="big">${d.cloud.saves}</div><span>${d.cloud.mb}mb</span></div></div>
+<div class="cols"><div><h2>last 14 days</h2><table class="t"><tr><th>day</th><th style="text-align:right">minutes</th><th style="text-align:right">games</th><th style="text-align:right">peak online</th></tr>${d.days.reverse().map(x => `<tr><td>${x.day}</td><td class="n">${fmt(x.mins)}</td><td class="n">${x.games}</td><td class="n">${x.peak}</td></tr>`).join('')}</table></div>
+<div><h2>requests</h2>${d.requests.length ? d.requests.sort((a, b) => b.votes - a.votes).map(x => `<div class="req${x.done ? ' done' : ''}"><span class="v">${x.votes}</span><span style="flex:1">${esc(x.name)}${x.hidden ? ' <span class="dim">(hidden)</span>' : ''}</span><button class="btn" data-a="${x.id}" data-f="done" data-v="${!x.done}">${x.done ? 'undo' : 'added'}</button><button class="btn" data-a="${x.id}" data-f="hidden" data-v="${!x.hidden}">${x.hidden ? 'show' : 'hide'}</button></div>`).join('') : '<p class="dim">none</p>'}</div></div>`;
+    $('#aout').onclick = () => { store.set('admin', null); admin(); };
+    view.onclick = e => { const b = e.target.closest('[data-a]'); if (b) act('/api/admin/requests/' + b.dataset.a, { [b.dataset.f]: b.dataset.v === 'true' }); };
+  }
+
   // ---------------- router ----------------
   async function route() {
     if (!open) return;
@@ -408,7 +757,7 @@ ${list.length ? list.map(r => `<div class="req${r.done ? ' done' : ''}"><button 
     if (!p.startsWith('/play/')) { playing = null; document.title = 'ridge'; }
     for (const a of document.querySelectorAll('#top nav a')) {
       const h = a.getAttribute('href');
-      a.classList.toggle('on', h === '/' ? p === '/' || p.startsWith('/play/') : p.startsWith(h) || (h === '/stuff' && p.startsWith('/use/')));
+      a.classList.toggle('on', h === '/' ? p === '/' || p.startsWith('/play/') : p.startsWith(h) || (h === '/stuff' && /^\/(use|ridgle|oracle)/.test(p)));
     }
     let m;
     try {
@@ -420,6 +769,10 @@ ${list.length ? list.map(r => `<div class="req${r.done ? ' done' : ''}"><button 
       else if (p === '/me') await you();
       else if (p === '/cloud') await cloud();
       else if (p === '/requests') await requests();
+      else if (p === '/party') await party();
+      else if (p === '/ridgle') await ridgle();
+      else if (p === '/oracle') oracle();
+      else if (p === '/admin') await admin();
       else view.innerHTML = '<h1>404</h1><p class="dim">nothing here</p><p><a class="btn" href="/">games</a></p>';
     } catch (e) {
       console.error(e);
