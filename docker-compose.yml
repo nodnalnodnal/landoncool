@@ -8,6 +8,7 @@ services:
       - TZ=America/New_York
     volumes:
       - ./data:/data
+      - ./content:/content
     networks: [server_default]
 networks:
   server_default:

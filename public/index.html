@@ -5,14 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RidgeSMP</title>
 <meta name="description" content="RidgeSMP was a survival pvp minecraft server. it has shut down">
-<link rel="icon" href="/icon.png">
-<link rel="stylesheet" href="/site.css">
-<script defer src="/launch.js"></script>
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="/r/icon.png">
+<link rel="stylesheet" href="/r/app.css">
+<script defer src="/assets/saves.js"></script>
+<script defer src="/r/app.js"></script>
 </head>
 <body>
 <div id="dead">
   <div class="panel">
-    <img id="logo" src="/icon.png" width="64" height="64" alt="">
+    <img id="logo" src="/r/icon.png" width="64" height="64" alt="">
     <h1>RidgeSMP</h1>
     <p class="big">the server is closed</p>
     <p>ridgesmp was a survival pvp server that ran in 2026. thanks to everyone who played, griefed, stole and got stolen from</p>
@@ -27,32 +29,24 @@
 </div>
 
 <div id="app" hidden>
-  <header>
-    <b class="brand">ridge</b>
-    <input id="q" type="search" placeholder="search games, tools and pages" autocomplete="off" spellcheck="false">
-    <div class="mode" id="mode">
-      <button data-m="tab" class="on">this tab</button><button data-m="new">new tab</button><button data-m="blank">about:blank</button>
-    </div>
+  <header id="top">
+    <a href="/" class="brand"><svg width="30" height="18" viewBox="0 0 30 18" shape-rendering="crispEdges" aria-hidden="true"><path d="M0 18 L6 8 L10 12 L16 2 L22 10 L25 7 L30 18Z" fill="#ff6b4a"/><path d="M16 2 L19 6.5 L16 5 L13 7Z" fill="#fff"/></svg>ridge</a>
+    <nav>
+      <a href="/">games</a>
+      <a href="/top">top</a>
+      <a href="/stuff">stuff</a>
+      <a href="/cloud">cloud saves</a>
+      <a href="/requests">requests</a>
+      <a href="/me">you</a>
+    </nav>
+    <span class="here" id="here"></span>
   </header>
-  <div class="via" id="via"></div>
-  <main>
-    <section id="res" hidden></section>
-    <section>
-      <h2>bob games <span class="dim" id="gc"></span></h2>
-      <div class="cats" id="cats"></div>
-      <div class="games" id="games"></div>
-    </section>
-    <section class="two">
-      <div><h2>bob tools</h2><ul class="list" id="tools"></ul></div>
-      <div><h2>landon.cool</h2><ul class="list" id="cool"></ul></div>
-    </section>
-    <section>
-      <h2>mirrors</h2>
-      <p class="dim">checked from your network right now and from landons server every 5 minutes. blocked here but up at home means your wifi is blocking it</p>
-      <div id="mirrors"></div>
-    </section>
-  </main>
-  <footer class="dim">press ` or esc twice to hide everything. <a href="#" id="stay"></a></footer>
+  <main id="view"></main>
+  <footer>
+    <span>press <kbd>`</kbd> or <kbd>esc</kbd> twice and this turns back into a dead minecraft site</span>
+    <a href="#" id="stay"></a>
+  </footer>
 </div>
+<div id="toast"></div>
 </body>
 </html>
