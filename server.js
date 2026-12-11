@@ -414,7 +414,7 @@ function badge88(s) {
   const c = on ? '#3c3' : '#c33';
   const name = s.name.toUpperCase().slice(0, 13);
   const line2 = on ? `${s.players.online}/${s.players.max} ONLINE` : 'OFFLINE';
-  const line3 = 'RIDGESMP.NET';
+  const line3 = 'LANDON.COOL';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="88" height="31" viewBox="0 0 88 31" shape-rendering="crispEdges">
 <rect width="88" height="31" fill="#000"/><rect x="1" y="1" width="86" height="29" fill="#222"/>
 <rect x="1" y="1" width="86" height="1" fill="#555"/><rect x="1" y="1" width="1" height="29" fill="#555"/>
@@ -527,21 +527,21 @@ const server = http.createServer(async (req, res) => {
     const ext = path.extname(f);
     if (f === path.join(PUB, 'index.html')) {
       // real titles and previews so links look right in discord
-      let title = 'ridgesmp.net', desc = 'landons minecraft servers. whos on, leaderboards and player stats';
+      let title = 'landons servers', desc = 'landons minecraft servers. whos on, leaderboards and player stats';
       const pm = p.match(/^\/p\/([A-Za-z0-9_]{1,16})$/), sm = p.match(/^\/s\/([a-z0-9-]+)/);
       if (pm) {
         loadUsercache();
         for (const s of servers().filter(s => s.world)) {
           const pl = readStats(s).players.find(x => x.name && x.name.toLowerCase() === pm[1].toLowerCase());
-          if (pl) { title = pl.name + ' - ridgesmp.net'; desc = `${pl.playtime}h on ${s.name}, ${pl.deaths} deaths, ${pl.mobKills} mob kills, ${pl.mined} blocks mined`; break; }
+          if (pl) { title = pl.name + ' - landons servers'; desc = `${pl.playtime}h on ${s.name}, ${pl.deaths} deaths, ${pl.mobKills} mob kills, ${pl.mined} blocks mined`; break; }
         }
       } else if (sm) {
         const st = (await getStatus()).find(s => s.id === sm[1]);
-        if (st) { title = st.name + ' - ridgesmp.net'; desc = st.online ? `${st.players.online}/${st.players.max} online. join at ${st.join}` : `offline right now. join at ${st.join}`; }
-      } else if (p.startsWith('/top')) title = 'leaderboards - ridgesmp.net';
+        if (st) { title = st.name + ' - landons servers'; desc = st.online ? `${st.players.online}/${st.players.max} online. join at ${st.join}` : `offline right now. join at ${st.join}`; }
+      } else if (p.startsWith('/top')) title = 'leaderboards - landons servers';
       const e = x => x.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
       const html = fs.readFileSync(f, 'utf8')
-        .replace('<title>ridgesmp.net</title>', `<title>${e(title)}</title>`)
+        .replace('<title>landons servers</title>', `<title>${e(title)}</title>`)
         .replace(/<meta property="og:title" content="[^"]*">/, `<meta property="og:title" content="${e(title)}">`)
         .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${e(desc)}">`);
       return send(res, p === '/' || /^\/(top|players|p|s|ridgesmp|buttons)(\/|$)/.test(p) ? 200 : 404, html, TYPES['.html']);

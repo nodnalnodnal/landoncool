@@ -60,11 +60,11 @@ function feed(list) {
 
 // ---------------- pages ----------------
 async function servers() {
-  document.title = 'ridgesmp.net';
+  document.title = 'landons servers';
   const list = await get('/api/servers');
   const total = list.reduce((a, s) => a + (s.online ? s.players.online : 0), 0);
   app.innerHTML = `<h1>${total ? total + ' online right now' : 'nobody on right now'}</h1>
-<p class="dim">landons minecraft servers. ridgesmp shut down but the domain stuck around, so now it keeps track of all of them</p>
+<p class="dim">landons minecraft servers. whos on, whos been on and who has the most deaths</p>
 ${list.map(s => `<div class="srv" id="s-${s.id}">
   <img class="fav" src="${s.favicon || '/assets/icon.png'}" alt="">
   <div>
@@ -95,7 +95,7 @@ async function serverPage(id, hours) {
   hours = +hours || 24;
   const d = await get('/api/server/' + id).catch(() => null);
   if (!d) { app.innerHTML = '<h1>404</h1><p class="dim">no server called that</p>'; return; }
-  document.title = d.name + ' - ridgesmp.net';
+  document.title = d.name + ' - landons servers';
   app.innerHTML = `<div class="prof"><img class="fav" src="${d.favicon || '/assets/icon.png'}" width="64" height="64" style="image-rendering:pixelated;background:#000" alt="">
 <div><h1><span class="dot${d.online ? ' on' : ''}"></span> ${esc(d.name)}</h1><div class="motd">${d.online ? motd(d.motd) : '<span class="cc">offline</span>'}</div>
 <p class="dim">${esc(d.note)}</p>
@@ -141,7 +141,7 @@ async function board(sid, cat) {
   const q = days ? '?days=' + days : '';
   const srv = d.servers.find(s => s.id === sid) || d.servers.find(s => s.players.length) || d.servers[0];
   const c = d.cats.find(x => x.key === cat) || d.cats[0];
-  document.title = c.label + ' - ridgesmp.net';
+  document.title = c.label + ' - landons servers';
   const rows = srv.players.filter(p => p[c.key] > 0).sort((a, b) => b[c.key] - a[c.key]);
   const max = rows.length ? rows[0][c.key] : 1;
   app.innerHTML = `<h1>leaderboards</h1>
@@ -156,7 +156,7 @@ ${rows.map((p, i) => `<tr class="g${i + 1}"><td class="rk">${i + 1}</td><td><a c
 }
 
 async function players() {
-  document.title = 'players - ridgesmp.net';
+  document.title = 'players - landons servers';
   const d = await stats();
   const all = new Map();
   for (const s of d.servers) for (const p of s.players) {
@@ -186,7 +186,7 @@ async function player(name) {
   try { d = await get('/api/player/' + encodeURIComponent(name)); }
   catch (e) { app.innerHTML = `<h1>${esc(name)}</h1><p class="dim">never played on any of these servers</p><p><a href="/players">see everyone who has</a></p>`; return; }
   const n = d.name || d.uuid.slice(0, 8);
-  document.title = n + ' - ridgesmp.net';
+  document.title = n + ' - landons servers';
   const s = await stats();
   app.innerHTML = `<div class="prof">
   <img class="body" src="https://mc-heads.net/body/${d.uuid}/100" width="100" alt="">
@@ -203,7 +203,7 @@ async function player(name) {
 }
 
 function ridgesmp() {
-  document.title = 'ridgesmp - ridgesmp.net';
+  document.title = 'ridgesmp - landons servers';
   app.innerHTML = `<div class="prose">
 <h1>what was ridgesmp</h1>
 <p>a survival pvp server landon ran for his friends in 2026. stealing and griefing were allowed, hacking was not. it shut down but the world is still around and it is the test server now, so its stats are still on the <a href="/top/ridge/playtime">leaderboards</a></p>
@@ -213,7 +213,7 @@ function ridgesmp() {
 <p><b>summer</b>plugins piled up. crates, kits, graves, chest shops, voice chat, random teleport</p>
 <p><b>one bad morning</b>a docker auto update broke level.dat. the world came back from the 3am backup and nobody lost much</p>
 <p><b>fall</b>a creative server for building got added next to it. there was also a plan to rebuild it as a factions server, that never launched</p>
-<p><b>later</b>ridgesmp shut down. the world became the test server and this domain turned into the page you are on</p>
+<p><b>later</b>ridgesmp shut down. the world became the test server and its stats live here now</p>
 </div>
 <h2>the rules</h2>
 <ul>
@@ -232,9 +232,9 @@ function ridgesmp() {
 }
 
 async function buttons() {
-  document.title = 'buttons - ridgesmp.net';
+  document.title = 'buttons - landons servers';
   const list = await get('/api/servers');
-  const code = (s, big) => `<a href="https://ridgesmp.net/"><img src="https://ridgesmp.net/badge/${s.id}${big ? '' : '-80x15'}.svg" width="${big ? 88 : 80}" height="${big ? 31 : 15}" alt="${s.name}"></a>`;
+  const code = (s, big) => `<a href="${location.origin}/"><img src="${location.origin}/badge/${s.id}${big ? '' : '-80x15'}.svg" width="${big ? 88 : 80}" height="${big ? 31 : 15}" alt="${s.name}"></a>`;
   app.innerHTML = `<h1>live buttons</h1>
 <p class="dim">88x31 and 80x15 buttons that show if a server is up and how many people are on. they update every minute. put them on your site</p>
 ${list.map(s => `<h2>${esc(s.name)}</h2><div class="badges">

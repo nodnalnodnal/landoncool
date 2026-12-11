@@ -4,7 +4,7 @@
     "name": "RidgeSMP",
     "host": "minecraft",
     "port": 25565,
-    "join": "ridgesmp.net",
+    "join": "coolshome.duckdns.org",
     "note": "the og ridgesmp world. survival and pvp, now landons test server",
     "world": "/mc/ridge/world",
     "usercache": "/mc/ridge/usercache.json"
@@ -14,7 +14,7 @@
     "name": "Creative",
     "host": "minecraft-creative",
     "port": 25565,
-    "join": "ridgesmp.net:28282",
+    "join": "coolshome.duckdns.org:28282",
     "note": "flat creative world for building stuff",
     "world": "/mc/creative/world",
     "usercache": "/mc/creative/usercache.json"
